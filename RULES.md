@@ -4,7 +4,7 @@
 > **Applicability**: All Autonomous AI Agents, Coding Assistants, and Software Engineers across all repositories, programming languages, and runtime environments.  
 > **Enforcement**: Automated CI/CD pipelines, Pre-commit hooks, Static Analysis (AST), Runtime assertions, and Mandatory Code Review gates.  
 > **Specification Standard**: RFC 2119 Key Words (`MUST`, `MUST NOT`, `REQUIRED`, `SHALL`, `SHALL NOT`, `SHOULD`, `SHOULD NOT`, `RECOMMENDED`, `MAY`).  
-> **Last Updated**: 2026-11-20 (Rules R-001 through R-272 Active)
+> **Version Policy**: Evergreen Standard (Rules R-001 through R-282 Active — Verify runtime/framework versions dynamically per R-281 & R-282)
 
 ---
 
@@ -33,7 +33,9 @@
 22. [Production Agentic Harness Engineering, Verification Oracles & Zero-Trust Governance (R-267 to R-272)](#22-production-agentic-harness-engineering-verification-oracles--zero-trust-governance)
 23. [Desktop & Terminal Frontend Engineering Invariants (R-273 to R-274)](#23-desktop--terminal-frontend-engineering-invariants)
 24. [Autonomous Dogfooding, Skill Engineering & Knowledge Compounding (R-275 to R-277)](#24-autonomous-dogfooding-skill-engineering--knowledge-compounding)
-25. [Automated CI Gate Scan Patterns](#25-automated-ci-gate-scan-patterns)
+25. [Autonomous Software Factory & Automated Production Assembly Line (R-278 to R-280)](#25-autonomous-software-factory--automated-production-assembly-line)
+26. [Evergreen Knowledge & Dynamic Version Verification (R-281 to R-282)](#26-evergreen-knowledge--dynamic-version-verification)
+27. [Automated CI Gate Scan Patterns](#27-automated-ci-gate-scan-patterns)
 
 ---
 
@@ -434,7 +436,22 @@
 
 ---
 
-## 25. Automated CI Gate Scan Patterns
+## 25. Autonomous Software Factory & Automated Production Assembly Line
+
+- **R-278 [Executable Spec-to-Production Factory Pipeline]**: End-to-end automated software production pipelines MUST progress through deterministic non-LLM stages (Executable Spec & Frozen Ledger → Ephemeral Isolated Sandbox & Golden Path → Bounded Convergence Loop → Independent Evaluation Wall → Signed Artifact & Supply Chain Gate → GitOps Progressive Delivery), enforcing strict CI retry/token ceilings and fail-closed stage transitions (see [`agents/software-factory.md`](agents/software-factory.md) & [`pipelines/software-factory-pipeline.md`](pipelines/software-factory-pipeline.md)).
+- **R-279 [Holdout Scenario Isolation & Digital Twin Universe (DTU)]**: Autonomous code-generation pipelines MUST NOT self-certify solely against tests visible to or authored by the generating agent; high-autonomy factories MUST validate outputs against isolated Holdout Scenarios outside the builder's readable workspace and execute external API/SaaS integration tests against deterministic local Digital Twin Universes (DTU) or ephemeral sandboxes without mutating live third-party services.
+- **R-280 [Supply Chain Provenance, Policy-as-Code & Self-Healing Progressive Delivery]**: Automated factory releases MUST produce machine-readable SBOMs (CycloneDX/SPDX), cryptographic build provenance (SLSA) and artifact signatures (Cosign/Sigstore), pass Policy-as-Code admission gates (OPA/Kyverno), deploy immutable `@sha256` digests via declarative GitOps, and shift traffic progressively (Canary/Blue-Green + FeatureOps kill switches) with automatic telemetry-driven rollback on SLO degradation.
+
+---
+
+## 26. Evergreen Knowledge & Dynamic Version Verification
+
+- **R-281 [Evergreen Guidance & Zero Hardcoded Version Assumptions]**: DevSkill principles, architectures, and idioms are evergreen and version-agnostic; any software version numbers or API milestones cited in guides serve purely as historical capability references—NEVER as authoritative defaults. Agents MUST NOT assume a version mentioned in documentation is the latest or appropriate release for a target project.
+- **R-282 [Manifest-First & Live Stable/LTS Version Resolution]**: Before scaffolding, upgrading, or pinning any language, runtime, framework, container base image, CI action, or dependency, agents MUST inspect the target repository's existing manifests/lockfiles first, and for greenfield or upgrade decisions MUST dynamically verify the current official stable or LTS release from live registries/documentation (pinning exact lockfiles and SHA-256 digests at build time rather than relying on stale training-cutoff or skill-embedded version numbers).
+
+---
+
+## 27. Automated CI Gate Scan Patterns
 
 Execute the bundled script [`scripts/ci-gate.sh`](scripts/ci-gate.sh) (supports `--staged` for pre-commit hooks) or embed the equivalent checks in your CI pipeline to enforce non-negotiable coding hygiene rules at commit and merge time.
 

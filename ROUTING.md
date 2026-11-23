@@ -4,14 +4,14 @@
 > **Status**: Mandatory / Non-Negotiable Core Protocol  
 > **Target Audience**: Autonomous AI Agents, LLM Orchestrator Engines, Engineering Leads  
 > **Objective**: Eliminate token bloat, prevent rule omissions, and guarantee deterministic task execution by prescribing the exact file reading lists and verification pipelines for every software task archetype.  
-> **Last Updated**: 2026-11-20
+> **Version Policy**: Evergreen routing matrix — verify exact runtime/framework versions from project manifests or official stable/LTS docs (`R-281`, `R-282`).
 
 ---
 
 ## 1. How to Use This Matrix
 
 When an autonomous agent receives an engineering instruction:
-1. **Identify the Task Archetype** from the 33 categories below.
+1. **Identify the Task Archetype** from the 34 categories below.
 2. **Ingest ONLY the Prescribed Files** in the strict sequential order listed under **Mandatory Reading List**. Do not waste context reading unrelated subsystems.
 3. **Enforce the Mandatory Invariants** associated with that archetype.
 4. **Execute the Verification Commands** and embed the resulting **`prove-it-works` Evidence Block** in the final delivery.
@@ -42,7 +42,7 @@ When an autonomous agent receives an engineering instruction:
 ## 2. Universal Pre-Flight Baseline (All Tasks)
 
 Regardless of archetype, every agent session MUST adhere to:
-- [`RULES.md`](RULES.md) (Universal Invariants: R-001 No TODOs, R-002 No Mock Data, R-034 No Any, R-064 No Secrets)
+- [`RULES.md`](RULES.md) (Universal Invariants: R-001 No TODOs, R-002 No Mock Data, R-034 No Any, R-064 No Secrets, R-281/R-282 Evergreen Version Verification)
 - [`agents/poteto-discipline.md`](agents/poteto-discipline.md) (Minimal surgical diffs, no conversational slop, concrete CLI execution proof)
 - [`agents/zero-missed-requirements.md`](agents/zero-missed-requirements.md) *(Mandatory whenever a task has ≥ 4 requirements, spans multiple subsystems, or specifies strict negative constraints — R-261–R-265)*
 
@@ -71,7 +71,7 @@ Regardless of archetype, every agent session MUST adhere to:
 
 | Dimension | Specification |
 |---|---|
-| **Mandatory Reading List (In Order)** | 1. [`sections/backend/api-design.md`](sections/backend/api-design.md) *(RFC 9457 errors, Idempotency, Webhooks)*<br>2. [`security.md`](security.md) *(OWASP Top 10, AuthN/AuthZ, Input Sanitization)*<br>3. Target Backend Framework (e.g. [`frameworks/backend/fastapi.md`](frameworks/backend/fastapi.md) or [`frameworks/backend/nestjs.md`](frameworks/backend/nestjs.md))<br>4. [`sections/testing-qa/integration-contract.md`](sections/testing-qa/integration-contract.md) |
+| **Mandatory Reading List (In Order)** | 1. [`sections/backend/api-design.md`](sections/backend/api-design.md) *(RFC 9457 errors, Idempotency, Webhooks)* — plus [`sections/backend/realtime-websockets-sse.md`](sections/backend/realtime-websockets-sse.md) for SSE/WebSockets<br>2. [`security.md`](security.md) & [`sections/backend/auth-identity-iam.md`](sections/backend/auth-identity-iam.md) *(OWASP Top 10, OAuth 2.1, AuthN/AuthZ, RLS)*<br>3. Target Backend Framework (e.g. [`frameworks/backend/fastapi.md`](frameworks/backend/fastapi.md), [`frameworks/backend/nestjs.md`](frameworks/backend/nestjs.md), [`frameworks/backend/hono-edge.md`](frameworks/backend/hono-edge.md), or [`frameworks/backend/laravel.md`](frameworks/backend/laravel.md))<br>4. [`sections/testing-qa/integration-contract.md`](sections/testing-qa/integration-contract.md) |
 | **Key Invariant Rules** | **R-048** (RFC 9457 Problem Details error envelope), **R-060** (Zod/Pydantic schema parsing at ingress), **R-061** (Parameterized SQL queries), **R-105** & **R-186** (Keyset cursor pagination), **R-184** (Stripe-grade IETF Idempotency-Key on mutations per `api-design.md#81`), **R-185** (HMAC-SHA256 signature check for webhooks per `api-design.md#82`), **R-189** (Nominal branding for domain IDs) |
 | **Prohibited Actions** | ❌ Returning 200 OK with `{ error: "..." }` body.<br>❌ Exposing raw database IDs or stack traces in error responses.<br>❌ Mutating state without atomic idempotency lock & payload hash verification.<br>❌ Using offset-based pagination (`OFFSET N`) on high-volume endpoints. |
 | **Mandatory Verification** | 1. Unit & Schema Tests: `npm test -- tests/unit/api/`<br>2. Integration Tests with Testcontainers/DB: `npm test -- tests/integration/api/`<br>3. Security & Parameterization Scan: `git grep -EIn "(query\(\`.*\\\$\{)" src/` (Zero unparameterized queries) |
@@ -136,20 +136,20 @@ Regardless of archetype, every agent session MUST adhere to:
 
 | Dimension | Specification |
 |---|---|
-| **Mandatory Reading List (In Order)** | 1. [`security.md`](security.md) *(OWASP Top 10:2025, Agentic ASI01–ASI10, NIST 800-63B-4, PQC)*<br>2. [`pipelines/security-scanning-sast.md`](pipelines/security-scanning-sast.md) *(SAST, DAST, Secret scanners)*<br>3. [`agents/tdd-reproduction.md`](agents/tdd-reproduction.md) *(Reproduction before patching)* |
+| **Mandatory Reading List (In Order)** | 1. [`security.md`](security.md) *(OWASP Top 10:2025, Agentic ASI01–ASI10, NIST 800-63B-4, PQC)*<br>2. [`sections/backend/auth-identity-iam.md`](sections/backend/auth-identity-iam.md) *(OAuth 2.1 + PKCE, Passkeys, RBAC/ABAC/ReBAC, JWT rotation, RLS)*<br>3. [`pipelines/security-scanning-sast.md`](pipelines/security-scanning-sast.md) *(SAST, DAST, Secret scanners)*<br>4. [`agents/tdd-reproduction.md`](agents/tdd-reproduction.md) *(Reproduction before patching)* |
 | **Key Invariant Rules** | **R-060** (Strict schema parsing at boundaries), **R-061** (SQL parameterization), **R-064** (Zero secrets in repo), **R-065** (Argon2id password hashing), **R-076** (Timing attack defense: constant-time comparison), **R-185** (HMAC-SHA256 webhook signature verification), **R-230** (NIST SP 800-63B-4 auth), **R-231** (Post-quantum crypto-agility), **R-232** (Fail-closed exceptional handling) |
 | **Prohibited Actions** | ❌ Committing mock secrets, real keys, or certificates into git history.<br>❌ Using `crypto.timingSafeEqual` with unequal buffer lengths (causes crash).<br>❌ Disabling security linters or suppressing SAST warnings with comments. |
 | **Mandatory Verification** | 1. Security Scan: `./scripts/ci-gate.sh`<br>2. Dependency Audit: `npm audit --audit-level=high` or `govulncheck ./...` or `pip-audit`<br>3. SAST Scan: Verify clean scan with Semgrep or Trivy. |
 
 ---
 
-### Archetype 8: CI/CD Pipeline & Deployment Automation
+### Archetype 8: CI/CD Pipeline, Cloud Networking & Deployment Automation
 
-*Writing or modifying GitHub Actions, GitLab CI, Dockerfiles, or deployment manifests.*
+*Writing or modifying GitHub Actions, GitLab CI, Dockerfiles, reverse proxies, CDN/edge policies, shell scripts, or deployment manifests.*
 
 | Dimension | Specification |
 |---|---|
-| **Mandatory Reading List (In Order)** | 1. [`DEPLOYMENT.md`](DEPLOYMENT.md) *(Deployment & Release Strategy)*<br>2. [`pipelines/github-actions.md`](pipelines/github-actions.md) *(or `gitlab-ci.md`)*<br>3. [`sections/devops-infrastructure/docker-containers.md`](sections/devops-infrastructure/docker-containers.md) *(Rootless, Multi-stage, Distroless)*<br>4. [`pipelines/deployment-strategies.md`](pipelines/deployment-strategies.md) |
+| **Mandatory Reading List (In Order)** | 1. [`DEPLOYMENT.md`](DEPLOYMENT.md) *(Deployment & Release Strategy)*<br>2. [`pipelines/github-actions.md`](pipelines/github-actions.md) *(or `gitlab-ci.md`)* & [`languages/shell-bash.md`](languages/shell-bash.md) *(Strict Bash/POSIX CI scripts)*<br>3. [`sections/devops-infrastructure/docker-containers.md`](sections/devops-infrastructure/docker-containers.md) & [`sections/devops-infrastructure/cloud-networking-edge.md`](sections/devops-infrastructure/cloud-networking-edge.md) *(TLS 1.3, mTLS, CDN, Zero-Trust)*<br>4. [`pipelines/deployment-strategies.md`](pipelines/deployment-strategies.md) |
 | **Key Invariant Rules** | **R-153** (Twelve-Factor App compliance), **R-154** (Non-root container user), **R-155** (Multi-stage minimal builds), **R-156** (Base image pinned by SHA-256 digest), **R-157** (Zero-downtime rolling/canary deployments), **R-160** (Explicit CPU & memory requests/limits) |
 | **Prohibited Actions** | ❌ Running containers as `root` (UID 0).<br>❌ Using mutable image tags like `:latest` in production manifests.<br>❌ Storing environment credentials directly inside Dockerfile `ENV` or workflow YAML. |
 | **Mandatory Verification** | 1. Container Build Test: `docker build --tag test:local .`<br>2. Container Security Scan: `trivy image test:local` (Zero CRITICAL vulnerabilities)<br>3. Rootless Check: `docker run --rm test:local id` (UID != 0) |
@@ -478,6 +478,17 @@ Regardless of archetype, every agent session MUST adhere to:
 | **Key Invariant Rules** | **R-181** (Zero conversational slop in prompt rules), **R-190** (Deterministic routing matrix compliance), **R-276** (Standardized agent skill authoring & progressive disclosure), **R-277** (Modular solution compounding & institutional memory architecture) |
 | **Prohibited Actions** | ❌ Authoring skills with conversational fluff, pleasantries, or generic advice.<br>❌ Exceeding 500 lines in root `SKILL.md` (must offload deep references to `references/`).<br>❌ Publishing skills without deterministic test cases, evaluation benchmarks, or lint gates.<br>❌ Omitting explicit failure modes, negative constraints, and verification checklists. |
 | **Mandatory Verification** | 1. Syntax & Frontmatter: Valid YAML frontmatter with `name` and `description` verified.<br>2. Token & Line Audit: Root `SKILL.md` is strictly under 500 lines.<br>3. Repository Quality Gate: `python3 scripts/validate-skill.py` passes with exit code `0`.<br>4. Eval Benchmark: Behavioral eval suite exits code `0` against rubrics. |
+
+### Archetype 34: Autonomous Software Factory & End-to-End Automated Production Pipeline
+
+*Building, operating, or auditing a fully automated spec-to-production software factory (intake → isolated sandbox & Golden Path → bounded convergence → Holdout Scenarios & Digital Twin Universe → SBOM/SLSA/Cosign supply chain → GitOps progressive delivery & auto-rollback).*
+
+| Dimension | Specification |
+|---|---|
+| **Mandatory Reading List (In Order)** | 1. [`agents/software-factory.md`](agents/software-factory.md) *(6-stage assembly line, L1–L5 autonomy spectrum, Holdout Scenarios, Digital Twin Universe, `factory.yaml`, governance boundaries)*<br>2. [`pipelines/software-factory-pipeline.md`](pipelines/software-factory-pipeline.md) *(Universal CI/CD, SBOM/SLSA/Cosign supply chain, OPA Policy-as-Code, GitOps Canary & auto-rollback)*<br>3. [`agents/zero-missed-requirements.md`](agents/zero-missed-requirements.md) *(Frozen JSON spec ledger & SatisFix deviation audit)*<br>4. [`agents/agentic-sdlc-harness-architecture.md`](agents/agentic-sdlc-harness-architecture.md) *(Deterministic control plane, microVM isolation, TNR SRE)*<br>5. [`RULES.md`](RULES.md) *(Section 25 & 26: R-278 to R-282; R-261–R-272)* |
+| **Key Invariant Rules** | **R-267** (Deterministic non-LLM control plane), **R-270** (MicroVM/OS sandbox & host-proxy secrets), **R-271** (TNR auto-rollback safety), **R-278** (Executable spec-to-production factory pipeline), **R-279** (Holdout scenario isolation & Digital Twin Universe), **R-280** (SBOM/SLSA provenance, Cosign signing, Policy-as-Code & GitOps progressive delivery), **R-281** (Evergreen guidance), **R-282** (Manifest-first & live LTS version resolution) |
+| **Prohibited Actions** | ❌ Auto-merging or deploying based solely on unit tests visible to or authored by the builder agent.<br>❌ Running unbounded CI retry loops (> 3 attempts) or giving builder sandboxes live third-party credentials.<br>❌ Shipping container images without immutable `@sha256` digests, SBOM, SLSA provenance, and cryptographic signatures.<br>❌ Hardcoding stale runtime/framework/action versions instead of reading repo manifests or verifying current official LTS releases.<br>❌ Bypassing Policy-as-Code or human governance on auth, migrations, IAM, billing, or harness-config diffs. |
+| **Mandatory Verification** | 1. Spec & Ledger Gate: `python3 scripts/req-ledger.py gate .devskill/requirements.json --require-frozen` exits `0`.<br>2. Golden Path & Isolation Gate: Repo deterministic `install-frozen`, `lint`, `typecheck`, `test-unit`, `test-integration`, and `build` pass inside clean sandbox.<br>3. Evaluation Wall: Isolated Holdout Scenarios pass against Digital Twin Universe (DTU) with zero regressions.<br>4. Supply Chain & Rollout Gate: SBOM + SLSA + Cosign signature + OPA admission pass; GitOps Canary auto-rollback tested against simulated SLO breach. |
 
 ---
 

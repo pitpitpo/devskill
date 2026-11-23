@@ -93,19 +93,91 @@ fun OrdersScreen(
 
 ---
 
-## 4. Security, Performance & Anti-Patterns
+## 4. End-to-End Persistence (Room SSOT), Networking & Hilt DI
 
-- **Strong Skipping Mode (Kotlin 2.0+)**: Enabled by default in the Compose Compiler plugin; still prefer immutable data models (`kotlinx.collections.immutable` / `@Immutable`) to avoid accidental recompositions.
-- **Type-Safe Navigation**: Use Compose Navigation 2.8+ with `@Serializable` Kotlin route objects instead of fragile string interpolation routes.
-- **Encrypted Credentials**: Store tokens in Android Keystore-backed encrypted DataStore (Tink AEAD) — never plaintext `SharedPreferences`.
-- **Release Optimization**: Enable R8 full mode (`isMinifyEnabled = true`, `isShrinkResources = true`), generate **Baseline Profiles** for fast cold startup, and upload mapping files to Crashlytics/Sentry.
+```kotlin
+// data/local/OrderEntity.kt — Room is the Single Source of Truth (SSOT)
+@Entity(
+    tableName = "orders",
+    indices = [Index(value = ["updated_at_epoch_ms"])],
+)
+data class OrderEntity(
+    @PrimaryKey val id: String,
+    val reference: String,
+    val totalCents: Long,
+    @ColumnInfo(name = "updated_at_epoch_ms") val updatedAtEpochMs: Long,
+)
+
+@Dao
+interface OrderDao {
+    @Query("SELECT * FROM orders ORDER BY updated_at_epoch_ms DESC")
+    fun observeAll(): Flow<List<OrderEntity>>
+
+    @Upsert
+    suspend fun upsertAll(items: List<OrderEntity>)
+}
+
+// data/repository/OfflineFirstOrderRepository.kt
+class OfflineFirstOrderRepository @Inject constructor(
+    private val dao: OrderDao,
+    private val api: OrdersRemoteDataSource,
+    @IoDispatcher private val ioDispatcher: CoroutineDispatcher,
+) : OrderRepository {
+
+    override fun observeOrders(): Flow<List<OrderItem>> =
+        dao.observeAll().map { entities -> entities.map(OrderEntity::toDomain) }
+
+    override suspend fun syncFromRemote() = withContext(ioDispatcher) {
+        val remoteDtos = api.fetchOrders()
+        dao.upsertAll(remoteDtos.map(OrderDto::toEntity))
+    }
+}
+```
+
+### Type-Safe Navigation (Navigation Compose 2.8+) & Background Sync
+
+```kotlin
+// navigation/AppRoutes.kt
+@Serializable data object OrdersRouteKey
+@Serializable data class OrderDetailRouteKey(val orderId: String)
+
+// Background durable sync survives process death and network drops
+@HiltWorker
+class OrderSyncWorker @AssistedInject constructor(
+    @Assisted context: Context,
+    @Assisted params: WorkerParameters,
+    private val repository: OrderRepository,
+) : CoroutineWorker(context, params) {
+    override suspend fun doWork(): Result = try {
+        repository.syncFromRemote()
+        Result.success()
+    } catch (ce: CancellationException) {
+        throw ce
+    } catch (_: IOException) {
+        Result.retry()
+    }
+}
+```
+
+---
+
+## 5. Security, Performance & Anti-Patterns
+
+- **Language Foundation**: Pair with [`../../languages/kotlin.md`](../../languages/kotlin.md) for K2 strict nullability, structured concurrency, and `CancellationException` hygiene.
+- **Strong Skipping Mode (Kotlin 2.0+)**: Enabled by default in the Compose Compiler plugin; still prefer immutable data models (`kotlinx.collections.immutable` / `@Immutable`) to guarantee skippable recompositions.
+- **Encrypted Credentials & Network Security**: Store auth tokens in Android Keystore-backed DataStore encrypted with Google Tink AEAD—never plaintext `SharedPreferences`. Enforce `network_security_config.xml` (`cleartextTrafficPermitted="false"`) and certificate pinning for sensitive financial APIs.
+- **Compose Performance**: Avoid reading fast-changing scroll offsets inside Composition—defer reads to Layout/Draw phases via lambda modifiers (`Modifier.offset { ... }`, `drawBehind { ... }`). Always specify `key` and `contentType` on `LazyColumn`/`LazyRow`.
+- **Release Optimization**: Enable R8 full mode (`isMinifyEnabled = true`, `isShrinkResources = true`), generate **Baseline Profiles** for fast cold startup (< 400ms TTID), and upload ProGuard/R8 mapping files to Crashlytics/Sentry in CI.
 - **Anti-Patterns**: Never use `GlobalScope.launch`, never pass a `ViewModel` down into reusable leaf Composables, never call `collectAsState()` instead of `collectAsStateWithLifecycle()` on Android, and never trigger side effects directly inside a Composable body (use `LaunchedEffect` / `DisposableEffect`).
 
 ---
 
-## 5. Verification Checklist
+## 6. Verification Checklist
 
-- [ ] Kotlin 2.x Gradle Kotlin DSL (`build.gradle.kts`) with Version Catalog (`libs.versions.toml`).
-- [ ] All flows collected via `collectAsStateWithLifecycle()` with `WhileSubscribed(5_000)`.
+- [ ] Kotlin 2.x Gradle Kotlin DSL (`build.gradle.kts`) with Version Catalog (`libs.versions.toml`) and strict warnings enabled.
+- [ ] All flows collected via `collectAsStateWithLifecycle()` with `WhileSubscribed(5_000)` and zero `CancellationException` swallowing.
+- [ ] Room acts as Single Source of Truth with WorkManager for durable offline sync.
 - [ ] Every `LazyColumn`/`LazyRow` provides stable `key` and `contentType`.
+- [ ] Zero plaintext secrets in `SharedPreferences`; `cleartextTrafficPermitted="false"` verified in `network_security_config.xml`.
 - [ ] R8 minification + Baseline Profiles verified on release build; `./gradlew testDebugUnitTest connectedAndroidTest lint` exits `0`.
+

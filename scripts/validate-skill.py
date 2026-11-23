@@ -25,8 +25,8 @@ import sys
 from pathlib import Path
 from typing import Any
 
-INDEX_VERSION = "2.4.0"
-INDEX_UPDATED = "2026-11-20"
+INDEX_VERSION = "evergreen"
+VERSION_POLICY = "evergreen-verify-latest"
 SKILL_NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 RULE_DEF_RE = re.compile(r"^\s*-\s+\*\*(R-(\d{3}))\s+\[([^\]]+)\]\*\*:")
 RULE_REF_RE = re.compile(r"\bR-(\d{3})\b")
@@ -570,11 +570,12 @@ def build_index(root: Path) -> dict[str, Any]:
     return {
         "name": "devskill",
         "version": INDEX_VERSION,
-        "updated": INDEX_UPDATED,
+        "version_policy": VERSION_POLICY,
         "spec_standard": "agentskills.io + AAIF AGENTS.md",
         "description": (
-            "Production-grade software engineering standards, OWASP 2025 & Agentic AI security, "
-            "deterministic agent routing, MCP/A2A protocols, framework/language guides, and CI gates."
+            "Evergreen production-grade software engineering standards, autonomous software factory "
+            "pipelines, OWASP & Agentic AI security, deterministic agent routing, MCP/A2A protocols, "
+            "language/framework/section mastery guides, and executable CI gates."
         ),
         "stats": {
             "total_documents": len(md_files),
@@ -661,7 +662,7 @@ def main(argv: list[str] | None = None) -> int:
     index_data = json.loads((root / "index.json").read_text(encoding="utf-8"))
     stats = index_data["stats"]
     print(
-        f"PASS: DevSkill v{index_data['version']} validated cleanly "
+        f"PASS: DevSkill ({index_data['version']}) validated cleanly "
         f"({stats['total_documents']} docs, {stats['total_rules']} rules [{stats['rule_range']}], "
         f"{stats['total_archetypes']} archetypes, {stats['total_configs']} configs, "
         f"{stats['total_scripts']} scripts, 0 errors)."

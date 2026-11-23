@@ -108,16 +108,93 @@ struct OrdersView: View {
 
 ---
 
-## 3. Concurrency, Persistence & Security Rules
+## 3. End-to-End Networking, Keychain Security & SwiftData Persistence
 
-- **Swift 6 Concurrency**: Enable `StrictConcurrency = complete`. Annotate UI stores with `@MainActor`, mark DTOs/repositories `Sendable`, and use `.task(id:)` in SwiftUI views so async work automatically cancels on disappear or parameter change.
-- **Navigation**: Standardize on `NavigationStack` + typed `NavigationPath` + `.navigationDestination(for:)`; never use deprecated `NavigationView`.
-- **Secrets & Storage**: Store tokens exclusively in Keychain (`kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly`) — NEVER in `UserDefaults` or `@AppStorage`. Use SwiftData / GRDB / SQLite for offline structured persistence.
-- **Accessibility**: Support Dynamic Type (never hardcode fixed frame heights around text), add `.accessibilityLabel` / `.accessibilityHint` on icon-only controls, and verify VoiceOver navigation.
+```swift
+// Infrastructure/APIClient.swift — Strict Sendable URLSession Networking
+import Foundation
+
+enum APIError: Error, Sendable {
+    case httpStatus(Int)
+    case decodingFailed
+    case unauthorized
+}
+
+actor AuthenticatedAPIClient {
+    private let session: URLSession
+    private let baseURL: URL
+    private let tokenProvider: any TokenProvider
+
+    init(baseURL: URL, tokenProvider: any TokenProvider, session: URLSession = .shared) {
+        self.baseURL = baseURL
+        self.tokenProvider = tokenProvider
+        self.session = session
+    }
+
+    func fetch<T: Decodable & Sendable>(path: String) async throws -> T {
+        var request = URLRequest(url: baseURL.appending(path: path))
+        request.timeoutInterval = 15
+        if let token = try await tokenProvider.accessToken() {
+            request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+        }
+
+        let (data, response) = try await session.data(for: request)
+        guard let http = response as? HTTPURLResponse else {
+            throw APIError.httpStatus(-1)
+        }
+        if http.statusCode == 401 { throw APIError.unauthorized }
+        guard (200..<300).contains(http.statusCode) else {
+            throw APIError.httpStatus(http.statusCode)
+        }
+
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .iso8601
+        return try decoder.decode(T.self, from: data)
+    }
+}
+```
+
+### SwiftData Offline Persistence & Environment Dependency Injection
+
+```swift
+// Persistence/CachedOrder.swift
+import Foundation
+import SwiftData
+
+@Model
+final class CachedOrder {
+    @Attribute(.unique) var id: String
+    var reference: String
+    var totalCents: Int
+    var syncedAt: Date
+
+    init(id: String, reference: String, totalCents: Int, syncedAt: Date = .now) {
+        self.id = id
+        self.reference = reference
+        self.totalCents = totalCents
+        self.syncedAt = syncedAt
+    }
+}
+
+// Injecting dependencies cleanly into SwiftUI Views via @Entry (Xcode 16+)
+extension EnvironmentValues {
+    @Entry var orderRepository: any OrderRepository = LiveOrderRepository()
+}
+```
 
 ---
 
-## 4. Testing with Swift Testing (`import Testing`)
+## 4. Concurrency, Security & Performance Rules
+
+- **Language Foundation**: Pair with [`../../languages/swift.md`](../../languages/swift.md) for Swift 6 strict concurrency, actor reentrancy guards, `Sendable`, and ARC hygiene.
+- **Swift 6 Concurrency**: Enable `StrictConcurrency = complete`. Annotate UI stores with `@MainActor`, mark DTOs/repositories `Sendable`, and use `.task(id:)` in SwiftUI views so async work automatically cancels on disappear or parameter change.
+- **Navigation**: Standardize on `NavigationStack` + typed `NavigationPath` + `.navigationDestination(for:)`; never use deprecated `NavigationView`.
+- **Secrets & Storage**: Store tokens exclusively in Keychain (`kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly` or `WhenUnlockedThisDeviceOnly`) — NEVER in `UserDefaults` or `@AppStorage`. Enforce App Transport Security (ATS — no `NSAllowsArbitraryLoads`) and Privacy Manifest (`PrivacyInfo.xcprivacy`).
+- **Accessibility & Performance**: Support Dynamic Type (never hardcode fixed frame heights around text), add `.accessibilityLabel` / `.accessibilityHint` on icon-only controls, keep `body` evaluation pure and O(1) (no allocations/sorting inside `body`), and verify VoiceOver navigation.
+
+---
+
+## 5. Testing with Swift Testing (`import Testing`)
 
 ```swift
 import Testing
@@ -138,10 +215,12 @@ struct OrdersStoreTests {
 
 ---
 
-## 5. Verification Checklist
+## 6. Verification Checklist
 
 - [ ] Swift 6 language mode with zero concurrency data-race warnings.
-- [ ] `@Observable` used for all new iOS 17+ state models; zero retain cycles or leaked `Task` handles.
-- [ ] Zero tokens/PII stored in `UserDefaults` or `@AppStorage` (Keychain enforced).
+- [ ] `@Observable` used for all iOS 17+ state models; `.task(id:)` handles lifecycle cancellation with zero retain cycles.
+- [ ] Zero tokens/PII stored in `UserDefaults` or `@AppStorage` (Keychain + ATS + `PrivacyInfo.xcprivacy` verified).
+- [ ] Offline persistence (SwiftData / GRDB) and typed `URLSession` networking tested with protocol stubs.
 - [ ] Dynamic Type, Dark Mode, and VoiceOver verified on physical device / Simulator.
 - [ ] `xcodebuild test` (Swift Testing + XCUITest) passes with Exit Code `0`.
+

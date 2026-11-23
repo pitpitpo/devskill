@@ -5,8 +5,9 @@
 > **Mandatory Core Imports**:
 > - [`BOOTSTRAP.md`](BOOTSTRAP.md) — URL-only agent intro point and remote activation protocol.
 > - [`agents.md`](agents.md) — Autonomous agent operating protocols, personas, boundaries, and reporting formats.
-> - [`RULES.md`](RULES.md) — Non-negotiable engineering rules (R-001 through R-272) and CI scan patterns.
-> - [`ROUTING.md`](ROUTING.md) — Deterministic 30-archetype task router and reading lists.
+> - [`RULES.md`](RULES.md) — Non-negotiable engineering rules (R-001 through R-282) and CI scan patterns.
+> - [`ROUTING.md`](ROUTING.md) — Deterministic 34-archetype task router and reading lists.
+> - [`agents/software-factory.md`](agents/software-factory.md) — End-to-end automated software production assembly line.
 
 ---
 
@@ -14,8 +15,9 @@
 
 When Claude Code operates in a repository governed by DevSkill, it MUST adhere strictly to [`agents.md`](agents.md) and [`RULES.md`](RULES.md):
 
-1. **Anti-Hallucination & Truth Grounding (R-003, R-006)**:
-   - Verify every library API, package name, and schema by reading local manifests or installed definitions before writing code.
+1. **Anti-Hallucination, Evergreen Truth & Dynamic Version Verification (R-003, R-006, R-281, R-282)**:
+   - Verify every library API, package name, and schema by reading local manifests/lockfiles or installed definitions before writing code.
+   - Treat any version numbers in skill guides as illustrative capability references only—never assume they are the latest release. Resolve current stable/LTS releases dynamically for greenfield or upgrade work.
    - If a fact or package version cannot be confirmed, write `UNVERIFIED` and request clarification.
 2. **Zero Laziness & Complete Implementation (R-001, R-002, R-008)**:
    - Zero `TODO`, `FIXME`, `TBD`, or stub markers in production files.

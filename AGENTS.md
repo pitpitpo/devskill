@@ -12,23 +12,24 @@
 
 Load ONLY the files needed for your task archetype — do not dump the entire repository into context:
 
-1. **Classify the task** using [ROUTING.md](ROUTING.md) (30 task archetypes → exact 3–5 file reading list + required verification commands).
-2. **Enforce non-negotiable invariants** from [RULES.md](RULES.md) (R-001 through R-272) and [security.md](security.md) (OWASP Top 10:2025, OWASP Agentic ASI01–ASI10, NIST SP 800-63B-4, NIST PQC).
+1. **Classify the task** using [ROUTING.md](ROUTING.md) (34 task archetypes → exact 3–5 file reading list + required verification commands).
+2. **Enforce non-negotiable invariants** from [RULES.md](RULES.md) (R-001 through R-282) and [security.md](security.md) (OWASP Top 10, OWASP Agentic ASI01–ASI10, NIST SP 800-63B, NIST PQC).
 3. **Locate domain guides fast** via [index.json](index.json) (machine-readable catalog with tags, archetypes, and exact paths).
-4. **Prevent requirement omission & Context Rot** using [agents/zero-missed-requirements.md](agents/zero-missed-requirements.md), [agents/agentic-sdlc-harness-architecture.md](agents/agentic-sdlc-harness-architecture.md), and `scripts/req-ledger.py` whenever a task has ≥ 4 requirements or strict negative constraints (R-261–R-272).
+4. **Prevent requirement omission & Context Rot** using [agents/zero-missed-requirements.md](agents/zero-missed-requirements.md), [agents/software-factory.md](agents/software-factory.md), [agents/agentic-sdlc-harness-architecture.md](agents/agentic-sdlc-harness-architecture.md), and `scripts/req-ledger.py` whenever a task has ≥ 4 requirements or strict negative constraints (R-261–R-282).
 5. **Apply unified agent stack discipline** from [agents/unified-agent-stacks.md](agents/unified-agent-stacks.md) (`pstack`, `tstack`, `gstack`, `kstack`, `superpowers`, `compound-engineering`), [agents/code-forensics-interrogation.md](agents/code-forensics-interrogation.md), and [agents.md](agents.md) (Always/Ask/Never boundaries, 3-strike escalation).
 
 ---
 
 ## 2. Non-Negotiable Engineering Invariants
 
+- **Evergreen Guidance — Verify Versions Dynamically**: DevSkill teaches timeless architecture and modern idioms, not frozen release pins. Any version numbers in domain examples are illustrative capability references only; always read the target repo's manifests/lockfiles first and verify current official stable/LTS releases before scaffolding or upgrading (R-281, R-282).
 - **Zero Placeholders & Zero Mock Data in Production**: Never ship `TODO`/`FIXME`/`TBD` stubs (R-001) or hardcoded mock records in production paths (R-002).
 - **Direct Execution Proof**: Never claim tests, builds, or linters passed without executing them and verifying Exit Code `0` (R-004, R-181, R-202).
 - **Red-Green TDD on Bug Fixes**: Reproduce defects with a failing test before modifying production code (R-005, R-183).
-- **Strict Static Typing & Boundary Validation**: Ban `any` / `@ts-ignore` / `# type: ignore` (R-034). Validate every external boundary with Zod, Pydantic, or strict schemas (R-060).
-- **Security by Default**: Parameterized queries only (R-061), tenant-scoped AuthZ / zero IDOR (R-063), zero secrets in git (R-064), fail-closed error handling (OWASP A10:2025 / R-232), and least-agency tool permissions (OWASP ASI02/ASI03 / R-228).
+- **Strict Static Typing & Boundary Validation**: Ban `any` / `@ts-ignore` / `# type: ignore` (R-034). Validate every external boundary with strict runtime schemas (R-060).
+- **Security by Default**: Parameterized queries only (R-061), tenant-scoped AuthZ / zero IDOR (R-063), zero secrets in git (R-064), fail-closed error handling (R-232), and least-agency tool permissions (R-228).
 - **Surgical Diffs**: Modify only lines required for the task (R-015, R-182). Never weaken or delete tests to force green (R-011, R-096).
-- **Zero-Missed-Requirements Ledger**: For tasks with ≥ 4 requirements or negative constraints, freeze every requirement in JSON (`req-ledger.py freeze`), recite open constraints at milestones, audit from a fresh read-only context, and pass `req-ledger.py gate --require-frozen` before completion (R-261–R-265).
+- **Software Factory & Zero-Missed-Requirements Discipline**: For complex tasks (≥ 4 requirements), freeze requirements in JSON (`req-ledger.py freeze`), recite constraints at milestones, audit from fresh context, and pass `req-ledger.py gate --require-frozen` (R-261–R-266). For automated production pipelines, enforce isolated sandboxes, independent Holdout Scenarios + Digital Twin Universes, SBOM/SLSA/Cosign provenance, and GitOps progressive rollback (R-278–R-280).
 
 ---
 

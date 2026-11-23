@@ -11,7 +11,7 @@
 
 ## 1. Title, Metadata & Scope
 
-Next.js 15 App Router fundamentally transitions React from a purely client-side or static generation framework into a unified distributed rendering model. Under this paradigm, React Server Components (RSC) execute exclusively on the server, streaming HTML and serialized flight data to the browser with zero client JavaScript bundle overhead. 
+Next.js 15/16 App Router fundamentally transitions React from a purely client-side or static generation framework into a unified distributed rendering model. Under this paradigm, React Server Components (RSC) execute exclusively on the server, streaming HTML and serialized flight data to the browser with zero client JavaScript bundle overhead. 
 
 However, teams adopting the App Router frequently stumble into critical production pitfalls:
 1. **Accidental Client-Side Leaks**: Importing database clients, ORM models, or private secret keys into files marked with `'use client'`, exposing backend credentials or causing client bundle bloat.
@@ -20,7 +20,7 @@ However, teams adopting the App Router frequently stumble into critical producti
 4. **Unprotected Server Actions**: Treating Server Actions as private RPCs without verifying authentication sessions, CSRF headers, or parsing inputs with Zod schemas.
 5. **Hydration Mismatches**: Accessing browser-only globals (`window`, `localStorage`, `navigator`) during the initial server-side pass.
 
-This standard establishes the engineering blueprint for authoring, scaling, and testing enterprise Next.js 15 applications using React Server Components, Partial Prerendering (PPR), React 19 Actions, and granular cache controls.
+This standard establishes the engineering blueprint for authoring, scaling, and testing enterprise Next.js 16 (and Next.js 15) applications using React Server Components, explicit Cache Components (`'use cache'`), React 19.2 Actions, `proxy.ts`, and granular tag-based invalidation.
 
 ---
 
@@ -28,17 +28,17 @@ This standard establishes the engineering blueprint for authoring, scaling, and 
 
 > **"Default to React Server Components; Push Interactivity to Leaf Nodes; Isolate Server Secrets Behind `server-only`; Never Mutate State Without Strict Schema Validation."**
 
-### The Five Non-Negotiable Laws of Next.js 15
+### The Five Non-Negotiable Laws of Next.js 16 App Router
 
 1. **Server-First Component Architecture**: Every component is a Server Component by default. Add `'use client'` ONLY at the lowest possible leaf node in the DOM tree where browser events (`onClick`, `onChange`), client state (`useState`, `useReducer`), or browser APIs (`window`, WebSockets) are strictly required.
 2. **Strict Secret Isolation (`server-only`)**: Any module that interacts with databases, secret keys, or private APIs MUST import the `'server-only'` package. This turns any accidental import into a Client Component into an immediate compile-time build failure.
 3. **Zero Unvalidated Server Actions**: Server Actions are public HTTP endpoints (`POST`). They MUST authenticate user sessions, parse all arguments through Zod/Valibot schemas, and handle errors within typed RFC 9457 error boundaries.
 4. **Streaming Suspense for Slow Data**: Never block the initial Time to First Byte (TTFB) on slow third-party APIs or complex database queries. Wrap slow components in React `<Suspense>` boundaries with accessible skeleton fallbacks.
-5. **Granular Cache Invalidation**: Prefer `revalidateTag('tag-name')` over `revalidatePath()`. Structure cache tags around specific domain entities (`product:123`, `user:456:orders`) to prevent catastrophic cache churn.
+5. **Explicit Caching & Granular Invalidation**: Use opt-in `'use cache'` + `cacheLife()` + `cacheTag()` (Next.js 16) and `updateTag()` / `revalidateTag('entity:id')` instead of broad `revalidatePath('/', 'layout')`.
 
 ---
 
-## 3. Architecture & Next.js 15 Runtime Internals
+## 3. Architecture & Next.js 16 Runtime Internals
 
 ### 3.1 The Component Execution Model: RSC vs. Client Components
 
@@ -315,21 +315,23 @@ export function OrderForm({ productId, productName, unitPriceCents }: OrderFormP
 
 ---
 
-### 4.2 Streaming RSC Page with Partial Prerendering (PPR)
+### 4.2 Streaming RSC Page with Next.js 16 Cache Components (`'use cache'`)
 
 ```tsx
 // app/dashboard/orders/page.tsx
 import { Suspense } from "react";
+import { cacheLife, cacheTag } from "next/cache";
 import "server-only";
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { redirect } from "next/navigation";
 
-// Enable Next.js 15 Partial Prerendering on this route
-export const experimental_ppr = true;
+// Explicit Cache Component: cached static/shared catalog header
+async function DashboardHeader() {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("dashboard:header");
 
-// Static component renders instantly into the edge HTML shell
-function DashboardHeader() {
   return (
     <div className="border-b border-neutral-200 pb-4 dark:border-neutral-800">
       <h1 className="text-2xl font-bold tracking-tight">Orders Dashboard</h1>
@@ -348,7 +350,7 @@ function OrdersSkeleton() {
   );
 }
 
-// Dynamic component reads user session and queries DB
+// Dynamic component reads user session and queries DB (streamed via Suspense)
 async function DynamicOrdersList() {
   const session = await auth();
   if (!session?.user?.id) {
@@ -384,7 +386,7 @@ async function DynamicOrdersList() {
 export default function OrdersPage() {
   return (
     <main className="max-w-4xl mx-auto p-6 space-y-6">
-      {/* 1. Static Shell (Instant Edge TTFB) */}
+      {/* 1. Cached Shell (Instant TTFB via 'use cache') */}
       <DashboardHeader />
 
       {/* 2. Dynamic Hole (Streamed via React Suspense) */}
@@ -398,18 +400,18 @@ export default function OrdersPage() {
 
 ---
 
-### 4.3 Edge Middleware for Session Protection & Security Headers
+### 4.3 `proxy.ts` Network Boundary for Session Routing & Security Headers
 
 ```typescript
-// middleware.ts
+// proxy.ts (Next.js 16 standard network boundary; named middleware.ts in Next.js 15)
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const sessionToken = request.cookies.get("session_token")?.value;
 
-  // 1. Protected Route Gate
+  // 1. Lightweight Protected Route Gate (ALWAYS re-verify authorization in DAL!)
   if (pathname.startsWith("/dashboard") || pathname.startsWith("/admin")) {
     if (!sessionToken) {
       const loginUrl = new URL("/auth/login", request.url);
@@ -433,12 +435,6 @@ export function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    /*
-     * Match all request paths except:
-     * - _next/static (static files)
-     * - _next/image (image optimization files)
-     * - favicon.ico, sitemap.xml, robots.txt
-     */
     "/((?!_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml).*)",
   ],
 };
@@ -448,7 +444,7 @@ export const config = {
 
 ## 5. Security & Edge Runtime Bounds
 
-| Dimension | Risk / Vector | Next.js 15 Production Defense |
+| Dimension | Risk / Vector | Next.js 15/16 Production Defense |
 |---|---|---|
 | **Secret Leaking** | Accidental export of database client or API keys to browser | Enforce `'server-only'` import at top of all backend utility files |
 | **Server Action CSRF** | Cross-Site Request Forgery invoking actions | Next.js automatically validates `Origin` vs `Host` headers for all Server Actions |

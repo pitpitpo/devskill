@@ -1,15 +1,15 @@
 {
   "name": "devskill",
-  "version": "2.4.0",
-  "updated": "2026-11-20",
+  "version": "evergreen",
+  "version_policy": "evergreen-verify-latest",
   "spec_standard": "agentskills.io + AAIF AGENTS.md",
-  "description": "Production-grade software engineering standards, OWASP 2025 & Agentic AI security, deterministic agent routing, MCP/A2A protocols, framework/language guides, and CI gates.",
+  "description": "Evergreen production-grade software engineering standards, autonomous software factory pipelines, OWASP & Agentic AI security, deterministic agent routing, MCP/A2A protocols, language/framework/section mastery guides, and executable CI gates.",
   "stats": {
-    "total_documents": 125,
-    "total_lines": 46930,
-    "total_rules": 277,
-    "rule_range": "R-001..R-277",
-    "total_archetypes": 33,
+    "total_documents": 137,
+    "total_lines": 49606,
+    "total_rules": 282,
+    "rule_range": "R-001..R-282",
+    "total_archetypes": 34,
     "total_configs": 6,
     "total_scripts": 6
   },
@@ -18,7 +18,7 @@
       {
         "path": "AGENTS.md",
         "title": "AGENTS.md — Universal Repository Instructions for AI Coding Agents",
-        "lines": 55,
+        "lines": 56,
         "tags": [
           "agents",
           "universal",
@@ -41,7 +41,7 @@
       {
         "path": "BOOTSTRAP.md",
         "title": "⚡ Agent Intro Point: URL-Only Bootstrap Protocol (`BOOTSTRAP.md`)",
-        "lines": 63,
+        "lines": 64,
         "tags": [
           "bootstrap",
           "agent",
@@ -54,7 +54,7 @@
       {
         "path": "CLAUDE.md",
         "title": "🤖 Claude Code Guidelines & Configuration (`CLAUDE.md`)",
-        "lines": 146,
+        "lines": 148,
         "tags": [
           "claude",
           "code",
@@ -128,13 +128,14 @@
       },
       {
         "path": "README.md",
-        "title": "🚀 DevSkill v2.4: Autonomous Industry-Grade Engineering Library",
-        "lines": 62,
+        "title": "🚀 DevSkill: Evergreen Autonomous Software Factory & Engineering Library",
+        "lines": 64,
         "tags": [
           "devskill",
-          "v2",
+          "evergreen",
           "autonomous",
-          "industry-grade",
+          "software",
+          "factory",
           "engineering",
           "library"
         ]
@@ -142,7 +143,7 @@
       {
         "path": "ROUTING.md",
         "title": "🧭 Deterministic Agent Routing Matrix (`ROUTING.md`)",
-        "lines": 490,
+        "lines": 501,
         "tags": [
           "routing",
           "deterministic",
@@ -153,7 +154,7 @@
       {
         "path": "RULES.md",
         "title": "📜 Universal Engineering Rules (`RULES.md`)",
-        "lines": 514,
+        "lines": 531,
         "tags": [
           "rules",
           "universal",
@@ -162,14 +163,16 @@
       },
       {
         "path": "SKILL.md",
-        "title": "DevSkill: Autonomous Industry-Grade Engineering Library",
-        "lines": 111,
+        "title": "DevSkill: Evergreen Industry-Grade Engineering & Software Factory Library",
+        "lines": 117,
         "tags": [
           "skill",
           "devskill",
-          "autonomous",
+          "evergreen",
           "industry-grade",
           "engineering",
+          "software",
+          "factory",
           "library"
         ]
       },
@@ -209,7 +212,7 @@
       {
         "path": "specs.md",
         "title": "📐 DevSkill Technical Specification (`specs.md`)",
-        "lines": 250,
+        "lines": 276,
         "tags": [
           "specs",
           "devskill",
@@ -451,6 +454,19 @@
         ]
       },
       {
+        "path": "agents/software-factory.md",
+        "title": "🏭 Autonomous Software Factory Architecture (`agents/software-factory.md`)",
+        "lines": 243,
+        "tags": [
+          "agents",
+          "software",
+          "factory",
+          "autonomous",
+          "architecture",
+          "software-factory"
+        ]
+      },
+      {
         "path": "agents/sol-loop.md",
         "title": "🔁 Adversarial Single-Model Review Loop & Sol Protocol (`agents/sol-loop.md`)",
         "lines": 237,
@@ -655,7 +671,7 @@
       {
         "path": "frameworks/README.md",
         "title": "🚀 Frameworks Directory (`frameworks/`)",
-        "lines": 44,
+        "lines": 48,
         "tags": [
           "frameworks",
           "directory"
@@ -721,6 +737,29 @@
           "high-throughput",
           "microservices",
           "chi"
+        ]
+      },
+      {
+        "path": "frameworks/backend/hono-edge.md",
+        "title": "🔥 Hono & Edge Runtime Production Standard (`hono-edge.md`)",
+        "lines": 286,
+        "tags": [
+          "frameworks",
+          "backend",
+          "hono",
+          "edge",
+          "runtime",
+          "hono-edge"
+        ]
+      },
+      {
+        "path": "frameworks/backend/laravel.md",
+        "title": "🔴 Laravel Production Standard (`laravel.md`)",
+        "lines": 341,
+        "tags": [
+          "frameworks",
+          "backend",
+          "laravel"
         ]
       },
       {
@@ -836,7 +875,7 @@
       {
         "path": "frameworks/frontend/nextjs.md",
         "title": "⚡ Production Next.js 15/16 App Router & React Server Components Mastery (`nextjs.md`)",
-        "lines": 499,
+        "lines": 495,
         "tags": [
           "frameworks",
           "frontend",
@@ -932,7 +971,7 @@
       {
         "path": "frameworks/mobile/android-kotlin-compose.md",
         "title": "🤖 Native Android App Engineering: Kotlin 2.x & Jetpack Compose (`frameworks/mobile/android-kotlin-compose.md`)",
-        "lines": 111,
+        "lines": 183,
         "tags": [
           "frameworks",
           "mobile",
@@ -960,7 +999,7 @@
       {
         "path": "frameworks/mobile/ios-swiftui.md",
         "title": "🍎 Native iOS App Engineering: Swift 6 & SwiftUI (`frameworks/mobile/ios-swiftui.md`)",
-        "lines": 147,
+        "lines": 226,
         "tags": [
           "frameworks",
           "mobile",
@@ -1007,7 +1046,7 @@
       {
         "path": "languages/README.md",
         "title": "💻 Language Mastery Guides (`languages/`)",
-        "lines": 12,
+        "lines": 21,
         "tags": [
           "languages",
           "language",
@@ -1026,6 +1065,25 @@
           "c++23",
           "engineering",
           "c-cpp"
+        ]
+      },
+      {
+        "path": "languages/csharp.md",
+        "title": "🔷 C# Production Standard (`csharp.md`)",
+        "lines": 307,
+        "tags": [
+          "languages",
+          "csharp",
+          "c#"
+        ]
+      },
+      {
+        "path": "languages/dart.md",
+        "title": "🎯 Dart Production Standard (`dart.md`)",
+        "lines": 251,
+        "tags": [
+          "languages",
+          "dart"
         ]
       },
       {
@@ -1050,6 +1108,24 @@
         ]
       },
       {
+        "path": "languages/kotlin.md",
+        "title": "🟣 Kotlin Production Standard (`kotlin.md`)",
+        "lines": 267,
+        "tags": [
+          "languages",
+          "kotlin"
+        ]
+      },
+      {
+        "path": "languages/php.md",
+        "title": "🐘 PHP Production Standard (`php.md`)",
+        "lines": 270,
+        "tags": [
+          "languages",
+          "php"
+        ]
+      },
+      {
         "path": "languages/python.md",
         "title": "🐍 Python Production Standard (`python.md`)",
         "lines": 832,
@@ -1068,6 +1144,17 @@
         ]
       },
       {
+        "path": "languages/shell-bash.md",
+        "title": "🐚 Shell & Bash Production Standard (`shell-bash.md`)",
+        "lines": 223,
+        "tags": [
+          "languages",
+          "shell",
+          "bash",
+          "shell-bash"
+        ]
+      },
+      {
         "path": "languages/sql.md",
         "title": "🗄️ SQL Production Standard & Query Optimization (`sql.md`)",
         "lines": 983,
@@ -1076,6 +1163,15 @@
           "sql",
           "query",
           "optimization"
+        ]
+      },
+      {
+        "path": "languages/swift.md",
+        "title": "🦅 Swift Production Standard (`swift.md`)",
+        "lines": 283,
+        "tags": [
+          "languages",
+          "swift"
         ]
       },
       {
@@ -1092,7 +1188,7 @@
       {
         "path": "sections/README.md",
         "title": "🏗️ Cross-Cutting Architectural Sections (`sections/`)",
-        "lines": 29,
+        "lines": 50,
         "tags": [
           "sections",
           "cross-cutting",
@@ -1186,6 +1282,21 @@
         ]
       },
       {
+        "path": "sections/backend/auth-identity-iam.md",
+        "title": "🔐 Authentication, Authorization & Identity Architecture (`auth-identity-iam.md`)",
+        "lines": 202,
+        "tags": [
+          "sections",
+          "backend",
+          "auth",
+          "identity",
+          "iam",
+          "authentication",
+          "authorization",
+          "architecture"
+        ]
+      },
+      {
         "path": "sections/backend/background-jobs-queues.md",
         "title": "⚡ Production Background Jobs, Queues & Distributed Workflows",
         "lines": 224,
@@ -1222,6 +1333,21 @@
           "monolith",
           "architecture",
           "decision"
+        ]
+      },
+      {
+        "path": "sections/backend/realtime-websockets-sse.md",
+        "title": "⚡ Real-Time Systems: WebSockets, SSE & Streaming (`realtime-websockets-sse.md`)",
+        "lines": 190,
+        "tags": [
+          "sections",
+          "backend",
+          "realtime",
+          "websockets",
+          "sse",
+          "real-time",
+          "streaming",
+          "realtime-websockets-sse"
         ]
       },
       {
@@ -1277,6 +1403,21 @@
           "migrations",
           "zero-downtime",
           "schema-migrations"
+        ]
+      },
+      {
+        "path": "sections/devops-infrastructure/cloud-networking-edge.md",
+        "title": "🌐 Cloud Networking, Edge & Zero-Trust Mesh (`cloud-networking-edge.md`)",
+        "lines": 218,
+        "tags": [
+          "sections",
+          "devops",
+          "infrastructure",
+          "cloud",
+          "networking",
+          "edge",
+          "zero-trust",
+          "mesh"
         ]
       },
       {
@@ -1391,17 +1532,6 @@
           "valuation",
           "erp-enterprise",
           "inventory-supply-chain"
-        ]
-      },
-      {
-        "path": "sections/frontend/accessibility-a11y.md",
-        "title": "Accessibility (a11y) — Production Guide",
-        "lines": 952,
-        "tags": [
-          "sections",
-          "frontend",
-          "accessibility",
-          "a11y"
         ]
       },
       {
@@ -1531,13 +1661,14 @@
     "pipelines": [
       {
         "path": "pipelines/README.md",
-        "title": "🚀 CI/CD & Automation Pipelines (`pipelines/`)",
-        "lines": 9,
+        "title": "🚀 CI/CD & Software Factory Pipelines (`pipelines/`)",
+        "lines": 13,
         "tags": [
           "pipelines",
           "ci",
           "cd",
-          "automation"
+          "software",
+          "factory"
         ]
       },
       {
@@ -1594,6 +1725,20 @@
           "dast",
           "sca",
           "container"
+        ]
+      },
+      {
+        "path": "pipelines/software-factory-pipeline.md",
+        "title": "⚙️ Automated Software Factory Pipeline Blueprint (`pipelines/software-factory-pipeline.md`)",
+        "lines": 297,
+        "tags": [
+          "pipelines",
+          "software",
+          "factory",
+          "pipeline",
+          "automated",
+          "blueprint",
+          "software-factory-pipeline"
         ]
       }
     ],
@@ -1667,7 +1812,7 @@
       {
         "path": "_coordination/STATUS.md",
         "title": "DevSkill Governance & Audit Status (`_coordination/STATUS.md`)",
-        "lines": 25,
+        "lines": 24,
         "tags": [
           "coordination",
           "status",
@@ -1701,9 +1846,13 @@
       "name": "New Backend API Endpoint / Webhook Handler",
       "files": [
         "sections/backend/api-design.md",
+        "sections/backend/realtime-websockets-sse.md",
         "security.md",
+        "sections/backend/auth-identity-iam.md",
         "frameworks/backend/fastapi.md",
         "frameworks/backend/nestjs.md",
+        "frameworks/backend/hono-edge.md",
+        "frameworks/backend/laravel.md",
         "sections/testing-qa/integration-contract.md"
       ],
       "rules": [
@@ -1794,6 +1943,7 @@
       "name": "Security Audit & Vulnerability Remediation",
       "files": [
         "security.md",
+        "sections/backend/auth-identity-iam.md",
         "pipelines/security-scanning-sast.md",
         "agents/tdd-reproduction.md"
       ],
@@ -1811,11 +1961,13 @@
     },
     {
       "id": 8,
-      "name": "CI/CD Pipeline & Deployment Automation",
+      "name": "CI/CD Pipeline, Cloud Networking & Deployment Automation",
       "files": [
         "DEPLOYMENT.md",
         "pipelines/github-actions.md",
+        "languages/shell-bash.md",
         "sections/devops-infrastructure/docker-containers.md",
+        "sections/devops-infrastructure/cloud-networking-edge.md",
         "pipelines/deployment-strategies.md"
       ],
       "rules": [
@@ -2282,6 +2434,27 @@
         "R-276",
         "R-277"
       ]
+    },
+    {
+      "id": 34,
+      "name": "Autonomous Software Factory & End-to-End Automated Production Pipeline",
+      "files": [
+        "agents/software-factory.md",
+        "pipelines/software-factory-pipeline.md",
+        "agents/zero-missed-requirements.md",
+        "agents/agentic-sdlc-harness-architecture.md",
+        "RULES.md"
+      ],
+      "rules": [
+        "R-267",
+        "R-270",
+        "R-271",
+        "R-278",
+        "R-279",
+        "R-280",
+        "R-281",
+        "R-282"
+      ]
     }
   ],
   "scaffolding_configs": [
@@ -2329,7 +2502,7 @@
     },
     {
       "path": "scripts/validate-skill.py",
-      "lines": 673
+      "lines": 674
     },
     {
       "path": "workflows/scripts/pr-wait",
