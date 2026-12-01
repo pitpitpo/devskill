@@ -13,7 +13,7 @@
 |---|---|
 | **Skill Name** | `agent-orchestration-engine` |
 | **Applicability Scope** | Multi-Agent Coordination, Parallel Worker Management, Hierarchical Task Decomposition, Distributed Saga Transactions, Reconciler State Convergence |
-| **Prerequisites** | [`agents.md`](../agents.md), [`agents/poteto-discipline.md`](poteto-discipline.md), [`agents/arena-evaluator.md`](arena-evaluator.md), [`ROUTING.md`](../ROUTING.md), [`RULES.md`](../RULES.md) |
+| **Prerequisites** | [`AGENT_PROTOCOLS.md`](../AGENT_PROTOCOLS.md), [`agents/poteto-discipline.md`](poteto-discipline.md), [`agents/arena-evaluator.md`](arena-evaluator.md), [`ROUTING.md`](../ROUTING.md), [`RULES.md`](../RULES.md) |
 | **Governing Rules** | **R-001** (Zero TODOs), **R-015** (Surgical diffs), **R-181** (Prove-it-works), **R-187** (Jittered backoff), **R-188** (Task lifecycle ownership), **R-191** to **R-200** (Orchestrator Invariants) |
 | **Version Standard** | SemVer 2.0.0 (Production Enterprise Standard) |
 | **Last Updated** | 2026-11-17 (Frontier Labs & Big Tech Synthesis) |

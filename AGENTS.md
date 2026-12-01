@@ -2,7 +2,7 @@
 
 > **Standard**: Open `AGENTS.md` Specification (Linux Foundation Agentic AI Foundation / AAIF)  
 > **Applies To**: Claude Code, OpenAI Codex, Cursor, GitHub Copilot, Gemini CLI, and all autonomous coding agents operating in this repository or consuming `devskill`.  
-> **Skill Entrypoint**: [SKILL.md](SKILL.md) | **URL-Only Bootstrap**: [BOOTSTRAP.md](BOOTSTRAP.md) | **Detailed Agent Protocols**: [agents.md](agents.md)
+> **Skill Entrypoint**: [SKILL.md](SKILL.md) | **URL-Only Bootstrap**: [BOOTSTRAP.md](BOOTSTRAP.md) | **Detailed Agent Protocols**: [AGENT_PROTOCOLS.md](AGENT_PROTOCOLS.md)
 
 > **⚡ Given Only a URL to This Skill?** Follow [BOOTSTRAP.md](BOOTSTRAP.md) first: use a unique temporary directory for a shallow clone (if shell/git is available) or resolve `<RAW_BASE>/` via HTTP, then follow the progressive-disclosure read order below (load only the guides relevant to the task; never commit DevSkill files into the user's project).
 
@@ -16,7 +16,7 @@ Load ONLY the files needed for your task archetype — do not dump the entire re
 2. **Enforce non-negotiable invariants** from [RULES.md](RULES.md) (R-001 through R-282) and [security.md](security.md) (OWASP Top 10, OWASP Agentic ASI01–ASI10, NIST SP 800-63B, NIST PQC).
 3. **Locate domain guides fast** via [index.json](index.json) (machine-readable catalog with tags, archetypes, and exact paths).
 4. **Reduce requirement-omission risk** using [agents/zero-missed-requirements.md](agents/zero-missed-requirements.md), [agents/software-factory.md](agents/software-factory.md), [agents/agentic-sdlc-harness-architecture.md](agents/agentic-sdlc-harness-architecture.md), and `scripts/req-ledger.py` for complex tasks. The ledger tracks identified requirements and attestations; it cannot guarantee completeness or independently verify evidence.
-5. **Apply unified agent stack discipline** from [agents/unified-agent-stacks.md](agents/unified-agent-stacks.md) (`pstack`, `tstack`, `gstack`, `kstack`, `superpowers`, `compound-engineering`), [agents/code-forensics-interrogation.md](agents/code-forensics-interrogation.md), and [agents.md](agents.md) (Always/Ask/Never boundaries, 3-strike escalation).
+5. **Apply unified agent stack discipline** from [agents/unified-agent-stacks.md](agents/unified-agent-stacks.md) (`pstack`, `tstack`, `gstack`, `kstack`, `superpowers`, `compound-engineering`), [agents/code-forensics-interrogation.md](agents/code-forensics-interrogation.md), and [AGENT_PROTOCOLS.md](AGENT_PROTOCOLS.md) (Always/Ask/Never boundaries, 3-strike escalation).
 
 ---
 

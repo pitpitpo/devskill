@@ -36,7 +36,7 @@
 
 ### 1.2 Boundary & Authority Check
 - Verify write permissions and workspace sandboxing (stay strictly within the target repository root; R-173).
-- Check the **Always / Ask / Never** boundaries in [`agents.md`](../agents.md#5-always--ask--never-boundaries).
+- Check the **Always / Ask / Never** boundaries in [`AGENT_PROTOCOLS.md`](../AGENT_PROTOCOLS.md#5-always--ask--never-boundaries).
 - Determine whether the task requires any **ASK** actions (e.g., adding a new dependency, dropping columns, breaking API contracts).
 
 ### 1.3 Clarification Thresholds
@@ -192,7 +192,7 @@
 **Objective**: Deliver a comprehensive, verifiable final report to stakeholders.
 
 ### 8.1 Final Delivery Report Assembly
-- Assemble the mandatory report template defined in [`agents.md`](../agents.md#10-mandatory-final-report-format).
+- Assemble the mandatory report template defined in [`AGENT_PROTOCOLS.md`](../AGENT_PROTOCOLS.md#10-mandatory-final-report-format).
 - Include:
   1. Executive Summary & Status (COMPLETED / BLOCKED).
   2. Table of Verified File Changes (Created / Modified paths).

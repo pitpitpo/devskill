@@ -58,6 +58,40 @@ def iter_repo_files(root: Path) -> list[Path]:
     return sorted(results, key=lambda p: p.relative_to(root).as_posix())
 
 
+def find_case_insensitive_path_collisions(root: Path) -> list[str]:
+    """Find file or directory names that collide on case-insensitive filesystems."""
+    seen_children: dict[tuple[str, ...], dict[str, tuple[str, str]]] = {}
+    collisions: set[str] = set()
+    paths = sorted(root.rglob("*"), key=lambda path: path.relative_to(root).as_posix())
+
+    for path in paths:
+        relative_parts = path.relative_to(root).parts
+        if any(part in SKIP_DIRS for part in relative_parts):
+            continue
+
+        folded_parent: tuple[str, ...] = ()
+        actual_prefix: list[str] = []
+        for part in relative_parts:
+            folded_name = part.casefold()
+            current_path = "/".join((*actual_prefix, part))
+            siblings = seen_children.setdefault(folded_parent, {})
+            previous = siblings.get(folded_name)
+            if previous is not None and previous[0] != part:
+                left, right = sorted(
+                    (previous[1], current_path), key=lambda item: (item.casefold(), item)
+                )
+                collisions.add(
+                    f"case-insensitive path collision: '{left}' and '{right}'"
+                )
+            else:
+                siblings.setdefault(folded_name, (part, current_path))
+
+            folded_parent += (folded_name,)
+            actual_prefix.append(part)
+
+    return sorted(collisions)
+
+
 def _unquote_yaml_scalar(raw: str) -> tuple[str, bool]:
     """Return (value, is_explicitly_quoted) for a single-line YAML scalar."""
     val = raw.strip()
@@ -616,6 +650,7 @@ def validate_repo(root: Path, write_index: bool = False) -> list[str]:
     all_files = iter_repo_files(root)
     md_files = [p for p in all_files if p.suffix == ".md"]
 
+    errors.extend(find_case_insensitive_path_collisions(root))
     errors.extend(validate_skill_frontmatter(root / "SKILL.md"))
     errors.extend(find_forbidden_paths(root, all_files))
     errors.extend(find_broken_links(root, md_files))

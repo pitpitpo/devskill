@@ -29,6 +29,17 @@
         ]
       },
       {
+        "path": "AGENT_PROTOCOLS.md",
+        "title": "🤖 Autonomous Agent Operating Protocols (`AGENT_PROTOCOLS.md`)",
+        "lines": 246,
+        "tags": [
+          "agent",
+          "protocols",
+          "autonomous",
+          "operating"
+        ]
+      },
+      {
         "path": "ARCHITECTURE.md",
         "title": "ARCHITECTURE.md — System Design & Architecture Principles",
         "lines": 255,
@@ -173,18 +184,6 @@
           "software",
           "factory",
           "blueprint"
-        ]
-      },
-      {
-        "path": "agents.md",
-        "title": "🤖 Autonomous Agent Operating Protocols (`agents.md`)",
-        "lines": 246,
-        "tags": [
-          "agents",
-          "autonomous",
-          "agent",
-          "operating",
-          "protocols"
         ]
       },
       {
@@ -2037,7 +2036,7 @@
       "name": "Multi-Agent Orchestration & Workflow Automation",
       "files": [
         "agents/orchestrator.md",
-        "agents.md",
+        "AGENT_PROTOCOLS.md",
         "agents/arena-evaluator.md",
         "agents/poteto-discipline.md",
         "RULES.md"
@@ -2541,11 +2540,11 @@
     },
     {
       "path": "scripts/test_devskill.py",
-      "lines": 588
+      "lines": 600
     },
     {
       "path": "scripts/validate-skill.py",
-      "lines": 697
+      "lines": 732
     },
     {
       "path": "workflows/scripts/pr-wait",

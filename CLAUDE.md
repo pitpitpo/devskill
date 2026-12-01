@@ -4,7 +4,7 @@
 > **Universal Sibling Standard**: [`AGENTS.md`](AGENTS.md)  
 > **Mandatory Core Imports**:
 > - [`BOOTSTRAP.md`](BOOTSTRAP.md) — URL-only agent intro point and remote activation protocol.
-> - [`agents.md`](agents.md) — Autonomous agent operating protocols, personas, boundaries, and reporting formats.
+> - [`AGENT_PROTOCOLS.md`](AGENT_PROTOCOLS.md) — Autonomous agent operating protocols, personas, boundaries, and reporting formats.
 > - [`RULES.md`](RULES.md) — Non-negotiable engineering rules (R-001 through R-282) and CI scan patterns.
 > - [`ROUTING.md`](ROUTING.md) — 34-archetype task-routing reference and prescribed reading lists.
 > - [`agents/software-factory.md`](agents/software-factory.md) — End-to-end automated software production assembly line.
@@ -13,7 +13,7 @@
 
 ## 1. Core Operating Principles
 
-When Claude Code operates in a repository governed by DevSkill, it MUST adhere strictly to [`agents.md`](agents.md) and [`RULES.md`](RULES.md):
+When Claude Code operates in a repository governed by DevSkill, it MUST adhere strictly to [`AGENT_PROTOCOLS.md`](AGENT_PROTOCOLS.md) and [`RULES.md`](RULES.md):
 
 1. **Anti-Hallucination, Evergreen Truth & Dynamic Version Verification (R-003, R-006, R-281, R-282)**:
    - Verify every library API, package name, and schema by reading local manifests/lockfiles or installed definitions before writing code.

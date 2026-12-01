@@ -50,7 +50,7 @@ When tasked with designing, architecting, implementing, auditing, operating a so
    ├── RULES.md       (Engineering policies and guidance: R-001 through R-282)
    ├── security.md    (OWASP Top 10, OWASP Agentic ASI01–ASI10, NIST 800-63B, PQC)
    ├── agents/zero-missed-requirements.md (Freeze JSON ledger via req-ledger.py when >= 4 requirements)
-   └── AGENTS.md / agents.md (Execution safety, Always/Ask/Never boundaries, 3-strike triage)
+   └── AGENTS.md / AGENT_PROTOCOLS.md (Execution safety, Always/Ask/Never boundaries, 3-strike triage)
        │
        ▼
 3. Consult Decision Matrix (decisions.md) & Arena Evaluator (agents/arena-evaluator.md)

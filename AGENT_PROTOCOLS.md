@@ -1,4 +1,4 @@
-# 🤖 Autonomous Agent Operating Protocols (`agents.md`)
+# 🤖 Autonomous Agent Operating Protocols (`AGENT_PROTOCOLS.md`)
 
 > **Classification**: Agent Execution Standards, Operational Boundaries & Safety Guardrails  
 > **Target Audience**: Autonomous AI Agents, Coding Copilots, LLM Orchestration Engines, and Software Engineers  
@@ -23,7 +23,7 @@ When an agent is initialized in a repository equipped with DevSkill, it MUST con
 
 | Step | File | Purpose & Verification Scope |
 |---|---|---|
-| **1** | [`AGENTS.md`](AGENTS.md), [`agents.md`](agents.md), [`agents/poteto-discipline.md`](agents/poteto-discipline.md) & [`agents/orchestrator.md`](agents/orchestrator.md) | Universal AAIF entrypoint, self-protocols, personas, boundaries, orchestrator DAG topologies, minimal diffs (`deslop`), and `prove-it-works` proof. |
+| **1** | [`AGENTS.md`](AGENTS.md), [`AGENT_PROTOCOLS.md`](AGENT_PROTOCOLS.md), [`agents/poteto-discipline.md`](agents/poteto-discipline.md) & [`agents/orchestrator.md`](agents/orchestrator.md) | Universal AAIF entrypoint, self-protocols, personas, boundaries, orchestrator DAG topologies, minimal diffs (`deslop`), and `prove-it-works` proof. |
 | **2** | [`ROUTING.md`](ROUTING.md) | Task-routing matrix with 34 documented archetypes and prescribed reading lists and verification suggestions. Classification and compliance remain model/harness dependent. |
 | **3** | [`RULES.md`](RULES.md) | Curated engineering rules (R-001 through R-282); only selected patterns are scanned by the bundled CI helper. |
 | **4** | [`index.json`](index.json) | Fast machine-readable semantic index with tags, archetypes, and line counts across all modules. |

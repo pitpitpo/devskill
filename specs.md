@@ -35,7 +35,7 @@ Modern software engineering demands high-velocity delivery without sacrificing s
   ├──────────────┤   ├──────────────┤             ├──────────────┤   ├──────────────┤
   │ RULES.md     │   │ decisions.md │             │ frameworks/  │   │ workflows/   │
   │ security.md  │   │              │             │ sections/    │   │ pipelines/   │
-  │ agents.md    │   │ Trade-off    │             │ languages/   │   │ scaffolding/ │
+  │ AGENT_PROTOCOLS.md │   │ Trade-off    │             │ languages/   │   │ scaffolding/ │
   │              │   │ Matrices     │             │ Deep Guides  │   │ Automation   │
   └──────────────┘   └──────────────┘             └──────────────┘   └──────────────┘
 ```
@@ -68,7 +68,7 @@ devskill/
 ├── RULES.md                          # Non-Negotiable Universal Engineering Rules (R-001–R-282)
 ├── ROUTING.md                        # 34-Archetype Task-Routing Reference
 ├── security.md                       # OWASP Top 10, Agentic ASI01–ASI10, NIST 800-63B, NIST PQC
-├── agents.md                         # Detailed Autonomous Agent Protocols & Boundaries
+├── AGENT_PROTOCOLS.md               # Detailed Autonomous Agent Protocols & Boundaries
 ├── decisions.md                      # Tech Stack, Architecture & MCP/A2A Decision Matrices
 ├── DEFINITION_OF_DONE.md             # 100-Point Dual-Threshold Ship Gate Rubric
 ├── ARCHITECTURE.md                   # System Design & Architecture Principles

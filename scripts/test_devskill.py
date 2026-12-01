@@ -241,6 +241,18 @@ class TestValidateSkillUnit(unittest.TestCase):
             self.assertEqual(len(errs), 1)
             self.assertIn("does-not-exist.md", errs[0])
 
+    def test_case_insensitive_path_collision_is_reported(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            (root / "AGENTS.md").write_text("Uppercase entrypoint\n", encoding="utf-8")
+            (root / "agents.md").write_text("Lowercase protocol\n", encoding="utf-8")
+
+            errors = validate_skill.find_case_insensitive_path_collisions(root)
+
+            self.assertEqual(len(errors), 1)
+            self.assertIn("AGENTS.md", errors[0])
+            self.assertIn("agents.md", errors[0])
+
 
 class TestCiGateScript(unittest.TestCase):
     GATE = REPO_ROOT / "scripts" / "ci-gate.sh"
