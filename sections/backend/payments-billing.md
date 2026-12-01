@@ -623,11 +623,15 @@ CREATE TABLE entitlements (
 | Retrying hard declines on a tight loop | Network penalties, higher decline rates | Classify declines; spaced schedule; stop on hard declines |
 | One webhook secret/key shared across environments | Test events mutate production data | Per-environment secrets; verify live/test flag |
 | Holding a DB transaction open across the PSP call | Lock contention, pool exhaustion during PSP slowness | Commit attempt row → call PSP → short follow-up transaction |
+| Async webhook handler (needed for the raw body) runs a synchronous DB transaction on the event loop | A second delivery blocks the loop waiting for a lock whose holder needs that same loop to commit: concurrent deliveries hang | `await request.body()`, then run the whole transaction, including commit, in a worker thread or with an async driver |
+| Amount or ID validated only as "positive integer" | A huge integer overflows the column and returns 500, which the provider retries | Set an upper bound within the column range; reject booleans, strings and fractions |
+| Strict schema applied before checking the event type | New event types fail validation and are redelivered | Read the type first; acknowledge unknown types, then validate the known payload |
 
 ---
 
 ## 7. Verification Checklist
 
+- [ ] Tests send the same event concurrently, an unknown event type, and out-of-range amounts; none hang or return 500.
 - [ ] Integration model chosen deliberately from §3.1; no application code path, log, or analytics tool can observe a PAN or CVC; PCI obligations confirmed with the acquirer/QSA.
 - [ ] Every PSP mutation (payment, refund, subscription change, usage report) sends an idempotency key that is persisted before the call and reused on retry.
 - [ ] Webhook route verifies the signature on the raw body, rejects stale timestamps, dedupes on event ID with a unique constraint, and returns 2xx for duplicates.

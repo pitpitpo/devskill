@@ -1051,6 +1051,8 @@ async def good_export_pdf(data: ReportData):
     return Response(content=pdf_bytes, media_type="application/pdf")
 ```
 
+A synchronous database transaction in `async def` is the dangerous version of this. If a `yield` dependency commits after the handler returns, one request can hold a lock while another blocks the event loop waiting for it, so the first can never commit. Keep begin, work and commit together in one `run_in_threadpool` call, or use an async driver.
+
 ### Pattern 2: Database Session Handling
 ```python
 # ❌ BAD: Session created globally or kept open without transaction boundaries
