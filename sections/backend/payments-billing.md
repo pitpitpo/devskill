@@ -114,6 +114,95 @@ When the provider computes invoices, **do not re-implement its proration or tax 
 
 ## 4. Concrete Production Code & Patterns
 
+### 4.0 Inbound Webhook Without a Provider SDK (Python)
+
+Prefer the provider's SDK verifier. Without one, every branch below is a failure that has reached production: a missing secret, a replayed request, a non-ASCII header, a body that is valid JSON but not an object, coerced amounts, and an unrecognized event type.
+
+```python
+import hashlib
+import hmac
+import json
+import time
+from typing import Annotated, Literal
+
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
+
+TOLERANCE_SECONDS = 300  # bounds replay; allow for clock skew and delivery delay
+HANDLED = {"payment.succeeded", "payment.refunded"}
+
+
+class WebhookRejected(Exception):
+    """Map to 400. Never log the signature or the body."""
+
+
+class NotConfigured(Exception):
+    """Map to 503 so that the provider retries once the secret is set."""
+
+
+def verify(header: str | None, raw: bytes, secret: str, now: float | None = None) -> None:
+    if not secret:
+        raise NotConfigured  # an empty key would let anyone sign
+    timestamp, signatures = "", []
+    for item in (header or "").split(","):
+        name, _, value = item.strip().partition("=")
+        if name == "t":
+            timestamp = value
+        elif name == "v1":
+            signatures.append(value)  # several during secret rotation
+    if not (timestamp.isascii() and timestamp.isdigit() and len(timestamp) <= 12):
+        raise WebhookRejected
+    current = time.time() if now is None else now
+    if abs(current - int(timestamp)) > TOLERANCE_SECONDS:
+        raise WebhookRejected
+    expected = hmac.new(secret.encode(), timestamp.encode() + b"." + raw, hashlib.sha256)
+    digest = expected.hexdigest().encode()
+    # Compare bytes: compare_digest raises TypeError on non-ASCII str.
+    if not any(hmac.compare_digest(digest, s.encode("utf-8", "replace")) for s in signatures):
+        raise WebhookRejected
+
+
+class PaymentData(BaseModel):
+    # strict: "5", 5.0 and true are rejected instead of being coerced to an integer
+    model_config = ConfigDict(strict=True)
+    payment_id: Annotated[str, Field(min_length=1, max_length=200)]
+    user_id: Annotated[int, Field(gt=0, lt=2**63)]
+    credits: Annotated[int, Field(gt=0, le=1_000_000_000)]  # business cap, inside the column range
+
+
+class PaymentEvent(BaseModel):
+    model_config = ConfigDict(strict=True)
+    id: Annotated[str, Field(min_length=1, max_length=200)]
+    type: Literal["payment.succeeded", "payment.refunded"]
+    data: PaymentData
+
+
+def parse(raw: bytes) -> PaymentEvent | None:
+    """Return None for an event type we do not handle: acknowledge it with 200."""
+    try:
+        body = json.loads(raw)
+    except (ValueError, RecursionError):  # ValueError covers bad JSON and bad UTF-8
+        raise WebhookRejected from None
+    if not isinstance(body, dict) or not isinstance(body.get("type"), str):
+        raise WebhookRejected
+    if body["type"] not in HANDLED:
+        return None
+    try:
+        return PaymentEvent.model_validate(body)
+    except ValidationError:
+        raise WebhookRejected from None
+```
+
+Then apply the event in **one** transaction, off the event loop:
+
+| Situation | Rule |
+|---|---|
+| Same event ID again | Return 200, change nothing |
+| New event ID, same `payment_id` already applied | Return 200, change nothing: dedupe on the business object too |
+| Refund arrives before its payment | Record the refund against `payment_id` so the later payment nets to zero, or return 409 without recording the event so that the provider retries |
+| Refund amount | Use the amount stored for the payment, not the one in the refund event |
+| Unknown user | Do not raise 500. Return a non-2xx without recording the event if a retry could succeed; otherwise record it for reconciliation and return 200 |
+| Spending a balance | `UPDATE ... SET balance = balance - n WHERE id = ? AND balance >= n` and check the row count; a separate read first allows double spending |
+
 ### 4.1 Schema (PostgreSQL)
 
 ```sql

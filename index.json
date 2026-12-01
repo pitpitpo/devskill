@@ -6,7 +6,7 @@
   "description": "Curated software engineering references, software factory blueprints, security guidance, task-routing matrices, MCP/A2A references, language/framework guides, and focused helper scripts.",
   "stats": {
     "total_documents": 171,
-    "total_lines": 75776,
+    "total_lines": 75865,
     "total_rules": 282,
     "rule_range": "R-001..R-282",
     "total_archetypes": 34,
@@ -1457,7 +1457,7 @@
       {
         "path": "sections/backend/payments-billing.md",
         "title": "💳 Payments, Billing & Subscription Architecture (`payments-billing.md`)",
-        "lines": 648,
+        "lines": 737,
         "tags": [
           "sections",
           "backend",

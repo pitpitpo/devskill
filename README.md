@@ -46,7 +46,7 @@
 
 ## Model Quality and Evaluation Limits
 
-DevSkill is documentation plus helper scripts, not a model, runtime policy engine, or universal agent harness. Prompt instructions cannot guarantee that every model follows them, remove hallucinations, or outperform a benchmark. This checkout contains no model-invocation evaluation suite or cross-model benchmark results, so model quality and compatibility claims are **unverified**. To make a scoped performance claim, run a documented, held-out task set against named model versions and harnesses, report task-level results and costs, and retain reproducible artifacts.
+DevSkill is documentation plus helper scripts, not a model, runtime policy engine, or universal agent harness. Prompt instructions cannot guarantee that every model follows them, remove hallucinations, or outperform a benchmark. This checkout contains no model-invocation evaluation suite, so model quality and compatibility claims are **unverified**. One informal trial at commit `6ac337f` (one FastAPI payments-webhook task, 39 hidden checks written by the maintainers' agent, **one run per cell**, not reproducible from this checkout) gave: Beam Free 29 without / 33 with the skill, Big Pickle 31 / 34, DeepSeek V4.1 Flash Free 34 / 37, Gemini 4 Hydrogen (medium) 35 / 36. Several checks are variants of one behavior, and two with-skill runs failed checks that the plain run passed. Treat it as a hint, not a benchmark. To make a scoped performance claim, run a documented, held-out task set against named model versions and harnesses, report task-level results and costs, and retain reproducible artifacts.
 
 ---
 
