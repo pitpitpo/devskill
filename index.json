@@ -5,8 +5,8 @@
   "spec_standard": "agentskills.io + AAIF AGENTS.md",
   "description": "Curated software engineering references, software factory blueprints, security guidance, task-routing matrices, MCP/A2A references, language/framework guides, and focused helper scripts.",
   "stats": {
-    "total_documents": 138,
-    "total_lines": 50613,
+    "total_documents": 139,
+    "total_lines": 50681,
     "total_rules": 282,
     "rule_range": "R-001..R-282",
     "total_archetypes": 34,
@@ -52,7 +52,7 @@
       {
         "path": "BOOTSTRAP.md",
         "title": "⚡ Agent Intro Point: URL-Only Bootstrap Protocol (`BOOTSTRAP.md`)",
-        "lines": 71,
+        "lines": 86,
         "tags": [
           "bootstrap",
           "agent",
@@ -140,7 +140,7 @@
       {
         "path": "README.md",
         "title": "🚀 DevSkill: Evergreen Engineering Library & Software Factory Blueprint",
-        "lines": 70,
+        "lines": 71,
         "tags": [
           "devskill",
           "evergreen",
@@ -149,6 +149,17 @@
           "software",
           "factory",
           "blueprint"
+        ]
+      },
+      {
+        "path": "RELEASING.md",
+        "title": "Release and Tagging Procedure",
+        "lines": 52,
+        "tags": [
+          "releasing",
+          "release",
+          "tagging",
+          "procedure"
         ]
       },
       {
