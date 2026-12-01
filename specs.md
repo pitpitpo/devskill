@@ -124,6 +124,8 @@ devskill/
 │   │   ├── express.md                # TypeScript Express, Middleware Chains, Error Boundaries, Rate Limits
 │   │   ├── hono-edge.md              # TypeScript Hono Web-Standard Edge Runtime (Workers/Bun/Deno), Typed RPC
 │   │   ├── laravel.md                # Modern PHP Laravel, Strict Eloquent, Policies, Queues/Horizon, Worker Mode
+│   │   ├── rails.md                  # Rails Architecture, Active Record, Hotwire
+│   │   ├── phoenix.md                # Contexts, Ecto, LiveView, Oban
 │   │   ├── spring-boot.md            # Modern Java Spring Boot, Spring Security, JPA, Virtual Threads
 │   │   ├── go-gin-axum.md            # Go (Gin/Echo/Chi) & Rust (Axum/Actix-web) High-Throughput Services
 │   │   └── dotnet-aspnet.md          # C# .NET Minimal APIs, EF Core, Resilience Pipelines, Native AOT
@@ -154,16 +156,22 @@ devskill/
 │   │   ├── microservices-vs-monolith.md # Modular Monolith vs Distributed Microservices, DDD
 │   │   ├── caching-strategies.md     # Valkey/Redis, Cache-Aside, Write-Through, Stampede Protection
 │   │   └── background-jobs-queues.md # Celery, BullMQ, Kafka, RabbitMQ, SQS, DLQs, Backoffs
+│   │   # also: payments-billing, file-storage-uploads, search-indexing, email-notifications, resilience-rate-limiting
 │   ├── frontend/
 │   │   ├── design-systems-ui-craft.md # OKLCH Tokens, Modern CSS (@layer/@container/Popover), Anti-Slop UI
 │   │   ├── state-management.md       # Client vs Server State, TanStack Query, Zustand, Jotai, Signals
 │   │   ├── accessibility.md          # WCAG AA Compliance, ARIA Roles, Focus Trap, Screen Readers
 │   │   └── web-performance.md        # Core Web Vitals (LCP, INP, CLS), Bundle Splitting, Asset Perf
+│   │   # also: forms-validation, internationalization-localization, frontend-security
 │   ├── database/
 │   │   ├── postgresql-mastery.md     # Modern PostgreSQL Internals, EXPLAIN ANALYZE, Indexing, MVCC, UUIDv7
 │   │   ├── schema-migrations.md      # Zero-Downtime Migrations, Expand/Contract Pattern
 │   │   ├── nosql-redis-vector.md     # MongoDB, Valkey/Redis Data Structures, pgvector, DynamoDB
 │   │   └── connection-pooling.md     # PgBouncer, Connection Sizing, Timeouts, Deadlock Handling
+│   │   # also: data-modeling-multitenancy, backup-recovery-replication
+│   ├── security/                     # Threat Modeling, Secrets & Crypto, Supply Chain, Privacy
+│   ├── data-engineering/             # Batch/Streaming Pipelines, Warehouse Modeling
+│   ├── mobile/                       # Offline Sync, Store Delivery
 │   ├── erp-enterprise/
 │   │   ├── README.md                 # Enterprise Financial, Supply Chain & Accounting Invariants
 │   │   ├── core-accounting-ledger.md # Double-Entry Bookkeeping Invariants, Immutability & Multi-Currency
@@ -178,12 +186,14 @@ devskill/
 │   │   ├── kstack-cluster-operations.md # Agentic K8s Forensics, 4-Pillar Audits & Zero-Leak Debug Cleanup
 │   │   ├── terraform-iac.md          # IaC, State Locking, Module Structure, Drift Control
 │   │   └── observability-telemetry.md # OpenTelemetry (Traces, Metrics, Logs, GenAI), Prometheus, SLOs
+│   │   # also: disaster-recovery-business-continuity, finops-cost-engineering
 │   └── testing-qa/
 │       ├── test-pyramid.md           # Unit (70%), Integration (20%), E2E (10%), Mocks vs Real
 │       ├── integration-contract.md   # Testcontainers, Database Fixtures, Consumer-Driven Pact Testing
 │       └── e2e-playwright.md         # Playwright Framework, Page Object Model, CI Parallelization
+│       # also: unit-testing-test-design, performance-load-testing, property-mutation-fuzz-testing
 │
-├── languages/                        # Deep Idiomatic Language Standards (13 Languages, Evergreen)
+├── languages/                        # Deep Idiomatic Language Standards (15 Languages, Evergreen)
 │   ├── README.md                     # Directory overview and language standards index
 │   ├── typescript.md                 # Modern Strict TypeScript, Nominal Branding, Boundary Schema Validation
 │   ├── python.md                     # Modern Strict Python, AsyncIO, uv, Ruff, Mypy
@@ -195,6 +205,8 @@ devskill/
 │   ├── swift.md                      # Modern Strict-Concurrency Swift, Actors, Sendable, ARC Hygiene, Testing
 │   ├── dart.md                       # Modern Sound-Null-Safe Dart, Sealed Classes, Pattern Matching, Isolates
 │   ├── php.md                        # Modern Strict PHP, Readonly DTOs, Enums, Static Analysis, Worker Safety
+│   ├── ruby.md                       # Modern Ruby Idioms, Concurrency, Security
+│   ├── elixir.md                     # BEAM, OTP, Supervision
 │   ├── c-cpp.md                      # Modern ISO C & C++, RAII Lifetimes, Memory Safety, Sanitizers
 │   ├── sql.md                        # ANSI SQL, CTEs, Window Functions, Index-Friendly Queries
 │   └── shell-bash.md                 # Strict Bash & POSIX sh, Safe Quoting, trap/mktemp, shellcheck
@@ -210,9 +222,13 @@ devskill/
 │   ├── incident-response.md          # Severity Tiers (P0–P4), On-Call Runbooks, Blameless Post-Mortems
 │   ├── feature-flags.md              # Trunk Development, Dark Launches, Flag Lifecycles, Kill Switches
 │   ├── unslop-code-hygiene.md        # Comment Elimination, Anti-Slop Discipline & Structural Encoding
+│   ├── dependency-upgrade-maintenance.md, documentation-adr-standards.md, tech-debt-refactoring.md
 │   └── scripts/pr-wait               # Executable wrapper delegating to scripts/pr-wait.py
 │
 ├── scripts/                          # Repository Validation, Focused Scans & Watcher Utilities
+│   ├── route.py + routes.json        # Task + Stack to Short Reading List
+│   ├── compound-solution.py          # Solution Records: new, search, check
+│   ├── dogfood-browser.ts            # Multi-Viewport Browser Smoke Audit
 │   ├── req-ledger.py                 # Hash-Checked Requirement Traceability & Attestation Gate
 │   ├── ci-gate.sh                    # Focused Source-Pattern Scan (repo and staged modes)
 │   ├── validate-skill.py             # Deterministic Skill Integrity Auditor & index.json Generator
@@ -247,7 +263,7 @@ devskill/
 
 ## 4. Markdown Document Schema Standards
 
-Every markdown document in `devskill` adheres to an unambiguous, standardized anatomy to ensure high human readability and deterministic AI parsing:
+New guides follow this anatomy. Older guides, indexes, root references and some framework guides use their own structure; the validator does not check it:
 
 1. **Frontmatter / Title & Metadata**: Clear purpose, applicability scope, and prerequisites.
 2. **Core Philosophy / Golden Rule**: Single-sentence foundational imperative.
@@ -261,11 +277,13 @@ Every markdown document in `devskill` adheres to an unambiguous, standardized an
 
 ## 5. Machine-Readable Semantic Index (`index.json`)
 
-To prevent token waste when agents query `devskill`, an `index.json` catalog maps:
-- **Topic IDs**: Unique identifiers (e.g., `sec-auth-jwt`, `fw-nextjs-rsc`, `db-pg-indexing`).
-- **File Paths**: Absolute and relative paths to markdown files.
-- **Keywords / Tags**: Semantic tags for vector/fuzzy search.
-- **Rule Constraints**: Summarized one-line constraints for immediate in-context ingestion.
+`index.json` is generated by `python3 scripts/validate-skill.py --write-index` and records, per document: path, title, line count and inferred tags; plus archetypes, configs, scripts and totals. It is a catalog, not a router.
+
+`scripts/routes.json` is the hand-curated routing table used by `scripts/route.py`:
+- **Stacks**: manifest files and required substrings mapped to a framework or language guide.
+- **Topics**: lowercase keywords mapped to guides, primary guide first.
+
+The validator fails when a routed guide is missing or a guide under `frameworks/`, `languages/`, `sections/`, `pipelines/` or `workflows/` is unreachable.
 
 ---
 

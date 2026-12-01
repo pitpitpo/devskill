@@ -41,6 +41,8 @@ This directory contains curated framework reference guides across **Frontend (We
 - [`express.md`](backend/express.md): TypeScript Express, middleware composition, strict schema validation, error boundaries, and multi-stage rootless Docker.
 - [`hono-edge.md`](backend/hono-edge.md): TypeScript Hono on Web-Standard Edge & Server Runtimes (Cloudflare Workers, Bun, Deno, Node), chained end-to-end typed RPC (`hc`), schema validation, RFC 9457 errors, and `waitUntil` hygiene.
 - [`laravel.md`](backend/laravel.md): Modern PHP Laravel, strict Eloquent (`Model::shouldBeStrict`), Form Requests, Policies, Action classes, `afterCommit()` Horizon queues, worker-mode safety, and strict static analysis.
+- [`rails.md`](backend/rails.md): Rails architecture, Active Record performance, safe migrations, policies, jobs, and Hotwire decisions.
+- [`phoenix.md`](backend/phoenix.md): Phoenix contexts, Ecto, LiveView, Oban, scopes, and releases.
 - [`spring-boot.md`](backend/spring-boot.md): Modern Java Spring Boot, Virtual Threads, Spring Security, and JPA/Hibernate performance.
 
 ### Enterprise ERP (`frameworks/erp/`)

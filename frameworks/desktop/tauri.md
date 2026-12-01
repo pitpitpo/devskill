@@ -202,7 +202,8 @@ pub fn setup_tray(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Error>
 
 1. **CSP Enforcement in `tauri.conf.json`**:
    Always configure a strict Content Security Policy inside `tauri.conf.json`:
-   ```json
+   ```jsonc
+   // fragment of tauri.conf.json
    "security": {
      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' asset: https://asset.localhost;"
    }

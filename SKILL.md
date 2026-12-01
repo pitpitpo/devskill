@@ -49,8 +49,14 @@ The core rules above are enough to begin an ordinary task. Other files are condi
 1. If obtaining DevSkill remotely, check out a reviewed release tag or full commit SHA before reading repository content. Use [`BOOTSTRAP.md`](BOOTSTRAP.md) only for clone templates and URL-only setup.
 2. Read this `SKILL.md` as the core. Review scripts and hooks before executing or installing them.
 3. Inspect the target project's own agent instructions, working tree, manifests/lockfiles, and test commands.
-4. Classify the work using the routing procedure above. Consult [`ROUTING.md`](ROUTING.md) for task-specific reading lists when available. [`index.json`](index.json) is an optional catalog, not a prerequisite.
-5. Read only the prescribed domain guides plus relevant sections of [`RULES.md`](RULES.md) and [`security.md`](security.md) when the task involves security, identity, data, or agentic tooling.
+4. Get a short reading list from the router (Python standard library; it only reads files):
+
+   ```bash
+   python3 "$SKILL_DIR/scripts/route.py" --project "$PROJECT_DIR" "add avatar upload to the profile page"
+   ```
+
+   It matches the task against topics, detects the stack from manifests, and prints at most six guides with line counts. It matches keywords and does not understand the task: drop guides that are plainly irrelevant. Exit code 1 means **no-fit**. For agent-process work (reviews, orchestration, PR shepherding), [`ROUTING.md`](ROUTING.md) has fuller lists. [`index.json`](index.json) is an optional catalog.
+5. In a long guide, read "Golden Rules", "Common Pitfalls" and "Verification Checklist" first, then only the sections the task needs. Read those guides plus relevant sections of [`RULES.md`](RULES.md) and [`security.md`](security.md) when the task involves security, identity, data, or agentic tooling.
 6. Implement, run applicable checks, inspect the diff, and report observed evidence.
 
 ### Fetch-only; no shell or Git
@@ -73,6 +79,8 @@ If the target project uses [`DEFINITION_OF_DONE.md`](DEFINITION_OF_DONE.md), fol
 
 ## Optional references
 
+- [`scripts/route.py`](scripts/route.py): task and stack to reading list; [`scripts/routes.json`](scripts/routes.json) is its table.
+- [`decisions.md`](decisions.md): how to choose between options, with trade-off tables.
 - [`ROUTING.md`](ROUTING.md): detailed task categories and reading lists.
 - [`RULES.md`](RULES.md) and [`security.md`](security.md): deeper engineering and security guidance; load relevant parts only.
 - [`index.json`](index.json): optional machine-readable catalog.

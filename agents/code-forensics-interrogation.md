@@ -44,11 +44,11 @@ This guide operationalizes four strict, read-only pre-code protocols plus two po
 ### Archaeology Commands
 ```bash
 # 1. Find the commit that introduced or altered a specific line/symbol
-git log -S "<symbol_or_literal>" --oneline -n 10
-git log -L <start_line>,<end_line>:<path/to/file>
+git log -S "$SYMBOL_OR_LITERAL" --oneline -n 10
+git log -L "$START_LINE,$END_LINE:$FILE_PATH"
 
 # 2. Blame ignoring whitespace-only and moved-code noise
-git blame -w -C -C -L <start>,<end> <path/to/file>
+git blame -w -C -C -L "$START_LINE,$END_LINE" "$FILE_PATH"
 
 # 3. Inspect full commit context & linked PR/issue rationale
 git show --stat <commit_sha>

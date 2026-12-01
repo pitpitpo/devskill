@@ -26,12 +26,17 @@ def _load_module(module_name: str, file_path: Path) -> ModuleType:
     if spec is None or spec.loader is None:
         raise RuntimeError(f"Could not load module from {file_path}")
     module = importlib.util.module_from_spec(spec)
+    sys.modules[module_name] = module  # dataclasses resolve annotations through sys.modules
     spec.loader.exec_module(module)
     return module
 
 
 pr_wait = _load_module("pr_wait", REPO_ROOT / "scripts" / "pr-wait.py")
 validate_skill = _load_module("validate_skill", REPO_ROOT / "scripts" / "validate-skill.py")
+route = _load_module("route", REPO_ROOT / "scripts" / "route.py")
+compound_solution = _load_module(
+    "compound_solution", REPO_ROOT / "scripts" / "compound-solution.py"
+)
 
 
 class TestPrWaitHelpers(unittest.TestCase):
@@ -588,6 +593,186 @@ class TestReqLedgerScript(unittest.TestCase):
             )
             self.assertEqual(res_tampered_verify.returncode, 1)
             self.assertIn("SPEC HASH MISMATCH", res_tampered_verify.stderr)
+
+
+class TestRouteScript(unittest.TestCase):
+    ROUTES = {
+        "baseline": ["SKILL.md"],
+        "stacks": [
+            {"id": "typescript", "kind": "language", "guide": "languages/typescript.md", "files": ["tsconfig.json"]},
+            {"id": "nextjs", "kind": "framework", "supersedes": ["react"],
+             "guide": "frameworks/frontend/nextjs.md", "files": ["package.json", "*/package.json"], "contains": ['"next"']},
+            {"id": "react", "kind": "framework",
+             "guide": "frameworks/frontend/react.md", "files": ["package.json", "*/package.json"], "contains": ['"react"']},
+            {"id": "fastapi", "kind": "framework",
+             "guide": "frameworks/backend/fastapi.md", "files": ["requirements*.txt", "*/requirements*.txt"], "contains": ["fastapi"]},
+        ],
+        "topics": [
+            {"id": "uploads", "keywords": ["upload", "object storage"], "guides": ["sections/backend/file-storage-uploads.md", "security.md"]},
+            {"id": "forms", "keywords": ["form"], "guides": ["sections/frontend/forms-validation.md"]},
+            {"id": "ci", "keywords": ["ci"], "guides": ["pipelines/github-actions.md"]},
+        ],
+    }
+
+    def _project(self, tmp: str) -> Path:
+        project = Path(tmp)
+        (project / "web").mkdir()
+        (project / "api").mkdir()
+        (project / "web" / "package.json").write_text('{"dependencies": {"next": "1", "react": "1"}}', encoding="utf-8")
+        (project / "api" / "requirements.txt").write_text("fastapi\n", encoding="utf-8")
+        (project / "tsconfig.json").write_text("{}", encoding="utf-8")
+        ignored = project / "node_modules" / "pkg"
+        ignored.mkdir(parents=True)
+        (ignored / "requirements.txt").write_text("fastapi\n", encoding="utf-8")
+        return project
+
+    def test_keywords_match_whole_words_plurals_and_phrases(self) -> None:
+        ids = lambda task: [topic for topic, _, _ in route.match_topics(task, self.ROUTES)]
+        self.assertEqual(ids("Handle avatar UPLOADS"), ["uploads"])
+        self.assertEqual(ids("move files to object-storage"), ["uploads"])
+        self.assertEqual(ids("reformat the platform"), [])
+        self.assertEqual(ids("special pricing circuit"), [], "'ci' must not match inside other words")
+        self.assertEqual(ids("set up CI"), ["ci"])
+
+    def test_stack_detection_reads_manifests_and_skips_dependency_dirs(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            project = self._project(tmp)
+            detected = {s["id"]: s["evidence"] for s in route.detect_stacks(project, self.ROUTES)}
+            self.assertEqual(set(detected), {"typescript", "nextjs", "react", "fastapi"})
+            self.assertEqual(detected["fastapi"], "api/requirements.txt mentions fastapi")
+            self.assertEqual(route.detect_stacks(project / "missing", self.ROUTES), [])
+
+    def test_selection_ranks_topic_first_and_filters_frameworks_by_surface(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            project = self._project(tmp)
+            selected, overflow = route.select_guides("add avatar upload", project, self.ROUTES)
+            paths = [item.path for item in selected]
+            self.assertEqual(paths[0], "sections/backend/file-storage-uploads.md")
+            self.assertIn("frameworks/backend/fastapi.md", paths)
+            self.assertNotIn("frameworks/frontend/nextjs.md", paths, "off-surface frameworks are dropped")
+            self.assertEqual(overflow, [])
+
+            selected, _ = route.select_guides("build a settings form", project, self.ROUTES)
+            paths = [item.path for item in selected]
+            self.assertEqual(paths[:2], ["sections/frontend/forms-validation.md", "frameworks/frontend/nextjs.md"])
+            self.assertNotIn("frameworks/frontend/react.md", paths, "react is superseded by nextjs")
+
+            selected, overflow = route.select_guides("add avatar upload", project, self.ROUTES, max_guides=2)
+            self.assertEqual(len(selected), 2)
+            self.assertGreaterEqual(len(overflow), 1)
+
+    def test_cli_exit_codes_and_json_shape(self) -> None:
+        script = str(REPO_ROOT / "scripts" / "route.py")
+        ok = subprocess.run(
+            [sys.executable, script, "--no-detect", "--json", "add", "stripe", "subscription", "webhook"],
+            capture_output=True, text=True, check=False,
+        )
+        self.assertEqual(ok.returncode, 0, ok.stderr)
+        payload = json.loads(ok.stdout)
+        self.assertEqual(payload["guides"][0]["path"], "sections/backend/payments-billing.md")
+        self.assertTrue(all(isinstance(g["lines"], int) for g in payload["guides"]))
+        self.assertEqual(payload["total_lines"], sum(g["lines"] for g in payload["guides"]))
+        no_fit = subprocess.run(
+            [sys.executable, script, "--no-detect", "write", "a", "haiku"],
+            capture_output=True, text=True, check=False,
+        )
+        self.assertEqual(no_fit.returncode, 1)
+        self.assertIn("no-fit", no_fit.stdout)
+        usage = subprocess.run([sys.executable, script], capture_output=True, text=True, check=False)
+        self.assertEqual(usage.returncode, 2)
+
+    def test_validator_reports_missing_and_unreachable_guides(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "scripts").mkdir()
+            (root / "sections").mkdir()
+            (root / "SKILL.md").write_text("# s\n", encoding="utf-8")
+            (root / "sections" / "orphan.md").write_text("# o\n", encoding="utf-8")
+            (root / "scripts" / "routes.json").write_text(
+                json.dumps({
+                    "baseline": ["SKILL.md"],
+                    "stacks": [],
+                    "topics": [{"id": "x", "keywords": ["x"], "guides": ["sections/gone.md"]}],
+                }),
+                encoding="utf-8",
+            )
+            errors = validate_skill.validate_routes(root)
+            self.assertEqual(len(errors), 2, errors)
+            self.assertTrue(any("does not exist: sections/gone.md" in e for e in errors))
+            self.assertTrue(any("unreachable" in e and "sections/orphan.md" in e for e in errors))
+
+
+class TestCompoundSolutionScript(unittest.TestCase):
+    FIELDS = {
+        "keywords": "PgBouncer, postgresql, pgbouncer",
+        "problem": "ERROR: prepared statement already exists",
+        "root_cause": "Transaction pooling reassigns server connections.",
+        "solution": "Disable named prepared statements on the pooled URL.",
+        "prevention": "Integration test asserts the pooled URL flag.",
+    }
+
+    def test_slugify_is_filesystem_safe(self) -> None:
+        self.assertEqual(compound_solution.slugify("../Etc/Passwd  & more!"), "etc-passwd-more")
+        self.assertLessEqual(len(compound_solution.slugify("a" * 200)), 60)
+        with self.assertRaises(compound_solution.SolutionError):
+            compound_solution.slugify("///")
+
+    def test_create_search_and_lint_roundtrip(self) -> None:
+        import datetime
+
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp) / "docs" / "solutions"
+            path = compound_solution.create_solution(
+                title="PgBouncer prepared statement mismatch",
+                solutions_dir=directory,
+                today=datetime.date(2001, 2, 3),
+                **self.FIELDS,
+            )
+            self.assertEqual(path.name, "2001-02-03-pgbouncer-prepared-statement-mismatch.md")
+            self.assertIn("**Keywords**: pgbouncer, postgresql\n", path.read_text(encoding="utf-8"))
+            self.assertEqual(compound_solution.lint_solution(path), [])
+            self.assertEqual(
+                [m[1] for m in compound_solution.search_solutions(["PGBOUNCER", "pooling"], directory)],
+                ["PgBouncer prepared statement mismatch"],
+            )
+            self.assertEqual(compound_solution.search_solutions(["absent-term"], directory), [])
+            with self.assertRaises(compound_solution.SolutionError):
+                compound_solution.create_solution(
+                    title="PgBouncer prepared statement mismatch",
+                    solutions_dir=directory,
+                    today=datetime.date(2001, 2, 3),
+                    **self.FIELDS,
+                )
+
+    def test_placeholders_and_incomplete_records_are_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            with self.assertRaises(compound_solution.SolutionError):
+                compound_solution.create_solution(
+                    title="Empty lesson",
+                    solutions_dir=directory,
+                    **{**self.FIELDS, "root_cause": "[Explain the technical root cause]"},
+                )
+            self.assertEqual(list(directory.glob("*.md")), [])
+            broken = directory / "broken.md"
+            broken.write_text(
+                "# Solution: Broken\n\n> **Keywords**: x\n\n## 1. Problem Signature\nboom\n\n"
+                "## 2. Root Cause\n[fill in]\n\n## 3. Verified Solution\nfix\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(
+                compound_solution.lint_solution(broken),
+                [f"{broken}: missing section '## 4. Anti-Recurrence Check'"],
+            )
+            broken.write_text(
+                broken.read_text(encoding="utf-8") + "\n## 4. Anti-Recurrence Check\ntest\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(
+                compound_solution.lint_solution(broken),
+                [f"{broken}: section '## 2. Root Cause' contains only a placeholder"],
+            )
+            self.assertEqual(compound_solution.main(["--dir", str(directory), "check"]), 1)
 
 
 class TestDevSkillRepositoryIntegrity(unittest.TestCase):

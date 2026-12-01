@@ -53,7 +53,7 @@ This architecture delivers:
 
 FastAPI automatically serves its OpenAPI schema at `/openapi.json`. In the Next.js frontend package, run `openapi-typescript` to generate strict TypeScript types:
 
-```json
+```jsonc
 // frontend/package.json
 {
   "scripts": {

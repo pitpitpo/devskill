@@ -100,7 +100,7 @@ The TypeScript type hierarchy forms a mathematical lattice:
 
 A production `tsconfig.json` must activate all strictness flags, modern module resolution, and path mappings.
 
-```json
+```jsonc
 {
   "$schema": "https://json.schemastore.org/tsconfig",
   "compilerOptions": {

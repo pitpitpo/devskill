@@ -122,7 +122,7 @@ class OrderingService:
 - **Java/Kotlin**: ArchUnit (`com.tngtech.archunit:archunit-junit5:1.2.x`)
 - **TypeScript**: ESLint `no-restricted-imports` or `eslint-plugin-boundaries`
 
-```yaml
+```ini
 # .importlinter configuration
 [importlinter]
 root_package = src

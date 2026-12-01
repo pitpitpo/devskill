@@ -264,7 +264,7 @@ State locking prevents race conditions when multiple engineers or CI pipelines r
 
 ```bash
 # Force-unlock (emergency only — verify no other apply is running!)
-terraform force-unlock <LOCK_ID>
+terraform force-unlock "$LOCK_ID"
 ```
 
 ---
@@ -519,13 +519,17 @@ resource "aws_instance" "app" {
 ```bash
 # Generate import block (Terraform 1.5+)
 terraform plan -generate-config-out=generated.tf
+```
 
+```hcl
 # Import block in HCL (preferred over CLI import)
 import {
   to = aws_s3_bucket.existing
   id = "my-existing-bucket-name"
 }
+```
 
+```bash
 # Then run plan to see what Terraform would change
 terraform plan
 

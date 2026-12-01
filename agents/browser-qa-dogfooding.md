@@ -64,86 +64,48 @@ The Dogfooding and Visual QA Engine operates as a closed-loop verification pipel
 
 ## 4. Concrete Code Examples
 
-### 4.1 Production Autonomous Dogfooding & Visual Audit Harness (`scripts/dogfood-browser.ts`)
+### 4.1 Multi-Viewport Audit Harness ([`scripts/dogfood-browser.ts`](../scripts/dogfood-browser.ts))
 
-```typescript
-import { chromium, Browser, BrowserContext, Page, expect } from '@playwright/test';
-import * as fs from 'fs';
-import * as path from 'path';
+The repository ships the harness as a real script rather than a snippet. It needs Node.js, `tsx`, and `@playwright/test` with Chromium installed in the project under test; none of these are bundled. Review it before running it.
 
-export interface DogfoodResult {
-  passed: boolean;
-  viewport: { width: number; height: number };
-  consoleErrors: string[];
-  failedRequests: string[];
-  screenshotPath: string;
-}
-
-export async function runBrowserDogfood(targetUrl: string, outputDir: string): Promise<DogfoodResult> {
-  fs.mkdirSync(outputDir, { recursive: true });
-  
-  const browser: Browser = await chromium.launch({ headless: true });
-  const context: BrowserContext = await browser.newContext({
-    viewport: { width: 1280, height: 800 },
-    recordVideo: { dir: path.join(outputDir, 'videos') },
-  });
-
-  const page: Page = await context.newPage();
-  const consoleErrors: string[] = [];
-  const failedRequests: string[] = [];
-
-  // Capture all browser console warnings and runtime exceptions
-  page.on('console', (msg) => {
-    if (msg.type() === 'error') {
-      consoleErrors.push(`[Console Error] ${msg.text()} at ${msg.location().url}:${msg.location().lineNumber}`);
-    }
-  });
-
-  page.on('pageerror', (err) => {
-    consoleErrors.push(`[Uncaught Page Error] ${err.message}`);
-  });
-
-  // Intercept failed network requests (4xx/5xx or network aborts)
-  page.on('response', (response) => {
-    if (response.status() >= 400 && !response.url().includes('/favicon.ico')) {
-      failedRequests.push(`[HTTP ${response.status()}] ${response.url()}`);
-    }
-  });
-
-  try {
-    // Navigate with network idle guarantee
-    const res = await page.goto(targetUrl, { waitUntil: 'networkidle', timeout: 30000 });
-    expect(res?.status()).toBeLessThan(400);
-
-    // Verify critical accessibility & semantic controls exist
-    const mainLandmark = page.locator('main');
-    await expect(mainLandmark).toBeVisible({ timeout: 5000 });
-
-    // Capture baseline desktop screenshot
-    const screenshotPath = path.join(outputDir, 'desktop-dogfood-audit.png');
-    await page.screenshot({ path: screenshotPath, fullPage: true });
-
-    // Mobile responsive audit
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.waitForTimeout(500); // Allow responsive CSS animations to settle
-    const mobileScreenshotPath = path.join(outputDir, 'mobile-dogfood-audit.png');
-    await page.screenshot({ path: mobileScreenshotPath, fullPage: true });
-
-    const passed = consoleErrors.length === 0 && failedRequests.length === 0;
-
-    return {
-      passed,
-      viewport: { width: 1280, height: 800 },
-      consoleErrors,
-      failedRequests,
-      screenshotPath,
-    };
-  } finally {
-    await context.close();
-    await browser.close();
-  }
-}
+```bash
+npx playwright install chromium
+npx tsx scripts/dogfood-browser.ts \
+  --base-url http://localhost:3000 \
+  --paths /,/login,/settings/security \
+  --out artifacts/dogfood
 ```
+
+For every path it opens a fresh browser context at four viewports and records:
+
+| Check | How it is detected | Why it matters |
+|---|---|---|
+| Uncaught exceptions | `page.on('pageerror')` | Broken interactivity that unit tests with mocked DOMs routinely miss. |
+| Console errors | `page.on('console')` filtered to `error`, with source location | Hydration mismatches, failed chunk loads, framework warnings promoted to errors. |
+| Failed requests | `response` events with status `>= 400` plus `requestfailed` (aborts, DNS, CORS) | A page can render while its data calls fail. |
+| Missing landmark | No `main` element or `role="main"` | Cheap structural accessibility signal. |
+| Horizontal overflow | `scrollWidth - clientWidth > 1` on the root element | The most common small-viewport layout defect. |
+
+| Viewport | Size | Purpose |
+|---|---|---|
+| `mobile-small` | 320 × 568 | Narrowest width still in common use; exposes overflow and truncated controls. |
+| `mobile` | 390 × 844 | Typical current phone. |
+| `tablet` | 768 × 1024 | Breakpoint boundary where layouts usually switch. |
+| `desktop` | 1280 × 800 | Baseline laptop. |
+
+Outputs are one full-page screenshot per path and viewport plus `dogfood-report.json`. Exit code `0` means no check fired, `1` means findings were recorded, `2` means a usage or browser-launch error.
+
+```text
+PASS /index.html @ mobile-small
+FAIL /bad.html @ mobile-small
+     - boom
+     - HTTP 404 GET http://localhost:8765/missing.json
+     - no <main> landmark found
+     - horizontal overflow of 2688px at 320px width
+8 page/viewport audits, 4 with findings.
+```
+
+Limits to state honestly in any report: the harness only loads pages. It does not log in, click, or fill forms, and it cannot tell whether a page *looks* right. Authenticated or multi-step flows need a Playwright spec that drives them; the screenshots still need a reviewer (human or vision-capable model) to judge layout. A clean exit means the five checks above did not fire on the visited paths, nothing more.
 
 ### 4.2 Automated Regression Spec Generated from QA Discovery (`tests/e2e/regression-issue-402.spec.ts`)
 

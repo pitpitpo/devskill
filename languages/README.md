@@ -16,6 +16,8 @@ This directory provides evergreen, idiomatic conventions, strict type standards,
 - [`swift.md`](swift.md): Strict-concurrency Swift (`Sendable`, `actor` reentrancy safety, `@MainActor`), Typed Throws, `TaskGroup`, noncopyable ownership, ARC hygiene, and Swift Testing.
 - [`dart.md`](dart.md): Sound-null-safe Dart, `sealed class` exhaustive pattern matching, Records, Class Modifiers, `extension type` wrappers, `Isolate.run`, and strict static analysis.
 - [`php.md`](php.md): Strictly typed PHP (`declare(strict_types=1)`), `readonly` DTOs, property hooks & asymmetric visibility, Backed Enums, PDO parameterization, worker-safe statelessness, static analysis (PHPStan/Psalm), and Pest/PHPUnit.
+- [`ruby.md`](ruby.md): Modern Ruby, pattern matching, value objects, concurrency model, typing options, and security pitfalls.
+- [`elixir.md`](elixir.md): BEAM processes, OTP supervision, tagged-tuple errors, ExUnit, and atom/mailbox hazards.
 - [`c-cpp.md`](c-cpp.md): Modern ISO C & C++, RAII lifetimes, `std::span`/`std::expected`, lock-free/atomic concurrency, AddressSanitizer/UBSan, and systems memory safety.
 - [`sql.md`](sql.md): ANSI SQL, CTEs, Window functions, index-friendly SARGable predicates, keyset pagination, and ACID transaction isolation & locking.
 - [`shell-bash.md`](shell-bash.md): Strict Bash (`set -Eeuo pipefail`) & portable POSIX `sh`, safe quoting & array expansion, `mktemp` + `trap` cleanup, atomic writes, command injection defense, `shellcheck`, `shfmt`, and `bats-core`.

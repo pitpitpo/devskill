@@ -75,7 +75,7 @@ For any multi-file feature, speculative experiment, or parallel subagent swarm, 
 ```bash
 git worktree add ../wt-feature-xyz -b feat/feature-xyz origin/main
 # Verify clean baseline inside worktree BEFORE editing
-cd ../wt-feature-xyz && <run test command>
+cd ../wt-feature-xyz && eval "$TEST_COMMAND"
 # Clean up deterministically after merge or abandonment
 git worktree remove ../wt-feature-xyz
 ```

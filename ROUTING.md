@@ -10,6 +10,8 @@
 
 ## 1. How to Use This Matrix
 
+> **Shortcut**: for product work, `python3 scripts/route.py --project <target> "<task>"` returns a short reading list without reading this file. Use this matrix for invariants, prohibited actions and agent-process archetypes.
+
 When an autonomous agent receives an engineering instruction:
 1. **Choose a primary task archetype** from the 34 categories below, based on the main behavior or surface being changed.
 2. **Read its prescribed files** in order, and apply the relevant invariants.

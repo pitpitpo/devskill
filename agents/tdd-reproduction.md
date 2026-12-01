@@ -104,7 +104,7 @@ describe("Cart Total Calculation - Regression Suite", () => {
 ```
 
 #### Step 2: Execute and Capture RED Proof
-```bash
+```console
 $ npm test -- tests/unit/cart-calculator.test.ts
 
 FAIL tests/unit/cart-calculator.test.ts > Cart Total Calculation > REPRO: should reject...
@@ -139,7 +139,7 @@ export function calculateCartTotal(items: CartItem[]): number {
 ```
 
 #### Step 4: Execute and Capture GREEN Proof
-```bash
+```console
 $ npm test -- tests/unit/cart-calculator.test.ts
 
 PASS tests/unit/cart-calculator.test.ts
@@ -151,7 +151,7 @@ Exit Code:  0
 ```
 
 #### Step 5: Full Regression Run
-```bash
+```console
 $ npm test
 
 Test Files  24 passed (24)

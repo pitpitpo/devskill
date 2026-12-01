@@ -84,9 +84,9 @@ When executing high-frequency PR checks, the GitHub GraphQL rate limit (5,000 po
 - If GraphQL returns `rate limit exceeded`, the agent MUST fall back to the independent REST API pool:
   ```bash
   # REST PR details fallback
-  gh api repos/<owner>/<repo>/pulls/<pr_number>
+  gh api "repos/$OWNER/$REPO/pulls/$PR_NUMBER"
   # REST check runs fallback
-  gh api repos/<owner>/<repo>/commits/<sha>/check-runs
+  gh api "repos/$OWNER/$REPO/commits/$SHA/check-runs"
   ```
 
 ### 3.3 AI Review Bot Triage Strategy

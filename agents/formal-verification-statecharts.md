@@ -203,15 +203,15 @@ def extract_counterexample(output: str) -> str:
     return "\n".join(trace[:40])
 
 def generate_clean_mermaid() -> None:
-    mermaid = """```mermaid
-stateDiagram-v2
+    fence = "`" * 3
+    diagram = """stateDiagram-v2
     [*] --> IDLE
     IDLE --> ACQUIRING : Request Lease [Clock >= Expiry]
     ACQUIRING --> HOLDING : Lease Granted [Holder = Node]
     HOLDING --> EXECUTING : Execute [Clock < Expiry]
     EXECUTING --> IDLE : Complete Work / Yield
-    HOLDING --> IDLE : Expiry Tick [Clock >= Expiry]
-```"""
+    HOLDING --> IDLE : Expiry Tick [Clock >= Expiry]"""
+    mermaid = f"{fence}mermaid\n{diagram}\n{fence}"
     print("[+] Statechart generated:\n" + mermaid)
 
 if __name__ == "__main__":

@@ -23,6 +23,7 @@
 - **Software Factory Blueprint (Spec → Production)**: [`agents/software-factory.md`](agents/software-factory.md) and [`pipelines/software-factory-pipeline.md`](pipelines/software-factory-pipeline.md) describe a six-stage reference architecture. They are design guidance, not a shipped factory runtime: this repository does not provision isolated sandboxes, holdout infrastructure, a Digital Twin Universe, signing services, OPA admission, or GitOps deployments.
 - **Progressive-Disclosure Entrypoints**: [`SKILL.md`](SKILL.md) uses `agentskills.io` frontmatter; [`AGENTS.md`](AGENTS.md) documents cross-tool operating instructions; [`CLAUDE.md`](CLAUDE.md) describes Claude Code permissions and example hooks. Hook behavior is active only when a consuming project installs the configuration.
 - **34-Archetype Task-Routing Matrix**: [`ROUTING.md`](ROUTING.md) provides prescribed reading lists, invariants, prohibited actions, and verification commands for 34 documented task categories. The lists are deterministic once an archetype is selected; task classification, model compliance, and correct implementation are not deterministic or guaranteed by the matrix.
+- **Task Router**: [`scripts/route.py`](scripts/route.py) turns a task description plus the project's manifests into at most six guides with line counts. The validator fails when a guide under `frameworks/`, `languages/`, `sections/`, `pipelines/` or `workflows/` is unreachable from it. It matches keywords; it does not understand the task.
 - **282 Curated Engineering Rules**: [`RULES.md`](RULES.md) contains consecutive entries `R-001` through `R-282` across code quality, testing, security, architecture, agent workflows, and version verification. These are guidance and policy statements; they are not all mechanically enforced by this repository.
 - **Requirement Traceability & Agentic SDLC References**: [`agents/zero-missed-requirements.md`](agents/zero-missed-requirements.md), [`agents/agentic-sdlc-harness-architecture.md`](agents/agentic-sdlc-harness-architecture.md), and [`scripts/req-ledger.py`](scripts/req-ledger.py) provide ledger and architecture guidance. The ledger hashes requirement fields and records user-supplied command/evidence attestations; it cannot discover omitted requirements, execute the recorded commands, or independently prove that evidence is truthful. The larger harness controls described in the guides are reference designs, not included runtime infrastructure.
 - **Multi-Surface Frontend References**: [`FRONTEND.md`](FRONTEND.md), [`sections/frontend/design-systems-ui-craft.md`](sections/frontend/design-systems-ui-craft.md), and framework guides covering Web (React, Next.js, Vue/Nuxt, SvelteKit, Angular, Astro, SolidJS, Tailwind CSS), Desktop (Tauri, Electron), Terminal UIs (Ratatui, Bubble Tea, Textual), and Mobile (Flutter, React Native/Expo, Android Kotlin/Compose, iOS SwiftUI).
@@ -32,11 +33,13 @@
   - [`scripts/ci-gate.sh`](scripts/ci-gate.sh) — Six focused, regex-based scans for selected source patterns, with repo and staged modes. It is not a general static analyzer, secret scanner, or substitute for tests and security review; it fails closed outside Git worktrees.
   - [`scripts/validate-skill.py`](scripts/validate-skill.py) — Deterministic repository auditor (links, rule citations, frontmatter, config syntax, and `index.json` parity).
   - [`scripts/pr-wait.py`](scripts/pr-wait.py) — GitHub CLI polling watcher that emits PR/review events, hashes review-summary text, and falls back to REST after GraphQL rate limiting (R-206); it requires authenticated `gh` access.
+  - [`scripts/compound-solution.py`](scripts/compound-solution.py) — Creates, searches and lints solution records; refuses blank sections. It cannot judge whether a root cause is right.
+  - [`scripts/dogfood-browser.ts`](scripts/dogfood-browser.ts) — Playwright smoke audit at four viewports (exceptions, console errors, failed requests, missing landmark, overflow). Requires Playwright in the target project.
 - **Modular Reference Library** (these are primarily guides and templates, not tested production implementations):
   - [`agents/`](agents/) — Reference guides for software-factory design, agentic SDLC, requirement traceability, agent stacks, code forensics, browser QA, skill evaluation, compound engineering, orchestration, MCP/A2A, model selection, review loops, formal verification, and delivery discipline.
   - [`frameworks/`](frameworks/) — Web (React, Next.js, Vue/Nuxt, SvelteKit, Angular, Astro, SolidJS, Tailwind CSS), Desktop (Tauri, Electron), Terminal UIs (Ratatui, Bubble Tea, Textual), Mobile (Flutter, React Native/Expo, Android Kotlin/Compose, iOS SwiftUI, Android AOSP), Backend (FastAPI, NestJS, Django, Express, Hono/Edge, Laravel, Spring Boot, Go Gin/Rust Axum, .NET/ASP.NET), ERP (Odoo, ERPNext/Frappe).
   - [`sections/`](sections/) — Architecture Foundations, Design Systems & UI Craft, Backend (API Design, Auth/IAM, Real-Time WS/SSE, Caching, Queues, Monolith vs. Microservices), Frontend, Database (PostgreSQL, Migrations, Connection Pooling, NoSQL/Vector), DevOps/SRE (Docker, Kubernetes, Cloud Networking & Edge, Terraform, `kstack` K8s ops, Observability), Testing/QA, AI/ML & LLM Integration, Enterprise ERP/Ledger, Systems & Kernel Drivers.
-  - [`languages/`](languages/) — TypeScript, Python, Go, Rust, Java, C#, Kotlin, Swift, Dart, PHP, C/C++, SQL, Shell/Bash.
+  - [`languages/`](languages/) — TypeScript, Python, Go, Rust, Java, C#, Kotlin, Swift, Dart, PHP, Ruby, Elixir, C/C++, SQL, Shell/Bash.
   - [`workflows/`](workflows/), [`pipelines/`](pipelines/), and [`scaffolding/`](scaffolding/).
 
 ---
@@ -50,6 +53,9 @@ DevSkill is documentation plus helper scripts, not a model, runtime policy engin
 ## ⚡ Quick Verification Commands
 
 ```bash
+# 0. Which guides does this task need?
+python3 scripts/route.py --project . "add rate limiting to the login endpoint"
+
 # 1. Audit skill repository integrity (links, rules, frontmatter, configs, index.json)
 python3 scripts/validate-skill.py
 
@@ -65,7 +71,7 @@ python3 -m unittest discover -s scripts -p "test_*.py" -v
 ## 🛠️ Usage by AI Agents
 
 1. Use [`SKILL.md`](SKILL.md) as the standalone core, while respecting the target project's own instructions.
-2. Apply its routing procedure; consult [`ROUTING.md`](ROUTING.md) for detailed reading lists. [`index.json`](index.json) is an optional lookup.
+2. Run `python3 scripts/route.py --project <target> "<task>"`; consult [`ROUTING.md`](ROUTING.md) for detailed reading lists. [`index.json`](index.json) is an optional lookup.
 3. Read only relevant sections of [`RULES.md`](RULES.md) (including version-verification guidance `R-281`/`R-282`) and [`security.md`](security.md).
 4. Load only the 3–5 prescribed domain guides for your archetype.
 5. Run relevant project checks and report observed results. If the target project uses [`DEFINITION_OF_DONE.md`](DEFINITION_OF_DONE.md), its score is a manual assessment, not automatically calculated or enforced by this repository.

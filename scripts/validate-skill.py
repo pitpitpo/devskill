@@ -42,6 +42,7 @@ FORBIDDEN_PATH_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
 )
 
 SKIP_DIRS = {".git", "__pycache__", "node_modules", ".venv", "venv", ".pytest_cache"}
+ROUTABLE_PREFIXES = ("frameworks/", "languages/", "sections/", "pipelines/", "workflows/")
 SELF_TEST_FILES = {"scripts/validate-skill.py", "scripts/test_devskill.py"}
 
 
@@ -644,6 +645,53 @@ def build_index(root: Path) -> dict[str, Any]:
     }
 
 
+def validate_routes(root: Path) -> list[str]:
+    """Check scripts/routes.json: every routed guide exists and every guide is reachable.
+
+    A guide that no stack detector or topic points to cannot be found by
+    scripts/route.py, so it is reported rather than silently left unreachable.
+    """
+    routes_path = root / "scripts" / "routes.json"
+    if not routes_path.exists():
+        return ["scripts/routes.json does not exist"]
+    try:
+        routes = json.loads(routes_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        return [f"scripts/routes.json: invalid JSON ({exc})"]
+
+    errors: list[str] = []
+    routed: set[str] = set(routes.get("baseline", []))
+    seen_ids: set[str] = set()
+    for stack in routes.get("stacks", []):
+        routed.add(stack["guide"])
+        if not stack.get("files"):
+            errors.append(f"scripts/routes.json: stack {stack['id']!r} has no manifest files")
+    for topic in routes.get("topics", []):
+        if topic["id"] in seen_ids:
+            errors.append(f"scripts/routes.json: duplicate topic id {topic['id']!r}")
+        seen_ids.add(topic["id"])
+        if not topic.get("keywords") or not topic.get("guides"):
+            errors.append(f"scripts/routes.json: topic {topic['id']!r} needs keywords and guides")
+        lowered = [kw.lower() for kw in topic.get("keywords", [])]
+        if lowered != topic.get("keywords", []) or len(set(lowered)) != len(lowered):
+            errors.append(f"scripts/routes.json: topic {topic['id']!r} keywords must be lowercase and unique")
+        routed.update(topic.get("guides", []))
+
+    for path in sorted(routed):
+        if not (root / path).is_file():
+            errors.append(f"scripts/routes.json: routed guide does not exist: {path}")
+
+    for md_path in iter_repo_files(root):
+        rel = md_path.relative_to(root).as_posix()
+        if md_path.suffix != ".md" or md_path.name == "README.md":
+            continue
+        if not rel.startswith(ROUTABLE_PREFIXES):
+            continue
+        if rel not in routed:
+            errors.append(f"scripts/routes.json: guide is unreachable by route.py (no stack or topic): {rel}")
+    return errors
+
+
 def validate_repo(root: Path, write_index: bool = False) -> list[str]:
     """Run all repository integrity checks and optionally regenerate index.json."""
     errors: list[str] = []
@@ -651,6 +699,7 @@ def validate_repo(root: Path, write_index: bool = False) -> list[str]:
     md_files = [p for p in all_files if p.suffix == ".md"]
 
     errors.extend(find_case_insensitive_path_collisions(root))
+    errors.extend(validate_routes(root))
     errors.extend(validate_skill_frontmatter(root / "SKILL.md"))
     errors.extend(find_forbidden_paths(root, all_files))
     errors.extend(find_broken_links(root, md_files))

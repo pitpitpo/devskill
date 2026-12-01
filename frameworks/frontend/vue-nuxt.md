@@ -1241,9 +1241,9 @@ describe('UserCard', () => {
 ```typescript
 // server/api/__tests__/users.test.ts
 import { describe, it, expect, beforeEach } from 'vitest';
-import { setup, $fetch, createError } from '@nuxt/test-utils';
+import { setup, $fetch } from '@nuxt/test-utils/e2e';
 
-describe('/api/users', () => {
+describe('/api/users', async () => {
   await setup({ server: true });
 
   describe('GET /api/users', () => {

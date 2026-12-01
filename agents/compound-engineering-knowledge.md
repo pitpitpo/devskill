@@ -63,7 +63,7 @@ Ephemeral chat transcripts vanish when sessions conclude. Compound Engineering c
 
 ### 4.1 Canonical Solution Artifact Template (`docs/solutions/2026-11-pgbouncer-transaction-pooling.md`)
 
-```markdown
+````markdown
 # Solution: PgBouncer Transaction Pooling Prepared Statement Mismatch
 
 > **Identifier**: `SOL-DB-0042`  
@@ -112,7 +112,7 @@ export const db = new PrismaClient({
 
 ---
 
-## 4. Anti-Recurrence Gate (Automated Invariant)
+## 4. Anti-Recurrence Check
 Added automated assertion to database configuration test suite:
 ```typescript
 // tests/integration/db-config.test.ts
@@ -125,83 +125,40 @@ test('database connection string contains pgbouncer parameter in production conf
   }
 });
 ```
+````
+
+### 4.2 Solution Record Tooling ([`scripts/compound-solution.py`](../scripts/compound-solution.py))
+
+The repository ships a small, dependency-free helper (Python standard library only, covered by `scripts/test_devskill.py`). It writes records in the four-section shape above, searches them, and lints them. Review it before running it, as with any script.
+
+```bash
+# Before debugging: has this already been solved?
+python3 scripts/compound-solution.py search pgbouncer "prepared statement"
+
+# After the fix is verified: file the lesson. Every section is required.
+python3 scripts/compound-solution.py new \
+  --title "PgBouncer transaction pooling prepared statement mismatch" \
+  --keywords "pgbouncer,postgresql,prepared-statements,prisma" \
+  --problem "ERROR: prepared statement s0 already exists under pool_mode=transaction" \
+  --root-cause "Named prepared statements are bound to one server connection; the pooler reassigns connections between transactions." \
+  --solution "Use the pooler-compatible connection flag on the pooled URL; run migrations over a direct connection." \
+  --prevention "tests/integration/db-config.test.ts asserts the pooled URL carries the flag."
+
+# In CI: fail when any record is missing a section or still holds a placeholder.
+python3 scripts/compound-solution.py check
 ```
 
-### 4.2 Automated Compounding Script (`scripts/compound-solution.py`)
+Behavior worth knowing:
 
-```python
-#!/usr/bin/env python3
-import argparse
-import datetime
-import sys
-from pathlib import Path
+| Behavior | Reason |
+|---|---|
+| `new` refuses empty values and bracketed placeholders such as `[describe the cause]` | A record filed with the lesson left blank is worse than no record: it looks solved in search results. |
+| `new` never overwrites; a same-day duplicate title exits `1` | Forces an update to the existing record instead of a silent fork. |
+| Slugs are restricted to `a-z0-9-` and 60 characters | The title is untrusted input and must not be able to escape the solutions directory. |
+| `search` requires every term to match and exits `1` when nothing matches | Usable directly in shell conditionals. |
+| `--dir` selects the directory (default `docs/solutions`) | Monorepos can keep per-package solution logs. |
 
-SOLUTION_TEMPLATE = """# Solution: {title}
-
-> **Identifier**: `SOL-{date}-{slug}`  
-> **Date**: {date}  
-> **Keywords**: {keywords}  
-
----
-
-## 1. Problem Signature
-{problem}
-
----
-
-## 2. Root Cause
-{root_cause}
-
----
-
-## 3. Verified Solution
-{solution}
-
----
-
-## 4. Anti-Recurrence Invariant (Tests / CI)
-{prevention}
-"""
-
-def create_solution(title: str, keywords: str, problem: str, root_cause: str, solution: str, prevention: str) -> Path:
-    today = datetime.date.today().strftime("%Y-%m-%d")
-    slug = title.lower().replace(" ", "-").replace("/", "-")[:40]
-    filename = f"{today}-{slug}.md"
-    
-    solutions_dir = Path("docs/solutions")
-    solutions_dir.mkdir(parents=True, exist_ok=True)
-    
-    filepath = solutions_dir / filename
-    content = SOLUTION_TEMPLATE.format(
-        title=title,
-        date=today,
-        slug=slug,
-        keywords=keywords,
-        problem=problem,
-        root_cause=root_cause,
-        solution=solution,
-        prevention=prevention,
-    )
-    
-    filepath.write_text(content, encoding="utf-8")
-    print(f"Compounded solution created at: {filepath}")
-    return filepath
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Create a standardized solution record")
-    parser.add_argument("--title", required=True, help="Descriptive title of the solution")
-    parser.add_argument("--keywords", required=True, help="Comma-separated searchable keywords")
-    args = parser.parse_args()
-    
-    create_solution(
-        title=args.title,
-        keywords=args.keywords,
-        problem="[Describe symptoms and exact error message]",
-        root_cause="[Explain the technical root cause]",
-        solution="[Provide the code diff or configuration change]",
-        prevention="[Document the automated test or CI check enforcing anti-recurrence]",
-    )
-```
+The tool creates and checks the record; it cannot judge whether the root cause is correct or whether the anti-recurrence check really fails without the fix. Confirm that by reverting the fix locally and watching the check fail.
 
 ---
 

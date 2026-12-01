@@ -262,7 +262,7 @@ GET /v1/transactions?limit=20&cursor=eyJpZCI6MTAyOSwiY3JlYXRlZF9hdCI6MTY5ODc2NX0
 
 #### Response Envelope:
 
-```json
+```jsonc
 {
   "data": [ ... ],
   "pagination": {

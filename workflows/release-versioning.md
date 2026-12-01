@@ -99,7 +99,7 @@ When an urgent production regression occurs:
 
 ## 4. Concrete Release Automation Configuration
 
-```json
+```jsonc
 // .changeset/config.json
 {
   "$schema": "https://unpkg.com/@changesets/config/schema.json",

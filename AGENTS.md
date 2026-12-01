@@ -12,7 +12,7 @@
 
 Use [SKILL.md](SKILL.md) as the standalone core and load only task-relevant material:
 
-1. **Classify the task** with the routing procedure in `SKILL.md`. Consult [ROUTING.md](ROUTING.md) when its detailed task categories or reading lists help; classification remains a judgment call.
+1. **Classify the task** with the routing procedure in `SKILL.md`. Run `python3 scripts/route.py --project <target> "<task>"` for a short reading list. Consult [ROUTING.md](ROUTING.md) when its detailed task categories or reading lists help; classification remains a judgment call.
 2. **Read only relevant safeguards** from [RULES.md](RULES.md) and [security.md](security.md). The catalog covers more rules than the bundled CI scan checks.
 3. **Select domain guides** from the chosen reading list. [index.json](index.json) is an optional lookup, not a required step.
 4. **Use supporting protocols only when applicable**: [agents/zero-missed-requirements.md](agents/zero-missed-requirements.md) and `scripts/req-ledger.py` for complex tasks; [agents/software-factory.md](agents/software-factory.md) or [agents/agentic-sdlc-harness-architecture.md](agents/agentic-sdlc-harness-architecture.md) for factory/harness work; [agents/unified-agent-stacks.md](agents/unified-agent-stacks.md), [agents/code-forensics-interrogation.md](agents/code-forensics-interrogation.md), or [AGENT_PROTOCOLS.md](AGENT_PROTOCOLS.md) when their subjects apply. The ledger tracks identified requirements and attestations; it cannot guarantee completeness or independently verify evidence.
@@ -41,6 +41,8 @@ Use [SKILL.md](SKILL.md) as the standalone core and load only task-relevant mate
 | **Run DevSkill Script Unit Tests** | `python3 -m unittest discover -s scripts -p "test_*.py" -v` |
 | **Run CI Quality Gate Scan (Repo)** | `./scripts/ci-gate.sh` |
 | **Run CI Quality Gate Scan (Staged)** | `./scripts/ci-gate.sh --staged` |
+| **Select Guides for a Task** | `python3 scripts/route.py --project <target> "<task>"` |
+| **File / Search / Lint Solution Records** | `python3 scripts/compound-solution.py new\|search\|check` |
 | **Recite Open Requirements & Negative Rules** | `python3 scripts/req-ledger.py recite .devskill/requirements.json` |
 | **Emit SatisFix Deviation & Fresh Audit Prompt** | `python3 scripts/req-ledger.py audit-prompt .devskill/requirements.json` |
 | **Enforce Fail-Closed Requirement Ship Gate** | `python3 scripts/req-ledger.py gate .devskill/requirements.json --require-frozen` |

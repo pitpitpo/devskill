@@ -5,20 +5,20 @@
   "spec_standard": "agentskills.io + AAIF AGENTS.md",
   "description": "Curated software engineering references, software factory blueprints, security guidance, task-routing matrices, MCP/A2A references, language/framework guides, and focused helper scripts.",
   "stats": {
-    "total_documents": 139,
-    "total_lines": 50635,
+    "total_documents": 171,
+    "total_lines": 75770,
     "total_rules": 282,
     "rule_range": "R-001..R-282",
     "total_archetypes": 34,
     "total_configs": 6,
-    "total_scripts": 6
+    "total_scripts": 10
   },
   "modules": {
     "core": [
       {
         "path": "AGENTS.md",
         "title": "AGENTS.md — Universal Repository Instructions for AI Coding Agents",
-        "lines": 55,
+        "lines": 57,
         "tags": [
           "agents",
           "universal",
@@ -140,7 +140,7 @@
       {
         "path": "README.md",
         "title": "🚀 DevSkill: Evergreen Engineering Library & Software Factory Blueprint",
-        "lines": 71,
+        "lines": 77,
         "tags": [
           "devskill",
           "evergreen",
@@ -165,7 +165,7 @@
       {
         "path": "ROUTING.md",
         "title": "🧭 Task Routing Matrix (`ROUTING.md`)",
-        "lines": 508,
+        "lines": 510,
         "tags": [
           "routing",
           "task",
@@ -185,7 +185,7 @@
       {
         "path": "SKILL.md",
         "title": "DevSkill: Engineering Guidance for Coding Agents",
-        "lines": 80,
+        "lines": 88,
         "tags": [
           "skill",
           "devskill",
@@ -198,7 +198,7 @@
       {
         "path": "decisions.md",
         "title": "⚖️ Technology Selection & Architectural Decision Matrix (`decisions.md`)",
-        "lines": 150,
+        "lines": 788,
         "tags": [
           "decisions",
           "technology",
@@ -211,7 +211,7 @@
       {
         "path": "security.md",
         "title": "🔒 Production Security Standards (`security.md`)",
-        "lines": 182,
+        "lines": 626,
         "tags": [
           "security"
         ]
@@ -219,7 +219,7 @@
       {
         "path": "specs.md",
         "title": "📐 DevSkill Technical Specification (`specs.md`)",
-        "lines": 276,
+        "lines": 294,
         "tags": [
           "specs",
           "devskill",
@@ -275,7 +275,7 @@
       {
         "path": "agents/browser-qa-dogfooding.md",
         "title": "🌐 Autonomous Browser Dogfooding, Visual QA & Screenshot Auditing (`agents/browser-qa-dogfooding.md`)",
-        "lines": 217,
+        "lines": 179,
         "tags": [
           "agents",
           "browser",
@@ -305,7 +305,7 @@
       {
         "path": "agents/compound-engineering-knowledge.md",
         "title": "🧠 Compound Engineering & Solution Knowledge Base Architecture (`agents/compound-engineering-knowledge.md`)",
-        "lines": 236,
+        "lines": 193,
         "tags": [
           "agents",
           "compound",
@@ -537,7 +537,7 @@
       {
         "path": "workflows/README.md",
         "title": "🔄 Development & Operational Workflows (`workflows/`)",
-        "lines": 10,
+        "lines": 17,
         "tags": [
           "workflows",
           "development",
@@ -561,7 +561,7 @@
       {
         "path": "workflows/code-review-standards.md",
         "title": "🔍 Senior Engineering Code Review Standards & PR Hygiene",
-        "lines": 130,
+        "lines": 463,
         "tags": [
           "workflows",
           "code",
@@ -570,6 +570,35 @@
           "engineering",
           "pr",
           "hygiene"
+        ]
+      },
+      {
+        "path": "workflows/dependency-upgrade-maintenance.md",
+        "title": "🔧 Dependency Upgrades, Patch SLAs & Runtime Lifecycle Maintenance",
+        "lines": 518,
+        "tags": [
+          "workflows",
+          "dependency",
+          "upgrade",
+          "maintenance",
+          "upgrades",
+          "patch",
+          "slas",
+          "runtime"
+        ]
+      },
+      {
+        "path": "workflows/documentation-adr-standards.md",
+        "title": "📚 Documentation Standards, Architecture Decision Records & Runbooks",
+        "lines": 603,
+        "tags": [
+          "workflows",
+          "documentation",
+          "adr",
+          "architecture",
+          "decision",
+          "records",
+          "runbooks"
         ]
       },
       {
@@ -659,6 +688,20 @@
         ]
       },
       {
+        "path": "workflows/tech-debt-refactoring.md",
+        "title": "🧹 Technical Debt Management & Safe Refactoring",
+        "lines": 560,
+        "tags": [
+          "workflows",
+          "tech",
+          "debt",
+          "refactoring",
+          "technical",
+          "management",
+          "safe"
+        ]
+      },
+      {
         "path": "workflows/unslop-code-hygiene.md",
         "title": "🧹 Anti-Slop Code Hygiene, Comment Elimination & Structural Encoding (`workflows/unslop-code-hygiene.md`)",
         "lines": 200,
@@ -678,7 +721,7 @@
       {
         "path": "frameworks/README.md",
         "title": "🚀 Frameworks Directory (`frameworks/`)",
-        "lines": 48,
+        "lines": 50,
         "tags": [
           "frameworks",
           "directory"
@@ -781,6 +824,28 @@
         ]
       },
       {
+        "path": "frameworks/backend/phoenix.md",
+        "title": "🔥 Phoenix Production Standard (`phoenix.md`)",
+        "lines": 344,
+        "tags": [
+          "frameworks",
+          "backend",
+          "phoenix"
+        ]
+      },
+      {
+        "path": "frameworks/backend/rails.md",
+        "title": "🛤️ Ruby on Rails Production Standard (`rails.md`)",
+        "lines": 597,
+        "tags": [
+          "frameworks",
+          "backend",
+          "rails",
+          "ruby",
+          "on"
+        ]
+      },
+      {
         "path": "frameworks/backend/spring-boot.md",
         "title": "Spring Boot 3 Production Guide",
         "lines": 682,
@@ -806,7 +871,7 @@
       {
         "path": "frameworks/desktop/tauri.md",
         "title": "🦀 Tauri v2 Production Desktop Architecture (`frameworks/desktop/tauri.md`)",
-        "lines": 243,
+        "lines": 244,
         "tags": [
           "frameworks",
           "desktop",
@@ -978,7 +1043,7 @@
       {
         "path": "frameworks/mobile/android-kotlin-compose.md",
         "title": "🤖 Native Android App Engineering: Kotlin 2.x & Jetpack Compose (`frameworks/mobile/android-kotlin-compose.md`)",
-        "lines": 183,
+        "lines": 927,
         "tags": [
           "frameworks",
           "mobile",
@@ -1006,7 +1071,7 @@
       {
         "path": "frameworks/mobile/ios-swiftui.md",
         "title": "🍎 Native iOS App Engineering: Swift 6 & SwiftUI (`frameworks/mobile/ios-swiftui.md`)",
-        "lines": 226,
+        "lines": 958,
         "tags": [
           "frameworks",
           "mobile",
@@ -1021,7 +1086,7 @@
       {
         "path": "frameworks/mobile/react-native-expo.md",
         "title": "📱 React Native 0.79–0.81+ (New Architecture) & Expo SDK 53/54+ Guide (`frameworks/mobile/react-native-expo.md`)",
-        "lines": 188,
+        "lines": 1014,
         "tags": [
           "frameworks",
           "mobile",
@@ -1053,7 +1118,7 @@
       {
         "path": "languages/README.md",
         "title": "💻 Language Mastery Guides (`languages/`)",
-        "lines": 21,
+        "lines": 23,
         "tags": [
           "languages",
           "language",
@@ -1091,6 +1156,15 @@
         "tags": [
           "languages",
           "dart"
+        ]
+      },
+      {
+        "path": "languages/elixir.md",
+        "title": "💧 Elixir Production Standard (`elixir.md`)",
+        "lines": 589,
+        "tags": [
+          "languages",
+          "elixir"
         ]
       },
       {
@@ -1139,6 +1213,15 @@
         "tags": [
           "languages",
           "python"
+        ]
+      },
+      {
+        "path": "languages/ruby.md",
+        "title": "💎 Ruby Production Standard (`ruby.md`)",
+        "lines": 597,
+        "tags": [
+          "languages",
+          "ruby"
         ]
       },
       {
@@ -1195,7 +1278,7 @@
       {
         "path": "sections/README.md",
         "title": "🏗️ Cross-Cutting Architectural Sections (`sections/`)",
-        "lines": 50,
+        "lines": 68,
         "tags": [
           "sections",
           "cross-cutting",
@@ -1234,7 +1317,7 @@
       {
         "path": "sections/architecture-foundations/distributed-systems-reliability.md",
         "title": "🌐 Distributed Systems, Storage Internals & Production Reliability (`distributed-systems-reliability.md`)",
-        "lines": 97,
+        "lines": 580,
         "tags": [
           "sections",
           "architecture",
@@ -1249,7 +1332,7 @@
       {
         "path": "sections/architecture-foundations/evolutionary-delivery-architecture.md",
         "title": "🧬 Evolutionary Architecture, Continuous Delivery & Team Cognitive Load (`evolutionary-delivery-architecture.md`)",
-        "lines": 79,
+        "lines": 502,
         "tags": [
           "sections",
           "architecture",
@@ -1264,7 +1347,7 @@
       {
         "path": "sections/architecture-foundations/software-design-craft.md",
         "title": "🏛️ Software Design Craft, Legacy Modernization & Google-Scale Engineering (`software-design-craft.md`)",
-        "lines": 104,
+        "lines": 552,
         "tags": [
           "sections",
           "architecture",
@@ -1330,6 +1413,35 @@
         ]
       },
       {
+        "path": "sections/backend/email-notifications.md",
+        "title": "✉️ Email & Multi-Channel Notification Systems (`email-notifications.md`)",
+        "lines": 595,
+        "tags": [
+          "sections",
+          "backend",
+          "email",
+          "notifications",
+          "multi-channel",
+          "notification",
+          "email-notifications"
+        ]
+      },
+      {
+        "path": "sections/backend/file-storage-uploads.md",
+        "title": "📦 File Storage, Uploads & Media Delivery (`file-storage-uploads.md`)",
+        "lines": 539,
+        "tags": [
+          "sections",
+          "backend",
+          "file",
+          "storage",
+          "uploads",
+          "media",
+          "delivery",
+          "file-storage-uploads"
+        ]
+      },
+      {
         "path": "sections/backend/microservices-vs-monolith.md",
         "title": "Microservices vs Monolith Architecture Decision Guide",
         "lines": 715,
@@ -1340,6 +1452,20 @@
           "monolith",
           "architecture",
           "decision"
+        ]
+      },
+      {
+        "path": "sections/backend/payments-billing.md",
+        "title": "💳 Payments, Billing & Subscription Architecture (`payments-billing.md`)",
+        "lines": 644,
+        "tags": [
+          "sections",
+          "backend",
+          "payments",
+          "billing",
+          "subscription",
+          "architecture",
+          "payments-billing"
         ]
       },
       {
@@ -1358,9 +1484,93 @@
         ]
       },
       {
+        "path": "sections/backend/resilience-rate-limiting.md",
+        "title": "🛡️ Resilience, Overload Protection & Rate Limiting (`resilience-rate-limiting.md`)",
+        "lines": 893,
+        "tags": [
+          "sections",
+          "backend",
+          "resilience",
+          "rate",
+          "limiting",
+          "overload",
+          "protection",
+          "resilience-rate-limiting"
+        ]
+      },
+      {
+        "path": "sections/backend/search-indexing.md",
+        "title": "🔎 Search, Indexing & Relevance Engineering (`search-indexing.md`)",
+        "lines": 565,
+        "tags": [
+          "sections",
+          "backend",
+          "search",
+          "indexing",
+          "relevance",
+          "engineering",
+          "search-indexing"
+        ]
+      },
+      {
+        "path": "sections/data-engineering/README.md",
+        "title": "🧱 Data Engineering & Analytics (`sections/data-engineering/`)",
+        "lines": 31,
+        "tags": [
+          "sections",
+          "data",
+          "engineering",
+          "analytics",
+          "data-engineering"
+        ]
+      },
+      {
+        "path": "sections/data-engineering/analytics-warehouse-modeling.md",
+        "title": "📊 Analytics Warehouse Modeling & Product Analytics (`analytics-warehouse-modeling.md`)",
+        "lines": 638,
+        "tags": [
+          "sections",
+          "data",
+          "engineering",
+          "analytics",
+          "warehouse",
+          "modeling",
+          "product",
+          "analytics-warehouse-modeling"
+        ]
+      },
+      {
+        "path": "sections/data-engineering/batch-streaming-pipelines.md",
+        "title": "🌊 Batch, Micro-Batch & Streaming Data Pipelines (`batch-streaming-pipelines.md`)",
+        "lines": 682,
+        "tags": [
+          "sections",
+          "data",
+          "engineering",
+          "batch",
+          "streaming",
+          "pipelines",
+          "micro-batch",
+          "batch-streaming-pipelines"
+        ]
+      },
+      {
+        "path": "sections/database/backup-recovery-replication.md",
+        "title": "💾 Backup, Recovery & Replication (`backup-recovery-replication.md`)",
+        "lines": 267,
+        "tags": [
+          "sections",
+          "database",
+          "backup",
+          "recovery",
+          "replication",
+          "backup-recovery-replication"
+        ]
+      },
+      {
         "path": "sections/database/connection-pooling.md",
         "title": "🔌 Enterprise Database Connection Pooling Architecture & Sizing",
-        "lines": 175,
+        "lines": 418,
         "tags": [
           "sections",
           "database",
@@ -1371,9 +1581,23 @@
         ]
       },
       {
+        "path": "sections/database/data-modeling-multitenancy.md",
+        "title": "🧩 Data Modeling & Multi-Tenancy (`data-modeling-multitenancy.md`)",
+        "lines": 283,
+        "tags": [
+          "sections",
+          "database",
+          "data",
+          "modeling",
+          "multitenancy",
+          "multi-tenancy",
+          "data-modeling-multitenancy"
+        ]
+      },
+      {
         "path": "sections/database/nosql-redis-vector.md",
         "title": "🧬 Polyglot Persistence: Redis, Vector Databases & NoSQL Mastery",
-        "lines": 158,
+        "lines": 611,
         "tags": [
           "sections",
           "database",
@@ -1388,7 +1612,7 @@
       {
         "path": "sections/database/postgresql-mastery.md",
         "title": "🐘 Enterprise PostgreSQL Mastery: Internals, Indexing & Query Tuning",
-        "lines": 175,
+        "lines": 663,
         "tags": [
           "sections",
           "database",
@@ -1428,9 +1652,24 @@
         ]
       },
       {
+        "path": "sections/devops-infrastructure/disaster-recovery-business-continuity.md",
+        "title": "🧯 Disaster Recovery & Business Continuity (`disaster-recovery-business-continuity.md`)",
+        "lines": 535,
+        "tags": [
+          "sections",
+          "devops",
+          "infrastructure",
+          "disaster",
+          "recovery",
+          "business",
+          "continuity",
+          "disaster-recovery-business-continuity"
+        ]
+      },
+      {
         "path": "sections/devops-infrastructure/docker-containers.md",
         "title": "🐳 Production Docker Containerization & Security Hardening",
-        "lines": 150,
+        "lines": 685,
         "tags": [
           "sections",
           "devops",
@@ -1440,6 +1679,20 @@
           "containerization",
           "security",
           "hardening"
+        ]
+      },
+      {
+        "path": "sections/devops-infrastructure/finops-cost-engineering.md",
+        "title": "💰 FinOps & Cost Engineering (`finops-cost-engineering.md`)",
+        "lines": 264,
+        "tags": [
+          "sections",
+          "devops",
+          "infrastructure",
+          "finops",
+          "cost",
+          "engineering",
+          "finops-cost-engineering"
         ]
       },
       {
@@ -1487,7 +1740,7 @@
       {
         "path": "sections/devops-infrastructure/terraform-iac.md",
         "title": "Terraform & Infrastructure as Code Guide",
-        "lines": 1119,
+        "lines": 1123,
         "tags": [
           "sections",
           "devops",
@@ -1542,17 +1795,6 @@
         ]
       },
       {
-        "path": "sections/frontend/accessibility-a11y.md",
-        "title": "Accessibility (a11y) — Production Guide",
-        "lines": 952,
-        "tags": [
-          "sections",
-          "frontend",
-          "accessibility",
-          "a11y"
-        ]
-      },
-      {
         "path": "sections/frontend/accessibility.md",
         "title": "Accessibility (a11y) — Production Guide",
         "lines": 952,
@@ -1579,9 +1821,47 @@
         ]
       },
       {
+        "path": "sections/frontend/forms-validation.md",
+        "title": "📝 Forms, Validation & Submission Architecture (`forms-validation.md`)",
+        "lines": 942,
+        "tags": [
+          "sections",
+          "frontend",
+          "forms",
+          "validation",
+          "submission",
+          "architecture",
+          "forms-validation"
+        ]
+      },
+      {
+        "path": "sections/frontend/frontend-security.md",
+        "title": "🛡️ Frontend Security (`frontend-security.md`)",
+        "lines": 300,
+        "tags": [
+          "sections",
+          "frontend",
+          "security",
+          "frontend-security"
+        ]
+      },
+      {
+        "path": "sections/frontend/internationalization-localization.md",
+        "title": "🌍 Internationalization & Localization Engineering (`internationalization-localization.md`)",
+        "lines": 792,
+        "tags": [
+          "sections",
+          "frontend",
+          "internationalization",
+          "localization",
+          "engineering",
+          "internationalization-localization"
+        ]
+      },
+      {
         "path": "sections/frontend/state-management.md",
         "title": "🌐 Modern Frontend State Management Architecture",
-        "lines": 173,
+        "lines": 859,
         "tags": [
           "sections",
           "frontend",
@@ -1594,7 +1874,7 @@
       {
         "path": "sections/frontend/web-performance.md",
         "title": "⚡ Web Performance & Core Web Vitals (CWV) Industrial Engineering",
-        "lines": 210,
+        "lines": 779,
         "tags": [
           "sections",
           "frontend",
@@ -1604,6 +1884,112 @@
           "cwv",
           "industrial",
           "engineering"
+        ]
+      },
+      {
+        "path": "sections/mobile/README.md",
+        "title": "📱 Mobile Delivery & Sync (`sections/mobile/`)",
+        "lines": 17,
+        "tags": [
+          "sections",
+          "mobile",
+          "delivery",
+          "sync"
+        ]
+      },
+      {
+        "path": "sections/mobile/mobile-release-store-delivery.md",
+        "title": "🚀 Mobile Release & Store Delivery (`mobile-release-store-delivery.md`)",
+        "lines": 212,
+        "tags": [
+          "sections",
+          "mobile",
+          "release",
+          "store",
+          "delivery",
+          "mobile-release-store-delivery"
+        ]
+      },
+      {
+        "path": "sections/mobile/offline-first-sync.md",
+        "title": "🔄 Offline-First & Sync (`offline-first-sync.md`)",
+        "lines": 278,
+        "tags": [
+          "sections",
+          "mobile",
+          "offline",
+          "first",
+          "sync",
+          "offline-first",
+          "offline-first-sync"
+        ]
+      },
+      {
+        "path": "sections/security/README.md",
+        "title": "🛡️ Security Engineering Deep Dives (`sections/security/`)",
+        "lines": 35,
+        "tags": [
+          "sections",
+          "security",
+          "engineering",
+          "deep",
+          "dives"
+        ]
+      },
+      {
+        "path": "sections/security/privacy-data-protection.md",
+        "title": "🕶️ Privacy & Data Protection Engineering (`privacy-data-protection.md`)",
+        "lines": 588,
+        "tags": [
+          "sections",
+          "security",
+          "privacy",
+          "data",
+          "protection",
+          "engineering",
+          "privacy-data-protection"
+        ]
+      },
+      {
+        "path": "sections/security/secrets-management-cryptography.md",
+        "title": "🔑 Secrets Management & Applied Cryptography (`secrets-management-cryptography.md`)",
+        "lines": 498,
+        "tags": [
+          "sections",
+          "security",
+          "secrets",
+          "management",
+          "cryptography",
+          "applied",
+          "secrets-management-cryptography"
+        ]
+      },
+      {
+        "path": "sections/security/supply-chain-security.md",
+        "title": "📦 Software Supply Chain Security (`supply-chain-security.md`)",
+        "lines": 529,
+        "tags": [
+          "sections",
+          "security",
+          "supply",
+          "chain",
+          "software",
+          "supply-chain-security"
+        ]
+      },
+      {
+        "path": "sections/security/threat-modeling.md",
+        "title": "🧭 Threat Modeling: From Data-Flow Diagrams to Tests (`threat-modeling.md`)",
+        "lines": 559,
+        "tags": [
+          "sections",
+          "security",
+          "threat",
+          "modeling",
+          "data-flow",
+          "diagrams",
+          "to",
+          "tests"
         ]
       },
       {
@@ -1661,9 +2047,39 @@
         ]
       },
       {
+        "path": "sections/testing-qa/performance-load-testing.md",
+        "title": "📈 Performance, Load Testing & Capacity Engineering (`performance-load-testing.md`)",
+        "lines": 600,
+        "tags": [
+          "sections",
+          "testing",
+          "qa",
+          "performance",
+          "load",
+          "capacity",
+          "engineering",
+          "performance-load-testing"
+        ]
+      },
+      {
+        "path": "sections/testing-qa/property-mutation-fuzz-testing.md",
+        "title": "🎲 Property-Based, Mutation & Fuzz Testing (`property-mutation-fuzz-testing.md`)",
+        "lines": 351,
+        "tags": [
+          "sections",
+          "testing",
+          "qa",
+          "property",
+          "mutation",
+          "fuzz",
+          "property-based",
+          "property-mutation-fuzz-testing"
+        ]
+      },
+      {
         "path": "sections/testing-qa/test-pyramid.md",
         "title": "🧪 The Industrial Test Pyramid: Unit, Integration, Contract & E2E Strategies",
-        "lines": 166,
+        "lines": 591,
         "tags": [
           "sections",
           "testing",
@@ -1673,6 +2089,20 @@
           "industrial",
           "unit",
           "integration"
+        ]
+      },
+      {
+        "path": "sections/testing-qa/unit-testing-test-design.md",
+        "title": "🎯 Unit Testing & Test Design (`unit-testing-test-design.md`)",
+        "lines": 855,
+        "tags": [
+          "sections",
+          "testing",
+          "qa",
+          "unit",
+          "test",
+          "design",
+          "unit-testing-test-design"
         ]
       }
     ],
@@ -1692,7 +2122,7 @@
       {
         "path": "pipelines/deployment-strategies.md",
         "title": "🚢 Production Deployment Strategies: Blue/Green, Canary & Progressive Delivery",
-        "lines": 181,
+        "lines": 603,
         "tags": [
           "pipelines",
           "deployment",
@@ -1707,7 +2137,7 @@
       {
         "path": "pipelines/github-actions.md",
         "title": "⚡ Production GitHub Actions CI/CD Pipeline Architecture",
-        "lines": 164,
+        "lines": 684,
         "tags": [
           "pipelines",
           "github",
@@ -1733,7 +2163,7 @@
       {
         "path": "pipelines/security-scanning-sast.md",
         "title": "🛡️ Shift-Left Security: SAST, DAST, SCA & Container Scanning Automation",
-        "lines": 162,
+        "lines": 548,
         "tags": [
           "pipelines",
           "security",
@@ -2540,6 +2970,14 @@
       "lines": 111
     },
     {
+      "path": "scripts/compound-solution.py",
+      "lines": 234
+    },
+    {
+      "path": "scripts/dogfood-browser.ts",
+      "lines": 256
+    },
+    {
       "path": "scripts/pr-wait.py",
       "lines": 593
     },
@@ -2548,12 +2986,20 @@
       "lines": 481
     },
     {
+      "path": "scripts/route.py",
+      "lines": 319
+    },
+    {
+      "path": "scripts/routes.json",
+      "lines": 116
+    },
+    {
       "path": "scripts/test_devskill.py",
-      "lines": 600
+      "lines": 785
     },
     {
       "path": "scripts/validate-skill.py",
-      "lines": 732
+      "lines": 781
     },
     {
       "path": "workflows/scripts/pr-wait",
