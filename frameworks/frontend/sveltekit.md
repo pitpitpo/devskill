@@ -4,7 +4,7 @@
 > **Framework**: Svelte 5 (Runes + Snippets) & SvelteKit 2+  
 > **Status**: Active / Production Standard  
 > **Governing Rules**: **R-001**, **R-034**, **R-060**, **R-251–R-253**, **R-260**  
-> **Last Updated**: 2026-11-19
+> **Version Policy**: Evergreen — resolve Svelte and SvelteKit versions from the lockfile (`R-281`, `R-282`)
 
 ---
 
@@ -221,7 +221,103 @@ export const actions: Actions = {
 
 ---
 
-## 5. Security & Performance Considerations
+## 5. Data Loading, Auth and Rendering Decisions
+
+### 5.1 Which `load` to write
+
+| Need | Use | Why |
+|---|---|---|
+| Database, secrets, cookies | `+page.server.ts` / `+layout.server.ts` | Runs only on the server; result is serialized |
+| Public API call that can also run in the browser | `+page.ts` (universal) | Runs on the server for the first request, then in the browser on navigation |
+| Return a class instance or component | `+page.ts` | Server `load` output must be serializable |
+| Both | Server `load` for private data, universal `load` receives it as `data` | Keeps secrets on the server |
+
+Rules that prevent the common bugs:
+
+- Use the `fetch` passed to `load`, not the global one: it forwards cookies, resolves relative URLs on the server, and inlines the response into the HTML so the browser does not fetch again.
+- `await parent()` makes a waterfall. Start your own requests first, then await the parent only for the fields you need.
+- A `load` reruns only when something it read changes (`params`, `url`, a `depends` key, or a fetched URL that was invalidated). After a mutation outside a form action, call `invalidate('app:items')` for a key registered with `depends('app:items')`, or `invalidateAll()`.
+- Returning a promise that is not awaited streams it; the page renders with the awaited data first. Streaming needs a platform that does not buffer responses, and a streamed promise that rejects must be handled in the page.
+
+### 5.2 Authorization does not belong in layout `load`
+
+A layout `load` does not rerun on every navigation between its child pages, and `+server.ts` endpoints and form actions never pass through it. Treat layout checks as a way to shape the UI, not as access control.
+
+```typescript
+// src/hooks.server.ts
+import { redirect, type Handle, type HandleServerError } from '@sveltejs/kit';
+import { sequence } from '@sveltejs/kit/hooks';
+import { findSession } from '$lib/server/sessions';
+
+const PROTECTED_PREFIXES = ['/app', '/api/private'];
+
+const session: Handle = async ({ event, resolve }) => {
+  const token = event.cookies.get('session');
+  event.locals.user = token ? await findSession(token) : null;
+  return resolve(event);
+};
+
+const guard: Handle = async ({ event, resolve }) => {
+  const needsUser = PROTECTED_PREFIXES.some((prefix) => event.url.pathname.startsWith(prefix));
+  if (needsUser && event.locals.user === null) {
+    redirect(303, `/login?next=${encodeURIComponent(event.url.pathname + event.url.search)}`);
+  }
+  return resolve(event);
+};
+
+export const handle = sequence(session, guard);
+
+export const handleError: HandleServerError = ({ error, event }) => {
+  const id = crypto.randomUUID();
+  // Send `error` and `id` to the error tracker here; never return the raw error to the client.
+  event.locals.errorId = id;
+  return { message: 'Something went wrong', id };
+};
+```
+
+The hook answers "is anyone signed in". Each server `load`, action and endpoint still checks that *this* user may touch *this* record, and validates the `next` parameter as a same-origin path before redirecting to it.
+
+Set the session cookie with `event.cookies.set('session', token, { path: '/', httpOnly: true, secure: true, sameSite: 'lax', maxAge })`. `path` is required.
+
+### 5.3 Expected and unexpected errors
+
+| Kind | How | What the user sees |
+|---|---|---|
+| Expected (not found, forbidden) | `error(404, 'Not found')` | Nearest `+error.svelte` with your message |
+| Invalid form input | `return fail(400, { values, errors })` | Same page, `form` prop populated; never redirect on failure |
+| Unexpected | Any thrown exception | Generic message from `handleError`; details stay on the server |
+
+`redirect` and `error` work by throwing. A `try/catch` around them must rethrow what it did not intend to handle.
+
+### 5.4 Page options
+
+| Option | Use for | Cost |
+|---|---|---|
+| `export const prerender = true` | Content identical for everyone | Stale until the next build; no access to cookies or request headers |
+| Default SSR + hydration | Most application pages | Server work per request |
+| `export const ssr = false` | Pages that only work in the browser (canvas editors, tools needing device APIs) | Blank first paint, weaker SEO |
+| `export const csr = false` | Static documents that need no JavaScript | No client interactivity, forms still post |
+
+Prerendered pages cannot use form actions, and personalised content in a prerendered page leaks one user's HTML to everyone.
+
+### 5.5 Adapter choice
+
+| Adapter | Choose when | Watch for |
+|---|---|---|
+| `adapter-node` | Containers, long-lived connections, WebSockets through a custom server | Set `ORIGIN` (or the protocol and host header variables) behind a proxy, or form posts fail the CSRF origin check |
+| `adapter-static` | Fully prerendered site | Every route must be prerenderable, or configure a SPA fallback |
+| Platform adapters (Cloudflare, Vercel, Netlify) | Deploying to that platform | Edge runtimes lack Node APIs; check each dependency |
+| `adapter-auto` | Trying things out | Pin the real adapter before production so builds are reproducible |
+
+### 5.6 Testing
+
+- **`load` functions and actions** are plain functions: call them with a constructed event object in Vitest and assert on the return value, `fail` payload or thrown redirect.
+- **Runes logic** in `.svelte.ts` modules is tested without a DOM. Effects need a root: wrap the test body in `$effect.root` and call `flushSync()` before asserting.
+- **Components** with `@testing-library/svelte`; **journeys** with Playwright against `vite preview`, including one run with JavaScript disabled to prove forms still work.
+
+---
+
+## 6. Security & Performance Considerations
 
 | Dimension | Risk / Vector | Mitigation Protocol |
 |---|---|---|
@@ -233,7 +329,7 @@ export const actions: Actions = {
 
 ---
 
-## 6. Common Pitfalls & Anti-Patterns
+## 7. Common Pitfalls & Anti-Patterns
 
 | Anti-Pattern | Root Cause | Remediated Standard |
 |---|---|---|
@@ -244,8 +340,10 @@ export const actions: Actions = {
 
 ---
 
-## 7. Verification Checklist & Production Audit
+## 8. Verification Checklist & Production Audit
 
+- [ ] Every server `load`, action and `+server.ts` endpoint authorizes the record it touches; no access rule lives only in a layout `load`.
+- [ ] Forms work with JavaScript disabled, and failed submissions return `fail(...)` with the entered values.
 - [ ] `svelte-check --tsconfig ./tsconfig.json` exits with `0` errors and `0` warnings.
 - [ ] Zero legacy Svelte 4 reactive labels (`$:`) or untyped `any` catches in new code.
 - [ ] All forms use progressive `<form method="POST">` + `use:enhance` + server-side Zod validation returning `fail(...)`.

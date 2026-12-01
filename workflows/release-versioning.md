@@ -97,7 +97,7 @@ When an urgent production regression occurs:
 
 ---
 
-## 4. Concrete Release Automation Configuration
+## 6. Concrete Release Automation Configuration
 
 ```jsonc
 // .changeset/config.json
@@ -147,7 +147,7 @@ jobs:
           NPM_TOKEN: ${{ secrets.NPM_PUBLISH_TOKEN }}
 ```
 
-## 6. Common Pitfalls & Anti-Patterns
+## 7. Common Pitfalls & Anti-Patterns
 
 | Anti-Pattern | Root Cause | Production Consequence | Remediated Standard |
 | :--- | :--- | :--- | :--- |
@@ -155,7 +155,7 @@ jobs:
 | **Breaking Changes in Minor Releases** | Introducing breaking API changes under SemVer MINOR | Breaks downstream consumers unexpectedly | Breaking changes mandate a SemVer MAJOR increment |
 | **Untracked Release Commits** | Pushing directly to release branches | Inability to reproduce exact production binaries | Every release must correspond to an immutable signed git tag |
 
-## 6. Verification Checklist & Production Audit
+## 8. Verification Checklist & Production Audit
 
 - [ ] All commits on main follow Conventional Commits standard.
 - [ ] Releases and git tags are created strictly by automated CI bots, never developer laptops.
