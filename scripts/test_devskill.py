@@ -200,6 +200,20 @@ class TestValidateSkillUnit(unittest.TestCase):
         self.assertEqual(parsed["$schema"], "https://json.schemastore.org/tsconfig")
         self.assertTrue(parsed["strict"])
 
+    def test_parse_archetypes_counts_one_of_alternatives_as_one_file(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            routing_file = Path(tmpdir) / "ROUTING.md"
+            routing_file.write_text(
+                "### Archetype 1: Example\n"
+                "| **Mandatory Reading List (In Order)** | "
+                "1. [first](first.md)<br>"
+                "2. [option-a](option-a.md) or [option-b](option-b.md) (choose exactly one)<br>"
+                "3. [last](last.md) |\n",
+                encoding="utf-8",
+            )
+            archetypes = validate_skill.parse_archetypes(routing_file)
+            self.assertEqual(archetypes[0]["reading_list_file_count"], 3)
+
     def test_parse_rules_detects_duplicates_and_gaps(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
             rules_file = Path(tmpdir) / "RULES.md"
@@ -230,6 +244,9 @@ class TestValidateSkillUnit(unittest.TestCase):
 
 class TestCiGateScript(unittest.TestCase):
     GATE = REPO_ROOT / "scripts" / "ci-gate.sh"
+
+    def test_ci_gate_script_is_executable(self) -> None:
+        self.assertNotEqual(self.GATE.stat().st_mode & 0o111, 0)
 
     def _init_repo(self, root: Path) -> None:
         subprocess.run(["git", "init", "-q"], cwd=root, check=True)
@@ -475,7 +492,7 @@ class TestReqLedgerScript(unittest.TestCase):
             self.assertEqual(res_gate.returncode, 1)
             self.assertIn("[UNVERIFIED FUNCTIONAL] REQ-001", res_gate.stderr)
 
-    def test_tamper_detection_and_audited_amendment(self) -> None:
+    def test_hash_mismatch_detection_and_audited_amendment(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
             ledger_path = Path(tmpdir) / "reqs.json"
             ledger = str(ledger_path)
@@ -537,13 +554,13 @@ class TestReqLedgerScript(unittest.TestCase):
             self.assertEqual(len(payload["amendments"]), 1)
             self.assertEqual(payload["amendments"][0]["action"], "add:REQ-002")
 
-            # Mutating description directly on disk triggers SPEC TAMPERING DETECTED
+            # Mutating description without updating the stored digest triggers a mismatch
             payload["requirements"][0]["description"] = "Weakened requirement"
             ledger_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
 
             res_tampered_gate = self._run("gate", ledger, "--require-frozen")
             self.assertEqual(res_tampered_gate.returncode, 1)
-            self.assertIn("SPEC TAMPERING DETECTED", res_tampered_gate.stderr)
+            self.assertIn("SPEC HASH MISMATCH", res_tampered_gate.stderr)
 
             res_tampered_verify = self._run(
                 "verify",
@@ -558,7 +575,7 @@ class TestReqLedgerScript(unittest.TestCase):
                 "passed",
             )
             self.assertEqual(res_tampered_verify.returncode, 1)
-            self.assertIn("SPEC TAMPERING DETECTED", res_tampered_verify.stderr)
+            self.assertIn("SPEC HASH MISMATCH", res_tampered_verify.stderr)
 
 
 class TestDevSkillRepositoryIntegrity(unittest.TestCase):

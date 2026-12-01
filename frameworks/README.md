@@ -1,6 +1,6 @@
 # 🚀 Frameworks Directory (`frameworks/`)
 
-This directory contains evergreen, production-grade framework mastery guides across **Frontend (Web, Mobile, Desktop, TUI)**, **Backend**, and **Enterprise ERP** platforms.
+This directory contains curated framework reference guides across **Frontend (Web, Mobile, Desktop, TUI)**, **Backend**, and **Enterprise ERP** platforms. The documents are guidance, not tested production implementations.
 
 > **Version Policy (`R-281`, `R-282`)**: Framework guides focus on architectural invariants and modern idioms. Any version milestones cited inside guides are illustrative capability knowledge—never assume they are the latest release. Always check the target repository's manifest/lockfile first or verify the current official stable/LTS release.
 >

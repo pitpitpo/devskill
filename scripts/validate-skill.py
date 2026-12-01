@@ -326,8 +326,24 @@ def validate_routing_citations(routing_md_path: Path, rules: dict[str, str]) -> 
     return errors
 
 
+def count_mandatory_reading_files(line: str) -> int:
+    """Count mandatory files, treating explicitly marked one-of choices as one file."""
+    list_text = line.split("**Mandatory Reading List", 1)[1]
+    items = re.split(r"<br>\s*\d+\.\s*", list_text)
+    count = 0
+    for item in items:
+        links = list(MD_LINK_RE.finditer(item))
+        if not links:
+            continue
+        if len(links) > 1 and re.search(r"choose exactly one", item, re.IGNORECASE):
+            count += 1
+        else:
+            count += len(links)
+    return count
+
+
 def parse_archetypes(routing_md_path: Path) -> list[dict[str, Any]]:
-    """Extract deterministic archetype metadata from ROUTING.md."""
+    """Extract archetype metadata and selected-file counts from ROUTING.md."""
     if not routing_md_path.exists():
         return []
 
@@ -344,6 +360,7 @@ def parse_archetypes(routing_md_path: Path) -> list[dict[str, Any]]:
                 "name": heading.group(2).strip(),
                 "files": [],
                 "rules": [],
+                "reading_list_file_count": 0,
             }
             continue
 
@@ -351,6 +368,7 @@ def parse_archetypes(routing_md_path: Path) -> list[dict[str, Any]]:
             continue
 
         if "**Mandatory Reading List" in line:
+            current["reading_list_file_count"] = count_mandatory_reading_files(line)
             for m in MD_LINK_RE.finditer(line):
                 target = m.group(1).split("#", 1)[0].strip()
                 if target and not target.startswith(("http://", "https://")) and target not in current["files"]:
@@ -573,9 +591,8 @@ def build_index(root: Path) -> dict[str, Any]:
         "version_policy": VERSION_POLICY,
         "spec_standard": "agentskills.io + AAIF AGENTS.md",
         "description": (
-            "Evergreen production-grade software engineering standards, autonomous software factory "
-            "pipelines, OWASP & Agentic AI security, deterministic agent routing, MCP/A2A protocols, "
-            "language/framework/section mastery guides, and executable CI gates."
+            "Curated software engineering references, software factory blueprints, security guidance, "
+            "task-routing matrices, MCP/A2A references, language/framework guides, and focused helper scripts."
         ),
         "stats": {
             "total_documents": len(md_files),
@@ -606,6 +623,12 @@ def validate_repo(root: Path, write_index: bool = False) -> list[str]:
     rules, rule_errors = parse_rules(root / "RULES.md")
     errors.extend(rule_errors)
     errors.extend(validate_routing_citations(root / "ROUTING.md", rules))
+    for archetype in parse_archetypes(root / "ROUTING.md"):
+        count = archetype["reading_list_file_count"]
+        if not 3 <= count <= 5:
+            errors.append(
+                f"Archetype {archetype['id']} reading list has {count} files; expected 3–5"
+            )
 
     expected_index = build_index(root)
     index_path = root / "index.json"

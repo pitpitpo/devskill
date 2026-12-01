@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# Universal DevSkill CI Quality Gate Scan (scripts/ci-gate.sh)
-# Enforces: R-001 (TODOs), R-002 (Mock data), R-034 (any/type-ignore),
+# Focused DevSkill source-pattern scan (scripts/ci-gate.sh)
+# Checks selected patterns only; this is not a complete static-analysis or security scanner.
+# Checks: R-001 (TODOs), R-002 (Mock data), R-034 (any/type-ignore),
 #           R-046 (swallowed errors), R-064 (Secrets), R-142 (console.log)
 # Usage:
 #   ./scripts/ci-gate.sh            # Scan tracked files in repository

@@ -3,7 +3,7 @@
 > **Classification**: Multi-Agent Orchestration Engine, Distributed Workflow Execution & Autonomous Systems Architecture  
 > **Target Audience**: Lead Orchestrator Agents, Autonomous Swarm Controllers, System Architects, and Platform Engineers  
 > **Inspirations**: Google Borg & Kubernetes Reconciler, Temporal.io & Uber Cadence Durable Execution, Netflix Conductor & AWS Step Functions DAGs, OpenAI Swarm Handoffs, LangGraph State Machines, Stripe Distributed Systems (Martin Kleppmann Fencing Tokens), Anthropic Multi-Agent Patterns, and MetaGPT Dialectic Consensus  
-> **Core Objective**: Prescribe production-grade orchestration standards for partitioning, dispatching, monitoring, fencing, and synthesizing multi-agent execution graphs with zero hallucination, zero context starvation, and zero runaway execution loops.
+> **Core Objective**: Describe orchestration patterns for partitioning, dispatching, monitoring, and synthesizing multi-agent workflows. These practices can reduce operational risk but cannot guarantee zero hallucinations, context starvation, or runaway execution in every model or deployment.
 
 ---
 
@@ -71,7 +71,7 @@ Instead of reacting blindly to ephemeral events, the orchestrator executes a con
 ```
 
 ### Pattern 3: Temporal.io / Cadence Durable Saga Orchestration (Uber & AWS)
-Multi-step operations across heterogeneous services (e.g., database migration + API refactor + frontend sync) are executed as a **Saga**. If step $N$ fails after steps $1 \dots N-1$ succeed, the orchestrator triggers reverse **Compensating Transactions** ($C_{N-1} \dots C_1$) to guarantee atomic system consistency without dangling half-baked states.
+Multi-step operations across heterogeneous services (e.g., database migration + API refactor + frontend sync) may be coordinated as a **Saga**. If step $N$ fails after steps $1 \dots N-1$ succeed, the orchestrator attempts reverse **Compensating Transactions** ($C_{N-1} \dots C_1$). Compensation is not ACID rollback: compensating actions can fail, so workflows need idempotency, retries, reconciliation, and explicit handling of partial completion.
 
 ```
 Forward Flow:    [Step 1: DB Schema] ──► [Step 2: API Route] ──► [Step 3: UI Component] (FAILS ❌)

@@ -1,14 +1,14 @@
 # 🏆 Definition of Done (DoD) & 100-Point Ship Gate (`DEFINITION_OF_DONE.md`)
 
-> **Classification**: Mandatory Release & Merge Gate  
-> **Applicability**: All Pull Requests, Agent Deliverables, Features, Bugfixes, and Production Releases  
-> **Enforcement**: Automated CI/CD pipelines, Pre-commit hooks, and Mandatory Code Review gates.
+> **Classification**: Required policy rubric for DevSkill-guided work (not an executable gate by itself)
+> **Applicability**: Pull requests, agent deliverables, features, bug fixes, and releases under the DevSkill policy.
+> **Enforcement**: Score and review it manually unless the consuming repository implements CI/pre-commit checks. This repository does not include automation that computes the score or blocks merges.
 
 ---
 
 ## 1. The Dual-Threshold Ship Gate Policy
 
-A task or pull request CANNOT be marked complete or merged into the primary branch unless it satisfies the **Dual-Threshold Ship Gate Rule**:
+Under this policy, a task or pull request MUST NOT be marked complete or merged unless it satisfies the **Dual-Threshold Ship Gate Rule**. This document defines thresholds; it does not itself block merges, so reviewers must assess the score honestly:
 
 ```
                               ┌──────────────────────────────────────────────┐
@@ -19,7 +19,7 @@ A task or pull request CANNOT be marked complete or merged into the primary bran
                               └──────────────────────────────────────────────┘
 ```
 
-> **The Zero-Defect Rule**: Achieving a total score of 95+ is insufficient if any single category falls below 9.0/10 (90% of its available category points). For instance, an 80% score in Security or Accessibility blocks deployment regardless of high scores elsewhere.
+> **The Dual-Threshold Rule**: Achieving a total score of 95+ is insufficient if any single category falls below 9.0/10 (90% of its available category points). For instance, an 80% score in Security or Accessibility blocks deployment under this policy regardless of high scores elsewhere.
 
 ### Score Weights Overview
 
@@ -152,7 +152,7 @@ A task or pull request CANNOT be marked complete or merged into the primary bran
 
 ## 3. Scorecard Self-Assessment Calculation Worksheet
 
-Every deliverable must compute and include this scorecard in its Phase 8 Final Report:
+Every deliverable under this policy should include this self-assessment scorecard in its final report. Scores require reviewer judgment unless the project adds concrete automated checks:
 
 ```markdown
 ### 📊 Definition of Done Scorecard

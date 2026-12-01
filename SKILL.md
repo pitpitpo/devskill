@@ -1,19 +1,20 @@
 ---
 name: devskill
 description: >-
-  Evergreen, industry-grade software engineering skill, autonomous software factory
-  blueprint, and operational governance library for AI coding agents and senior
-  engineers. Trigger whenever designing architectures, running automated
-  spec-to-production software factories, implementing or refactoring
+  Curated, version-aware software engineering guidance, software factory
+  blueprint, and governance references for AI coding agents and engineering
+  teams. Trigger whenever designing architectures or software-factory
+  workflows, implementing or refactoring
   backend/frontend/mobile/desktop/TUI/ERP/kernel code, fixing bugs with Red-Green
   TDD, conducting security or blast-radius audits, writing database migrations,
   building MCP/A2A agentic systems, optimizing performance, configuring CI/CD
   pipelines, or shipping pull requests.
 license: MIT
 compatibility: >-
-  Portable across Claude Code, OpenAI Codex, Cursor, GitHub Copilot, Gemini CLI,
-  and agentskills.io-compliant harnesses. Optional helper scripts require Python 3,
-  Git, Bash, and GitHub CLI (gh) for PR watching.
+  Plain Markdown guidance intended for agentskills.io-compatible clients. Skill
+  discovery, tool access, hook behavior, and instruction-following vary by client
+  and model; cross-client behavior has not been benchmarked. Optional helper
+  scripts require Python 3, Git, Bash, and GitHub CLI (gh) for PR watching.
 metadata:
   mode: "evergreen"
   version_policy: "evergreen-verify-latest"
@@ -22,13 +23,15 @@ metadata:
   standards: "OWASP-Top-10,OWASP-ASI,NIST-800-63B,NIST-PQC,WCAG-AA,RFC-9457,MCP,A2A,SLSA,SE-CANON,UNIFIED-STACKS,FRONTEND-UNIVERSAL,ZERO-OMISSION-RTM,SOFTWARE-FACTORY,EVERGREEN-VERSION-POLICY"
 ---
 
-# DevSkill: Evergreen Industry-Grade Engineering & Software Factory Library
+# DevSkill: Evergreen Engineering References & Software Factory Blueprint
 
-`devskill` is an evergreen, open-standard (`agentskills.io` + Linux Foundation AAIF `AGENTS.md`) engineering library, autonomous Software Factory blueprint, and operational governance system for AI agents and engineering teams. It uses **progressive disclosure** (`BOOTSTRAP.md` → `AGENTS.md` → `ROUTING.md` → `index.json` → targeted domain guides) so agents load only the exact rules, threat models, and blueprints needed for the active task without bloating context windows.
+`devskill` is a curated engineering reference library and software-factory blueprint for AI agents and engineering teams. It uses **progressive disclosure** (`BOOTSTRAP.md` → `AGENTS.md` → `ROUTING.md` → `index.json` → targeted domain guides) to help agents load task-relevant material and reduce unnecessary context. Routing and instruction-following still depend on the selected model, client, and available tools.
 
-> **⚡ URL-Only Activation**: If the user provided you **only the URL** of this skill, follow **[`BOOTSTRAP.md`](BOOTSTRAP.md)** first (shallow-clone to `/tmp/devskill-ref` if shell/git is available, or fetch `<RAW_BASE>/index.json` → `<RAW_BASE>/ROUTING.md` → only the 3–5 prescribed guides via HTTP—never scrape all files and never commit DevSkill into the user's repo).
+> **⚡ URL-Only Activation**: If the user provided you **only the URL** of this skill, follow **[`BOOTSTRAP.md`](BOOTSTRAP.md)** first (use a unique temporary directory for a shallow clone if shell/git is available, or fetch `<RAW_BASE>/index.json` → `<RAW_BASE>/ROUTING.md` → only the prescribed guides via HTTP—never scrape all files and never commit DevSkill into the user's repo).
 
-> **🌱 Evergreen Version Policy (`R-281`, `R-282`)**: DevSkill teaches timeless architectural invariants and modern engineering capabilities—NOT frozen release pins. Any version numbers appearing in domain guides are purely illustrative capability knowledge—**never assume a version mentioned here is the latest**. Always read the target repository's manifests/lockfiles first, and verify current official stable/LTS releases from live registries/docs before scaffolding or upgrading.
+> **🌱 Evergreen Version Policy (`R-281`, `R-282`)**: DevSkill teaches architectural principles and engineering patterns, not authoritative release pins. Treat version examples as illustrative; read the target repository's manifests/lockfiles and verify current official releases before scaffolding or upgrading.
+
+> **Model and harness limits**: DevSkill is guidance and helper scripts, not a model or enforcement layer. It cannot guarantee that every model follows instructions, eliminate hallucinations, or improve performance on every benchmark. This repository currently ships no model-invocation evaluation suite or cross-model benchmark results; behavioral performance is unverified.
 
 ---
 
@@ -43,8 +46,8 @@ When tasked with designing, architecting, implementing, auditing, operating a so
 1. Classify Task Archetype via ROUTING.md (34 archetypes) or query index.json
        │
        ▼
-2. Load & Enforce Core Constraints:
-   ├── RULES.md       (Non-negotiable engineering law: R-001 through R-282)
+├── Consult core constraints and apply those relevant to the task:
+   ├── RULES.md       (Engineering policies and guidance: R-001 through R-282)
    ├── security.md    (OWASP Top 10, OWASP Agentic ASI01–ASI10, NIST 800-63B, PQC)
    ├── agents/zero-missed-requirements.md (Freeze JSON ledger via req-ledger.py when >= 4 requirements)
    └── AGENTS.md / agents.md (Execution safety, Always/Ask/Never boundaries, 3-strike triage)
@@ -68,11 +71,11 @@ When tasked with designing, architecting, implementing, auditing, operating a so
    └── Write complete, deterministic, test-covered code with surgical diffs
        │
        ▼
-6. Verify & Audit (Exit Code 0 Required):
+6. Verify & Report (run relevant checks and report observed exit codes):
    ├── ./scripts/ci-gate.sh & project test/typecheck/lint suite
    ├── python3 scripts/req-ledger.py gate .devskill/requirements.json --require-frozen (when ledger active)
    ├── python3 scripts/validate-skill.py (when modifying skill artifacts)
-   └── Score against DEFINITION_OF_DONE.md (>= 95/100 total, >= 9.0/10 per category)
+   ├── Self-assess against DEFINITION_OF_DONE.md; this repository does not automatically compute or enforce the score
 ```
 
 ---
@@ -82,17 +85,17 @@ When tasked with designing, architecting, implementing, auditing, operating a so
 | Section | Location | Description |
 |---|---|---|
 | **URL-Only Agent Bootstrap** | [`BOOTSTRAP.md`](BOOTSTRAP.md) | Intro point for agents given only this skill's URL (git shallow-cache & raw-HTTP 4-hop protocol) |
-| **Universal Agent Entrypoint** | [`AGENTS.md`](AGENTS.md) | Concise cross-tool `AGENTS.md` open standard (AAIF) |
-| **Claude Code Harness Config** | [`CLAUDE.md`](CLAUDE.md) | Claude Code Plan Mode, permissions, and `settings.json` Exit-Code-2 hooks |
-| **Deterministic Routing** | [`ROUTING.md`](ROUTING.md) | 34-archetype routing matrix prescribing exact reading lists and test commands |
-| **Engineering Rules** | [`RULES.md`](RULES.md) | Universal laws of architecture, security, SE canon, frontend, mobile, desktop, TUI, ERP, kernel, completeness, software factory, and evergreen version verification (R-001–R-282) |
-| **Autonomous Software Factory** | [`agents/software-factory.md`](agents/software-factory.md) & [`pipelines/software-factory-pipeline.md`](pipelines/software-factory-pipeline.md) | End-to-end automated spec-to-production assembly line (L1–L5 autonomy, Golden Paths, isolated sandboxes, Holdout Scenarios, Digital Twin Universe, SBOM/SLSA/Cosign, OPA, GitOps progressive rollback) |
-| **Zero-Missed-Requirements** | [`agents/zero-missed-requirements.md`](agents/zero-missed-requirements.md) | 6-layer anti-omission, SatisFix & Context Rot defense (`req-ledger.py` frozen SHA-256 JSON ledger, recitation, deviation audit, fail-closed gate) |
-| **Agentic SDLC Harness Blueprint** | [`agents/agentic-sdlc-harness-architecture.md`](agents/agentic-sdlc-harness-architecture.md) | 5-layer production architecture, deterministic control planes, MAST & Static Claim Plane, neuro-symbolic oracles, microVM isolation, TNR SRE, FinOps |
-| **Universal Frontend Master** | [`FRONTEND.md`](FRONTEND.md) | Universal frontend constitution across ALL surfaces: Web, Mobile, Desktop, and Terminal UIs |
+| **Repository Agent Entrypoint** | [`AGENTS.md`](AGENTS.md) | Repository-level agent instructions using the AAIF `AGENTS.md` format |
+| **Claude Code Guidance** | [`CLAUDE.md`](CLAUDE.md) | Plan Mode, permissions, and example `settings.json` hooks; hooks require installation in the consuming project |
+| **Task Routing** | [`ROUTING.md`](ROUTING.md) | 34-archetype matrix with prescribed reading lists and verification suggestions |
+| **Engineering Rules** | [`RULES.md`](RULES.md) | Curated engineering policies and guidance across architecture, security, client platforms, agent workflows, and version verification (R-001–R-282) |
+| **Software Factory Reference Architecture** | [`agents/software-factory.md`](agents/software-factory.md) & [`pipelines/software-factory-pipeline.md`](pipelines/software-factory-pipeline.md) | Design guidance for staged spec-to-production workflows; runtime infrastructure must be implemented separately |
+| **Requirement Traceability** | [`agents/zero-missed-requirements.md`](agents/zero-missed-requirements.md) | Process guidance and a hash-checked ledger for identified requirements; neither completeness nor evidence truth is guaranteed |
+| **Agentic SDLC Harness Blueprint** | [`agents/agentic-sdlc-harness-architecture.md`](agents/agentic-sdlc-harness-architecture.md) | Reference architecture for control planes, verification, sandboxing, safety bounds, and FinOps; not a deployed harness |
+| **Frontend Guidance** | [`FRONTEND.md`](FRONTEND.md) | Cross-surface design guidance for web, mobile, desktop, and terminal UI projects |
 | **Security Standards** | [`security.md`](security.md) | OWASP Top 10, Agentic ASI01–ASI10 & AST10, NIST SP 800-63B, NIST PQC |
 | **Unified Agent Stacks** | [`agents/unified-agent-stacks.md`](agents/unified-agent-stacks.md) & [`agents/`](agents/) | Synthesizes `pstack`, `tstack`, `gstack`, `kstack`, `superpowers`, `compound-engineering`, `spec-kit`, `Beads`/`Gas Town`, MCP/A2A, councils, TLA+ |
-| **SE Foundations Canon** | [`sections/architecture-foundations/`](sections/architecture-foundations/) | Distilled laws from Ousterhout, Kleppmann, Nygard, Beck, Feathers, Fowler, Evans/Vernon, Petrov, Google SRE, DORA, Team Topologies |
+| **Engineering References** | [`sections/architecture-foundations/`](sections/architecture-foundations/) | Curated principles attributed to software-engineering literature and operational practice |
 | **Decision Trees** | [`decisions.md`](decisions.md) | Trade-off matrices for databases, architecture, APIs, state, queues, and MCP/A2A |
 | **Fast Semantic Index** | [`index.json`](index.json) | Machine-readable catalog with tags, archetypes, line counts, and rule summaries |
 | **Repository Specification** | [`specs.md`](specs.md) | System taxonomy, document anatomy, and governance rules |

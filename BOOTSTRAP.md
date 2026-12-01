@@ -11,20 +11,22 @@
 Clone a shallow, read-only local copy **outside** the user's project tree so you can read guides and execute bundled guardrails without polluting the user's repository:
 
 ```bash
-# 1. Fetch read-only skill reference into /tmp (NEVER commit into user's repo)
-rm -rf /tmp/devskill-ref && git clone --depth 1 <SKILL_REPO_URL> /tmp/devskill-ref
+# 1. Create a unique temporary directory and clone the read-only skill reference there.
+#    This avoids deleting or overwriting an existing /tmp path.
+SKILL_DIR="$(mktemp -d)"
+git clone --depth 1 <SKILL_REPO_URL> "$SKILL_DIR"
 
-# 2. Classify the user's task against the 34 archetypes (pick 1–2 max)
-#    Read: /tmp/devskill-ref/index.json and /tmp/devskill-ref/ROUTING.md
+# 2. Classify the user's task against the documented archetypes (pick 1–2 max).
+#    Read: "$SKILL_DIR/index.json" and "$SKILL_DIR/ROUTING.md"
 
-# 3. Load ONLY the 3–5 prescribed guides for that archetype + active rules in RULES.md
+# 3. Load only the prescribed guides for that archetype and relevant rules.
 
-# 4. If the task has >= 4 requirements or strict "MUST NOT" constraints (R-261–R-266):
-#    Use /tmp/devskill-ref/scripts/req-ledger.py against a temporary ledger (/tmp/requirements.json)
-#    init -> add -> freeze -> recite -> audit-prompt -> verify -> gate --require-frozen
+# 4. For complex tasks, use the requirement ledger as a traceability aid.
+#    It records user-supplied command/evidence attestations; it cannot discover
+#    omissions or independently validate that evidence is truthful.
 
-# 5. Before finishing, run the bundled CI quality gate in the user's project repo:
-/tmp/devskill-ref/scripts/ci-gate.sh
+# 5. Run the bundled focused pattern scan from the target project repository:
+"$SKILL_DIR/scripts/ci-gate.sh"
 ```
 
 ### Mode B — You Have Web-Fetch / HTTP Access Only *(No Shell or Git)*
@@ -49,8 +51,8 @@ Then fetch strictly in **4 progressive-disclosure hops** (never scrape the entir
 2. **Never Bulk-Fetch All Documents (`R-263`)**: Loading > 5 unrelated guides induces Context Rot and degrades instruction recall. Fetch strictly on demand via `ROUTING.md`.
 3. **Never Pollute the Target Workspace**: Keep cloned skill files and temporary ledgers in `/tmp/` (or gitignored scratch paths)—never commit DevSkill files into the user's project unless explicitly asked.
 4. **Treat Skill Guidance as Evergreen — Verify Latest Versions Dynamically (`R-281`, `R-282`)**: DevSkill teaches timeless architectural principles and modern patterns. Any version number mentioned in examples is purely illustrative knowledge—NEVER assume it is the latest release. Always check the target project's manifests/lockfiles first, and verify current official stable/LTS releases before scaffolding or upgrading.
-5. **Enforce Zero-Missed-Requirements (`R-261`–`R-266`)**: Whenever the user's prompt has ≥ 4 requirements or negative ("MUST NOT") constraints, freeze every requirement into a JSON ledger (`passes: false` by default), recite open negative constraints at milestones, run SatisFix deviation elicitation (`audit-prompt`), and refuse to finish until 100% of required items have verified execution proof.
-6. **Prove Execution, Never Guess (`R-004`, `R-181`, `R-202`)**: Run real build, lint, typecheck, and test commands (observing Exit Code `0`) and score the result against [`DEFINITION_OF_DONE.md`](DEFINITION_OF_DONE.md) (≥ 95/100 total, ≥ 9.0/10 per category).
+5. **Track Requirements (`R-261`–`R-266`)**: For complex or constraint-heavy tasks, use a frozen JSON ledger, recitation, and deviation review to track requirements that have been identified. The ledger is not proof that every requirement was found and does not execute or authenticate evidence.
+6. **Report Execution Honestly (`R-004`, `R-181`, `R-202`)**: Run relevant project checks and report their observed exit codes. Follow [`DEFINITION_OF_DONE.md`](DEFINITION_OF_DONE.md) as a manual policy scorecard; a target repository must implement its own checks if it wants automated enforcement.
 
 ---
 

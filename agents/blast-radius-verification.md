@@ -17,7 +17,7 @@
 | **Trigger Phrases** | `"blast radius of X"`, `"what could this break"`, `"verify change safety"`, `"audit side effects"` |
 | **Prerequisites** | Git 2.40+, Pytest/Jest/Go test runners, static AST analyzer or grep, access to local runtime environment |
 
-Small-looking changes frequently trigger catastrophic production regressions in downstream consumers, wire formats, serialization boundaries, or asynchronous event loops. The **Blast-Radius Verification Protocol** provides a systematic, evidence-driven methodology to find what a change breaks beyond the immediate diff, isolate the single foundational fact that guarantees its safety, and prove that fact with executing code.
+Small changes can trigger regressions in downstream consumers, wire formats, serialization boundaries, or asynchronous event loops. The **Blast-Radius Verification Protocol** provides a systematic, evidence-driven way to look beyond the immediate diff and test key safety assumptions. Verification can reduce uncertainty, but no single fact or test proves a change absolutely safe.
 
 ---
 

@@ -9,7 +9,7 @@
 
 ## 1. Frontmatter & Metadata
 
-- **Purpose**: Authoring, testing, benchmarking, and maintaining production-grade Agent Skills conforming to the open `agentskills.io` standard with zero context bloat and measurable eval pass rates.
+- **Purpose**: Authoring, validating, and evaluating Agent Skills conforming to the open `agentskills.io` format. Static checks can validate structure; behavioral performance requires model-backed task evaluations and must be reported with scope and limitations.
 - **Applicability**: AI agent skills, plugins, slash commands, and domain playbooks across Claude Code, Cursor, Codex, OpenCode, Antigravity, and Gemini CLI harnesses.
 - **Prerequisites**: Python 3.11+, PyYAML, `validate-skill.py`, or equivalent repository schema validators.
 
@@ -17,7 +17,7 @@
 
 ## 2. Core Philosophy / Golden Rule
 
-> **Golden Rule**: *An agent skill is software: it must have strict specifications, progressive disclosure architecture (< 500 lines at the root), deterministic syntax validation, and empirical evaluation test suites. Never ship an unbenchmarked prompt or conversational essay as an agent skill.*
+> **Golden Rule**: *Treat a skill as a versioned artifact: validate its format, keep references discoverable, and evaluate behavior on representative tasks before making performance claims. Static linting does not substitute for model-backed evaluation; if a model runner is unavailable, state that behavioral performance is unverified.*
 
 ---
 
@@ -40,10 +40,10 @@ Skills are modular, reusable directories designed to instruct AI agents on domai
                                     │ Evaluated By
                                     ▼
 ┌────────────────────────────────────────────────────────────────────────┐
-│  THE THREE-TIER EVALUATION HARNESS                                     │
+│  RECOMMENDED THREE-TIER EVALUATION PLAN                                │
 │  • Tier 1: Schema & Link Linting (`validate-skill.py`)                │
-│  • Tier 2: Static Token & Line Ceiling Gate (< 500 lines per file)    │
-│  • Tier 3: Behavioral Execution Eval (Model invocation against rubric) │
+│  • Tier 2: Explicit size/context-budget checks                         │
+│  • Tier 3: Model-backed task evals against a named rubric              │
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -89,7 +89,9 @@ python3 scripts/verify-migration.py db/migrations/20261120_add_user_status.sql
 ```
 ```
 
-### 4.2 Automated Skill Evaluation Runner (`evals/run_evals.py`)
+### 4.2 Illustrative Structural Validator (not a behavioral model benchmark)
+
+The example below checks frontmatter and line count only. It does not call a model or measure instruction-following quality, and no `evals/run_evals.py` runner is shipped in this repository.
 
 ```python
 #!/usr/bin/env python3

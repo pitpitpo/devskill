@@ -123,7 +123,7 @@ Never hardcode raw hex codes (`#3b82f6`), magic pixels (`p-[13px]`), or arbitrar
 
 ## 3. Platform First — Native Host Capabilities Before Abstractions (R-252)
 
-Before importing third-party libraries, inspect the native platform host capabilities. Native primitives provide superior performance, automated accessibility, zero bundle overhead, and guaranteed platform consistency.
+Before importing third-party libraries, inspect the native platform host capabilities. Native primitives can reduce dependency and bundle overhead and often align better with platform behavior, but accessibility, performance, and consistency still require testing in the target browsers and assistive technologies.
 
 ### 3.1 Web Platform Primitives
 | UI / Functional Need | Legacy Library Overhead | Modern Baseline Web Platform API |

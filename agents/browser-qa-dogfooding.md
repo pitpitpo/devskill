@@ -56,7 +56,7 @@ The Dogfooding and Visual QA Engine operates as a closed-loop verification pipel
 │  PHASE 4: AUTOMATED REGRESSION SPEC SYNTHESIS                          │
 │  • Convert failure trace into a deterministic Playwright `.spec.ts`   │
 │  • Embed proof in git commit with screenshot artifact links            │
-│  • Guarantee the bug CANNOT recur in future CI builds                  │
+│  • Reduce regression risk with a test that runs in future CI builds     │
 └────────────────────────────────────────────────────────────────────────┘
 ```
 

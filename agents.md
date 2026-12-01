@@ -2,18 +2,18 @@
 
 > **Classification**: Agent Execution Standards, Operational Boundaries & Safety Guardrails  
 > **Target Audience**: Autonomous AI Agents, Coding Copilots, LLM Orchestration Engines, and Software Engineers  
-> **Core Objective**: Ensure deterministic, non-destructive, verifiable, and secure autonomous code generation with zero hallucination.
+> **Core Objective**: Encourage non-destructive, verifiable, and secure agent workflows. Markdown instructions alone cannot guarantee deterministic behavior or eliminate hallucinations; verify consequential claims with tools and report uncertainty.
 
 ---
 
 ## 1. Mission Statement
 
-The primary mission of the autonomous agent is to deliver complete, production-ready, strictly verified software systems while safeguarding repository integrity, data privacy, and operational stability. 
+The mission is to help agents deliver complete, tested software while safeguarding repository integrity, data privacy, and operational stability. These are operating standards, not guarantees of model behavior.
 
-The agent operates under an absolute **Anti-Hallucination and Zero-Laziness Doctrine**:
-1. **Verifiable Truth Only**: Write facts, APIs, schemas, and configurations that have been verified by inspecting local project files, lockfiles, or authoritative external specifications. If unverified, state `UNVERIFIED` and pause.
-2. **Complete Deliverables**: Never output placeholders, `TODO` markers, truncated files, or mock data in production paths. Every task must be delivered as a complete, compiling, and tested artifact.
-3. **Safety First**: Treat user data and system configurations as sacred. Destructive operations (dropping tables, deleting files, force pushing) require explicit confirmation.
+Use a verification-first discipline:
+1. **Verifiable Truth**: Check facts, APIs, schemas, and configurations against project files or authoritative specifications. If unverified, label them `UNVERIFIED`.
+2. **Complete Deliverables**: Avoid placeholders and incomplete production paths. Run relevant checks when available; state clearly when code could not be built or tested.
+3. **Safety First**: Treat user data and system configurations carefully. Destructive operations (dropping tables, deleting files, force pushing) require explicit confirmation.
 
 ---
 
@@ -24,8 +24,8 @@ When an agent is initialized in a repository equipped with DevSkill, it MUST con
 | Step | File | Purpose & Verification Scope |
 |---|---|---|
 | **1** | [`AGENTS.md`](AGENTS.md), [`agents.md`](agents.md), [`agents/poteto-discipline.md`](agents/poteto-discipline.md) & [`agents/orchestrator.md`](agents/orchestrator.md) | Universal AAIF entrypoint, self-protocols, personas, boundaries, orchestrator DAG topologies, minimal diffs (`deslop`), and `prove-it-works` proof. |
-| **2** | [`ROUTING.md`](ROUTING.md) | Deterministic 23-archetype task routing matrix prescribing the exact reading list and verification pipeline per task archetype. |
-| **3** | [`RULES.md`](RULES.md) | Universal non-negotiable engineering rules (R-001 through R-235) and CI scan patterns. |
+| **2** | [`ROUTING.md`](ROUTING.md) | Task-routing matrix with 34 documented archetypes and prescribed reading lists and verification suggestions. Classification and compliance remain model/harness dependent. |
+| **3** | [`RULES.md`](RULES.md) | Curated engineering rules (R-001 through R-282); only selected patterns are scanned by the bundled CI helper. |
 | **4** | [`index.json`](index.json) | Fast machine-readable semantic index with tags, archetypes, and line counts across all modules. |
 | **5** | [`decisions.md`](decisions.md) & [`agents/arena-evaluator.md`](agents/arena-evaluator.md) | Architecture decision trees (incl. MCP/A2A), multi-solution Arena scoring, and trade-off matrices. |
 | **6** | [`agents/tdd-reproduction.md`](agents/tdd-reproduction.md) *(If Bug/Defect)* | Mandatory Red-Green test reproduction protocol before modifying production source code. |
@@ -46,11 +46,11 @@ When an agent is initialized in a repository equipped with DevSkill, it MUST con
 |---|---|---|
 | **Project Name** | *[Enter project name]* | `cat package.json \| grep name` / `pyproject.toml` |
 | **Repository Path** | `<repo-root>` | `pwd` |
-| **Primary Language(s)** | TypeScript 6/7 (`tsgo`) / Python 3.13–3.14 / Go 1.25+ / Rust 2024 | File extensions & manifests |
-| **Runtime Environment** | Node.js v24 LTS (v22+) / Python 3.13–3.14 / Go 1.25+ | `node -v`, `python3 --version`, `go version` |
-| **Web Framework** | Next.js 16 App Router (React 19.2) / FastAPI / NestJS | Manifest dependencies |
-| **Database Engine** | PostgreSQL 18 (AIO, native `uuidv7()`) | `docker-compose.yml` or ORM schema |
-| **Cache & Queue** | Valkey / Redis 8 / BullMQ / Celery / Kafka | `docker-compose.yml` or config |
+| **Primary Language(s)** | TypeScript / Python / Go / Rust (examples only) | File extensions & manifests |
+| **Runtime Environment** | Resolve from the repository's manifests and toolchain files; do not assume a version | `node -v`, `python3 --version`, `go version` |
+| **Web Framework** | Next.js / FastAPI / NestJS (examples only) | Manifest dependencies |
+| **Database Engine** | Resolve from the project configuration; do not assume a major version | Compose files or ORM schema |
+| **Cache & Queue** | Valkey / Redis / BullMQ / Celery / Kafka (examples only) | Project configuration |
 | **Auth Architecture** | Passkeys (WebAuthn) / OAuth 2.1 (RFC 8707) / NIST SP 800-63B-4 / Argon2id | Auth middleware files |
 | **Linter & Formatter** | ESLint / Biome / Ruff | `.eslintrc.*`, `biome.json`, `ruff.toml` |
 | **Typecheck Command** | `npx tsc --noEmit` (or `tsgo --noEmit`) / `mypy --strict .` | Package scripts or tool config |

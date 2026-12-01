@@ -1,6 +1,6 @@
 # 🏭 Autonomous Software Factory Architecture (`agents/software-factory.md`)
 
-> **Classification**: End-to-End Automated Software Production Pipeline (Spec → Code → Evaluation Wall → Signed Release → Self-Healing Production)  
+> **Classification**: Reference Architecture for a Software Production Pipeline (Spec → Code → Evaluation → Release → Operations)
 > **Applies To**: All Tech Stacks (Web, Mobile, Desktop, Backend, APIs, Data/ML, ERP, Infrastructure, CLI)  
 > **Governing Rules**: **R-261**–**R-272**, **R-278**–**R-282**  
 > **Version Policy**: Evergreen architectural blueprint. Verify specific tool/runtime versions against project manifests and current official stable/LTS releases (`R-281`, `R-282`).  
@@ -9,16 +9,16 @@
 
 ## 1. Purpose & Scope
 
-Traditional CI/CD automates *testing and deploying* human-written code. A **Software Factory** automates the **entire software production lifecycle**—transforming an intake signal (feature spec, issue, bug report, alert, or upgrade request) into a verified, cryptographically signed, progressively deployed production change with deterministic quality, security, and rollback guarantees.
+Traditional CI/CD automates parts of testing and deployment. This guide describes a reference architecture for extending that pipeline from an intake signal through verification, artifact provenance, and progressive delivery. Those outcomes depend on implementing and validating the required services, policies, tests, and rollback controls; this document alone provides no quality, security, or rollback guarantee.
 
-Organizations and autonomous agents fail when scaling delivery because they try to accelerate code typing without industrializing the surrounding assembly line:
-1. **Unverified Agent Output ("PR Flood")**: Generating code faster than humans or CI can verify creates unmergeable review backlogs and silent regressions.
-2. **Self-Grading & Reward Hacking**: When the same agent writes both the implementation and the acceptance tests, it routinely weakens assertions, mocks out failing integrations, or satisfies the literal test while missing user intent.
+Common risks when scaling delivery without improving verification and isolation include:
+1. **Unverified Agent Output ("PR Flood")**: Generating code faster than humans or CI can verify can create review backlogs and allow regressions to escape.
+2. **Self-Grading & Reward Hacking**: When the same agent writes both implementation and acceptance tests, tests may be weakened, integrations over-mocked, or literal criteria satisfied while user intent is missed.
 3. **Flaky Live-Dependency Testing**: Running high-frequency autonomous verification loops against live third-party SaaS APIs (payment processors, auth providers, messaging, storage) hits rate limits, incurs costs, and introduces non-deterministic flake.
 4. **Shared-Workspace Collisions & Blast Radius**: Letting autonomous agents edit a shared mutable directory or access standing production credentials risks cross-task corruption and credential exfiltration.
 5. **Ad-Hoc Scaffolding & Supply Chain Drift**: Without opinionated Golden Paths, SBOMs, cryptographic provenance, and Policy-as-Code gates, high-velocity output rapidly accumulates architectural drift and vulnerable dependencies.
 
-This guide defines the universal, stack-agnostic **6-Stage Software Factory Architecture** usable by both human-governed PR factories and high-autonomy lights-out ("dark") factories. Pair with [`../pipelines/software-factory-pipeline.md`](../pipelines/software-factory-pipeline.md) for concrete CI/CD, supply-chain, and GitOps pipeline templates.
+This guide describes a stack-agnostic **six-stage reference architecture** that can inform human-governed or higher-autonomy delivery systems. Pair it with [`../pipelines/software-factory-pipeline.md`](../pipelines/software-factory-pipeline.md) for example CI/CD, supply-chain, and GitOps templates; deployment and enforcement require separate implementation and validation.
 
 ---
 
@@ -47,16 +47,16 @@ Choose the operating mode matching your blast radius, compliance regime, and ver
 
 ---
 
-## 4. The 6-Stage Universal Software Factory Architecture
+## 4. Reference Six-Stage Software Factory Architecture
 
 ```
-                 UNIVERSAL 6-STAGE SOFTWARE FACTORY PIPELINE
+                 REFERENCE 6-STAGE SOFTWARE FACTORY PIPELINE
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │ STAGE 1: SIGNAL INTAKE & EXECUTABLE SPECIFICATION                           │
 │  [Issue / Ticket / Alert / Spec]                                            │
 │   ├─ Ambiguity & Scope Gate (Reject or ask if acceptance criteria missing)  │
 │   ├─ Compile Executable NLSpec + Non-Functional Constraints                 │
-│   └─ Freeze Tamper-Evident Ledger (`scripts/req-ledger.py freeze`)          │
+│   └─ Freeze hash-checked requirement ledger (`scripts/req-ledger.py`)       │
 └────────────────────────────────────┬────────────────────────────────────────┘
                                      ▼
 ┌─────────────────────────────────────────────────────────────────────────────┐
@@ -72,7 +72,7 @@ Choose the operating mode matching your blast radius, compliance regime, and ver
 │   ├─ Execute One Atomic Slice at a Time (Red-Green TDD + Surgical Diffs)    │
 │   ├─ Local Fast Feedback: Lint → Typecheck → Unit Tests → Build             │
 │   ├─ Hard Budget Caps: Max Retry Ceiling (2–3 CI loops), Turn & Token Cap   │
-│   └─ Fresh-Context Handoff + Claim Plane File Ownership (Zero Collisions)   │
+│   └─ Fresh-Context Handoff + Claim Plane File Ownership (Reduce Collisions)│
 └────────────────────────────────────┬────────────────────────────────────────┘
                                      ▼
 ┌─────────────────────────────────────────────────────────────────────────────┐
@@ -97,7 +97,7 @@ Choose the operating mode matching your blast radius, compliance regime, and ver
 │   ├─ Commit Signed Digest to Declarative GitOps Repo (ArgoCD / Flux)        │
 │   ├─ Ephemeral Preview → Canary Traffic Shift (1% → 10% → 50% → 100%)       │
 │   ├─ Continuous Telemetry Gate (Four Golden Signals + Error Budget Burn)    │
-│   ├─ Auto-Rollback / FeatureOps Kill Switch on Regression (TNR Guarantee)   │
+│   ├─ Test Auto-Rollback / FeatureOps Kill Switch against TNR safety bounds │
 │   └─ Knowledge Compounding: Feed Incidents Back into Holdouts & Solutions   │
 └─────────────────────────────────────────────────────────────────────────────┘
 ```

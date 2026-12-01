@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""req-ledger.py: Tamper-evident Requirements Traceability Ledger & Fail-Closed Completion Gate.
+"""req-ledger.py: Hash-checked Requirements Traceability Ledger & Completion Gate.
 
-Prevents AI coding agents from dropping requirements, forgetting negative constraints,
-or declaring premature victory on multi-detail tasks.
+Helps agents track identified requirements, negative constraints, and verification attestations.
+It cannot guarantee that all requirements were identified or independently validate submitted evidence.
 
 Usage:
   python3 scripts/req-ledger.py init <ledger.json> --title "Task Title"
@@ -74,7 +74,7 @@ def save_ledger(path: Path, data: dict[str, Any]) -> None:
 
 
 def check_integrity(data: dict[str, Any]) -> list[str]:
-    """Verify schema invariants and tamper-evident spec_hash when frozen."""
+    """Verify schema invariants and the recorded spec hash when frozen."""
     errors: list[str] = []
     reqs = data.get("requirements", [])
     seen_ids: set[str] = set()
@@ -100,7 +100,7 @@ def check_integrity(data: dict[str, Any]) -> list[str]:
         actual = compute_spec_hash(reqs)
         if recorded != actual:
             errors.append(
-                "SPEC TAMPERING DETECTED: requirements were modified or deleted after freeze "
+                "SPEC HASH MISMATCH: requirement fields no longer match the recorded digest "
                 f"(recorded={str(recorded)[:12]}, actual={actual[:12]}). "
                 "Use '--amend --reason ...' for authorized scope changes."
             )
@@ -412,7 +412,7 @@ def cmd_status(args: argparse.Namespace) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Tamper-evident Requirement Ledger & Completion Gate")
+    parser = argparse.ArgumentParser(description="Hash-checked Requirement Ledger & Completion Attestation Gate")
     sub = parser.add_subparsers(dest="subcommand", required=True)
 
     p_init = sub.add_parser("init", help="Initialize a new requirements ledger JSON file")

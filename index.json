@@ -3,10 +3,10 @@
   "version": "evergreen",
   "version_policy": "evergreen-verify-latest",
   "spec_standard": "agentskills.io + AAIF AGENTS.md",
-  "description": "Evergreen production-grade software engineering standards, autonomous software factory pipelines, OWASP & Agentic AI security, deterministic agent routing, MCP/A2A protocols, language/framework/section mastery guides, and executable CI gates.",
+  "description": "Curated software engineering references, software factory blueprints, security guidance, task-routing matrices, MCP/A2A references, language/framework guides, and focused helper scripts.",
   "stats": {
-    "total_documents": 137,
-    "total_lines": 49606,
+    "total_documents": 138,
+    "total_lines": 50573,
     "total_rules": 282,
     "rule_range": "R-001..R-282",
     "total_archetypes": 34,
@@ -41,7 +41,7 @@
       {
         "path": "BOOTSTRAP.md",
         "title": "⚡ Agent Intro Point: URL-Only Bootstrap Protocol (`BOOTSTRAP.md`)",
-        "lines": 64,
+        "lines": 66,
         "tags": [
           "bootstrap",
           "agent",
@@ -128,16 +128,16 @@
       },
       {
         "path": "README.md",
-        "title": "🚀 DevSkill: Evergreen Autonomous Software Factory & Engineering Library",
-        "lines": 64,
+        "title": "🚀 DevSkill: Evergreen Engineering Library & Software Factory Blueprint",
+        "lines": 70,
         "tags": [
           "devskill",
           "evergreen",
-          "autonomous",
+          "engineering",
+          "library",
           "software",
           "factory",
-          "engineering",
-          "library"
+          "blueprint"
         ]
       },
       {
@@ -163,17 +163,17 @@
       },
       {
         "path": "SKILL.md",
-        "title": "DevSkill: Evergreen Industry-Grade Engineering & Software Factory Library",
-        "lines": 117,
+        "title": "DevSkill: Evergreen Engineering References & Software Factory Blueprint",
+        "lines": 120,
         "tags": [
           "skill",
           "devskill",
           "evergreen",
-          "industry-grade",
           "engineering",
+          "references",
           "software",
           "factory",
-          "library"
+          "blueprint"
         ]
       },
       {
@@ -441,7 +441,7 @@
       {
         "path": "agents/skill-creator-evaluator.md",
         "title": "🛠️ Agent Skill Creator, Progressive Disclosure & Evaluation Benchmarking (`agents/skill-creator-evaluator.md`)",
-        "lines": 180,
+        "lines": 182,
         "tags": [
           "agents",
           "skill",
@@ -513,7 +513,7 @@
       {
         "path": "agents/zero-missed-requirements.md",
         "title": "🛡️ Zero-Missed-Requirements, Context Engineering & Long-Horizon Completeness (`agents/zero-missed-requirements.md`)",
-        "lines": 194,
+        "lines": 196,
         "tags": [
           "agents",
           "zero",
@@ -1535,6 +1535,17 @@
         ]
       },
       {
+        "path": "sections/frontend/accessibility-a11y.md",
+        "title": "Accessibility (a11y) — Production Guide",
+        "lines": 952,
+        "tags": [
+          "sections",
+          "frontend",
+          "accessibility",
+          "a11y"
+        ]
+      },
+      {
         "path": "sections/frontend/accessibility.md",
         "title": "Accessibility (a11y) — Production Guide",
         "lines": 952,
@@ -1839,14 +1850,14 @@
         "R-181",
         "R-182",
         "R-086"
-      ]
+      ],
+      "reading_list_file_count": 4
     },
     {
       "id": 2,
       "name": "New Backend API Endpoint / Webhook Handler",
       "files": [
         "sections/backend/api-design.md",
-        "sections/backend/realtime-websockets-sse.md",
         "security.md",
         "sections/backend/auth-identity-iam.md",
         "frameworks/backend/fastapi.md",
@@ -1864,7 +1875,8 @@
         "R-184",
         "R-185",
         "R-189"
-      ]
+      ],
+      "reading_list_file_count": 5
     },
     {
       "id": 3,
@@ -1883,7 +1895,8 @@
         "R-135",
         "R-137",
         "R-141"
-      ]
+      ],
+      "reading_list_file_count": 5
     },
     {
       "id": 4,
@@ -1899,7 +1912,8 @@
         "R-107",
         "R-108",
         "R-109"
-      ]
+      ],
+      "reading_list_file_count": 3
     },
     {
       "id": 5,
@@ -1919,7 +1933,8 @@
         "R-151",
         "R-187",
         "R-188"
-      ]
+      ],
+      "reading_list_file_count": 3
     },
     {
       "id": 6,
@@ -1936,7 +1951,8 @@
         "R-187",
         "R-188",
         "R-212"
-      ]
+      ],
+      "reading_list_file_count": 4
     },
     {
       "id": 7,
@@ -1957,7 +1973,8 @@
         "R-230",
         "R-231",
         "R-232"
-      ]
+      ],
+      "reading_list_file_count": 4
     },
     {
       "id": 8,
@@ -1965,7 +1982,7 @@
       "files": [
         "DEPLOYMENT.md",
         "pipelines/github-actions.md",
-        "languages/shell-bash.md",
+        "pipelines/gitlab-ci.md",
         "sections/devops-infrastructure/docker-containers.md",
         "sections/devops-infrastructure/cloud-networking-edge.md",
         "pipelines/deployment-strategies.md"
@@ -1977,7 +1994,8 @@
         "R-156",
         "R-157",
         "R-160"
-      ]
+      ],
+      "reading_list_file_count": 5
     },
     {
       "id": 9,
@@ -1994,7 +2012,8 @@
         "R-041",
         "R-187",
         "R-198"
-      ]
+      ],
+      "reading_list_file_count": 4
     },
     {
       "id": 10,
@@ -2011,7 +2030,8 @@
         "R-046",
         "R-164",
         "R-182"
-      ]
+      ],
+      "reading_list_file_count": 4
     },
     {
       "id": 11,
@@ -2034,7 +2054,8 @@
         "R-198",
         "R-199",
         "R-200"
-      ]
+      ],
+      "reading_list_file_count": 5
     },
     {
       "id": 12,
@@ -2055,7 +2076,8 @@
         "R-221",
         "R-222",
         "R-223"
-      ]
+      ],
+      "reading_list_file_count": 5
     },
     {
       "id": 13,
@@ -2074,7 +2096,8 @@
         "R-225",
         "R-226",
         "R-227"
-      ]
+      ],
+      "reading_list_file_count": 5
     },
     {
       "id": 14,
@@ -2092,7 +2115,8 @@
         "R-205",
         "R-206",
         "R-209"
-      ]
+      ],
+      "reading_list_file_count": 5
     },
     {
       "id": 15,
@@ -2109,7 +2133,8 @@
         "R-204",
         "R-182",
         "R-195"
-      ]
+      ],
+      "reading_list_file_count": 4
     },
     {
       "id": 16,
@@ -2126,7 +2151,8 @@
         "R-164",
         "R-202",
         "R-015"
-      ]
+      ],
+      "reading_list_file_count": 5
     },
     {
       "id": 17,
@@ -2144,7 +2170,8 @@
         "R-213",
         "R-003",
         "R-018"
-      ]
+      ],
+      "reading_list_file_count": 5
     },
     {
       "id": 18,
@@ -2162,7 +2189,8 @@
         "R-164",
         "R-001",
         "R-182"
-      ]
+      ],
+      "reading_list_file_count": 5
     },
     {
       "id": 19,
@@ -2177,7 +2205,8 @@
         "R-216",
         "R-204",
         "R-015"
-      ]
+      ],
+      "reading_list_file_count": 4
     },
     {
       "id": 20,
@@ -2194,7 +2223,8 @@
         "R-217",
         "R-003",
         "R-188"
-      ]
+      ],
+      "reading_list_file_count": 5
     },
     {
       "id": 21,
@@ -2209,7 +2239,8 @@
         "R-218",
         "R-208",
         "R-207"
-      ]
+      ],
+      "reading_list_file_count": 4
     },
     {
       "id": 22,
@@ -2226,7 +2257,8 @@
         "R-208",
         "R-173",
         "R-228"
-      ]
+      ],
+      "reading_list_file_count": 5
     },
     {
       "id": 23,
@@ -2246,7 +2278,8 @@
         "R-229",
         "R-232",
         "R-235"
-      ]
+      ],
+      "reading_list_file_count": 5
     },
     {
       "id": 24,
@@ -2264,7 +2297,8 @@
         "R-248",
         "R-249",
         "R-250"
-      ]
+      ],
+      "reading_list_file_count": 4
     },
     {
       "id": 25,
@@ -2284,7 +2318,8 @@
         "R-244",
         "R-246",
         "R-247"
-      ]
+      ],
+      "reading_list_file_count": 4
     },
     {
       "id": 26,
@@ -2303,7 +2338,8 @@
         "R-241",
         "R-242",
         "R-243"
-      ]
+      ],
+      "reading_list_file_count": 4
     },
     {
       "id": 27,
@@ -2323,7 +2359,8 @@
         "R-253",
         "R-259",
         "R-260"
-      ]
+      ],
+      "reading_list_file_count": 5
     },
     {
       "id": 28,
@@ -2342,7 +2379,8 @@
         "R-256",
         "R-257",
         "R-258"
-      ]
+      ],
+      "reading_list_file_count": 4
     },
     {
       "id": 29,
@@ -2361,7 +2399,8 @@
         "R-264",
         "R-265",
         "R-266"
-      ]
+      ],
+      "reading_list_file_count": 4
     },
     {
       "id": 30,
@@ -2382,7 +2421,8 @@
         "R-270",
         "R-271",
         "R-272"
-      ]
+      ],
+      "reading_list_file_count": 5
     },
     {
       "id": 31,
@@ -2401,7 +2441,8 @@
         "R-251",
         "R-273",
         "R-274"
-      ]
+      ],
+      "reading_list_file_count": 4
     },
     {
       "id": 32,
@@ -2417,7 +2458,8 @@
         "R-202",
         "R-251",
         "R-275"
-      ]
+      ],
+      "reading_list_file_count": 4
     },
     {
       "id": 33,
@@ -2433,7 +2475,8 @@
         "R-190",
         "R-276",
         "R-277"
-      ]
+      ],
+      "reading_list_file_count": 4
     },
     {
       "id": 34,
@@ -2454,7 +2497,8 @@
         "R-280",
         "R-281",
         "R-282"
-      ]
+      ],
+      "reading_list_file_count": 5
     }
   ],
   "scaffolding_configs": [
@@ -2486,7 +2530,7 @@
   "scripts": [
     {
       "path": "scripts/ci-gate.sh",
-      "lines": 110
+      "lines": 111
     },
     {
       "path": "scripts/pr-wait.py",
@@ -2498,11 +2542,11 @@
     },
     {
       "path": "scripts/test_devskill.py",
-      "lines": 571
+      "lines": 588
     },
     {
       "path": "scripts/validate-skill.py",
-      "lines": 674
+      "lines": 697
     },
     {
       "path": "workflows/scripts/pr-wait",

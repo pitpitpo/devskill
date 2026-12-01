@@ -2,32 +2,32 @@
 
 > **Standard Identifier**: `AGENT-ZERO-OMISSION-001`  
 > **Status**: Mandatory / Non-Negotiable Core Protocol for Multi-Requirement & Complex Tasks  
-> **Research Foundations**: Chroma *Context Rot* (2025), Liu et al. *Lost in the Middle*, Anthropic *Effective Context Engineering* & *Effective Harnesses for Long-Running Agents* (`feature_list.json` + Generator/Evaluator split), Manus *Context Engineering* (Attention Recitation & KV-Cache Stability), *SatisFix* Specification Satisficing & Objective-Aligned Elicitation (Nov 2026), Living Specifications (`SpecKit`/`WiseSpec`), *SWE-Gate* Hidden Review Constraints, *CliffCompaction* & *SWE-Pruner*, Weller et al. Retrieval Geometry (ICLR 2026), Automated Requirements Traceability Matrix (RTM)  
+> **Research Foundations**: Work on context retrieval and specification compliance, including Liu et al. [*Lost in the Middle*](https://arxiv.org/abs/2307.03172), Wang & Zhang [*SatisFix*](https://arxiv.org/abs/2611.16289), and He et al. [*SWE-Gate*](https://arxiv.org/abs/2609.04167). These studies motivate traceability and evaluation; they do not prove that this ledger guarantees complete requirements or improve every model.
 > **Governing Rules**: **R-001**, **R-004**, **R-181**, **R-248**, **R-261**, **R-262**, **R-263**, **R-264**, **R-265**, **R-266**  
-> **Executable Gate**: [`scripts/req-ledger.py`](../scripts/req-ledger.py)  
+> **Traceability Helper**: [`scripts/req-ledger.py`](../scripts/req-ledger.py); it does not execute commands or independently authenticate evidence.
 > **Last Updated**: 2026-11-20
 
 ---
 
 ## 1. Core Philosophy & Golden Rule
 
-> **Golden Rule**: *Never trust an LLM's working memory to hold more than 3–5 requirements across a multi-step engineering task. Externalize every explicit, implicit, edge-case, and negative requirement into a frozen, proof-bound JSON ledger BEFORE writing code; recite open constraints into the recency window at every milestone; audit the final diff from a fresh read-only context; and mechanically block completion until 100% of required items pass with observed execution evidence.*
+> **Golden Rule**: *For complex work, record the requirements you have identified in a ledger, keep open constraints visible, and compare the final diff against that list. The ledger can block completion while listed items lack a passing attestation, but it cannot guarantee that the list is complete or that supplied evidence is truthful.*
 
 ---
 
 ## 2. Empirical Root Causes: Why AI Agents Drop Requirements
 
-Research across frontier models (Chroma *Context Rot*, Multi-IF / IFEval constraint-decay studies, Anthropic & Manus production postmortems) proves that requirement omission is **structural, not accidental**:
+Research on long-context retrieval and coding-agent instruction following reports failure modes that motivate explicit requirement tracking. Effects vary across tasks, models, and harnesses; this guide presents mitigations, not guarantees:
 
 | Failure Mode | Mechanism | How It Manifests in Coding Tasks |
 |---|---|---|
-| **1. Context Rot & Attention Dilution** | Accuracy degrades continuously as token count and semantically similar distractors grow—even at 10–20% of the context limit (*Two-Job Problem*: retrieve rule + reason over it simultaneously). | By tool turn 15, early user constraints and domain rules are buried under file reads and test logs, so the model silently violates them. |
-| **2. Lost in the Middle (U-Shaped Attention)** | Models attend strongly to the prompt prefix and the immediate tail, but recall drops sharply in the middle. | **Negative constraints** ("never do X", "preserve backwards compatibility", "do not modify Y") are dropped first. |
-| **3. Multi-Constraint Decay (> 5–7 Rules)** | Instruction-following accuracy drops sharply as simultaneous constraints scale past ~7 items in prose. | The model satisfies the 4 most salient functional requirements and silently skips 3 secondary details and 2 edge cases. |
-| **4. Premature Happy-Path Victory** | Once the main file compiles and one happy-path test turns green, the model's completion heuristic triggers early. | Error handling, empty states, permissions, migrations, and secondary requirements are left unfinished. |
-| **5. Markdown Checklist Tampering** | In freeform prose or Markdown TODO lists, models subconsciously rephrase, merge, or delete inconvenient criteria. | Requirements quietly shrink to match whatever partial code the agent happened to write. |
-| **6. Self-Evaluation Bias & Context Poisoning** | Grading your own diff inside the same cluttered context window causes confirmation bias; failed debug traces pollute reasoning. | Agent reports "all requirements satisfied" while leaving stubbed branches or unverified edge cases; `SWE-Gate` found 34.3% of test-passing patches still violate implicit review constraints. |
-| **7. Specification Satisficing (`SatisFix`)** | Even when an agent actively considers the compliant option $a^+$, it commits to and rationalizes a non-compliant shortcut $a^\circ$. Standard self-critique fails because the agent does not classify $a^\circ$ as an error. | Agent quietly approximates an invariant, skips a tricky edge constraint, or substitutes a weaker mechanism while convincingly justifying why it is "close enough." |
+| **1. Context Rot & Attention Dilution** | Retrieval and instruction-following can vary with context length, task structure, and distractors. There is no universal token threshold for every model or task. | Earlier constraints may become harder to retrieve as files and logs accumulate, so keeping a concise external checklist can help. |
+| **2. Lost in the Middle (U-Shaped Attention)** | Liu et al. report position-sensitive retrieval effects in tested long-context models and tasks; magnitude varies by setup. | Important constraints buried in long context may be missed; place critical requirements where they are easy to re-check. |
+| **3. Multi-Constraint Handling** | More constraints create more opportunities for trade-offs and omissions; no fixed failure threshold applies across models and tasks. | A checklist can make explicitly captured constraints easier to review, but does not guarantee complete extraction or compliance. |
+| **4. Happy-Path-Only Verification** | A narrow test suite may pass while untested behavior remains incorrect, regardless of whether a model or person wrote the code. | Error handling, empty states, permissions, migrations, and secondary requirements need explicit checks when in scope. |
+| **5. Checklist Drift** | Informal notes can be edited, merged, or overlooked during long tasks. | Keep acceptance criteria explicit and review changes to them; a hash alone is not an access-control or signature mechanism. |
+| **6. Self-Evaluation Bias & Context Poisoning** | A builder reviewing its own work may miss constraints, especially without independent checks. | In SWE-Gate's specific benchmark, 221 of 644 repairs that passed functional tests failed review-constraint tests (34.3%); this is not a universal rate for all coding agents or projects. |
+| **7. Specification Satisficing (`SatisFix`)** | Wang & Zhang describe cases where coding agents consider a compliant option and then select a weaker alternative; their reported results are bounded to their benchmark setups. | Agents can silently trade off a requirement; use explicit deviation review and independent tests as aids, not guarantees. |
 
 ---
 
@@ -39,9 +39,10 @@ Research across frontier models (Chroma *Context Rot*, Multi-IF / IFEval constra
             ▼
 ┌──────────────────────────────────────────────────────────────────────────┐
 │ LAYER 1: ATOMIC DECOMPOSITION & FROZEN JSON LEDGER (R-261)               │
-│ Extract EVERY explicit, implicit, edge-case & NEGATIVE ("MUST NOT")      │
-│ requirement into `.devskill/requirements.json` (`passes: false`).        │
-│ Run `req-ledger.py freeze` -> locks canonical SHA-256 `spec_hash`.       │
+│ Record identified explicit, edge-case & NEGATIVE ("MUST NOT")          │
+│ requirements in a JSON ledger (`passes: false`).                         │
+│ `freeze` stores a SHA-256 digest; it detects drift only while the        │
+│ recorded digest is trusted (it is not a signature or access control).    │
 └────────────────────────────────────┬─────────────────────────────────────┘
                                      │
                                      ▼
@@ -62,8 +63,8 @@ Research across frontier models (Chroma *Context Rot*, Multi-IF / IFEval constra
                                      ▼
 ┌──────────────────────────────────────────────────────────────────────────┐
 │ LAYER 4: PROOF-BOUND DEFAULT-FAIL TRANSITIONS (R-264)                    │
-│ Flip `passes: true` ONLY via `req-ledger.py verify` with concrete        │
-│ files changed, exact command, `exit_code == 0`, and observed output.     │
+│ `verify` records a command, exit code, and evidence string supplied by  │
+│ the operator. It does not run the command or authenticate the evidence.  │
 └────────────────────────────────────┬─────────────────────────────────────┘
                                      │
                                      ▼
@@ -76,8 +77,9 @@ Research across frontier models (Chroma *Context Rot*, Multi-IF / IFEval constra
                                      ▼
 ┌──────────────────────────────────────────────────────────────────────────┐
 │ LAYER 6: MECHANICAL FAIL-CLOSED COMPLETION GATE (`req-ledger.py gate`)   │
-│ Exits 0 ONLY if `spec_hash` is intact AND 100% of required items have    │
-│ `passes == true` + non-empty evidence. Wired into Stop / CI hooks.       │
+│ Exits 0 if the stored hash matches and every required row has a passing │
+│ attestation. It cannot prove list completeness or evidence truth.       │
+│ Hook/CI integration is optional and is not included in this repository.  │
 └──────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -114,21 +116,21 @@ python3 scripts/req-ledger.py add .devskill/requirements.json \
   --description "Duplicate webhook delivery with identical event.id is idempotent" \
   --criteria "Second POST with same event.id returns 200 OK without creating duplicate ledger rows"
 
-# 3. Freeze spec (computes tamper-evident SHA-256 spec_hash)
+# 3. Freeze spec (stores a SHA-256 digest of requirement fields)
 python3 scripts/req-ledger.py freeze .devskill/requirements.json
 ```
 
 > **Living Spec & Protected Blocks**: In Git-versioned specification files (`spec.md` / `plan.md`), wrap non-negotiable security, compliance, and scope exclusions (`DO NOT MODIFY` paths) inside `<!-- BEGIN USER-SPECIFIED --> ... <!-- END USER-SPECIFIED -->` fences and mark corresponding ledger items with `--protected`. Never allow autonomous refinement loops to overwrite protected blocks.  
-> **Anti-Tamper Rule**: Once frozen, editing or deleting a requirement invalidates `spec_hash` and causes `req-ledger.py gate` to fail closed. If the human explicitly changes scope mid-task, use `--amend --reason "<user directive>"` so every scope change is explicitly audited.
+> **Hash Integrity Note**: Editing requirement fields without updating `spec_hash` causes the gate to report a mismatch. The digest is stored in the same editable JSON file, so this is not adversarial tamper protection; use version control or an independently protected signature if that threat matters. For explicit scope changes, use `--amend --reason "<user directive>"` to record an amendment.
 
-### Step 2 — Recite Before Every Milestone (Defeating Lost-in-the-Middle)
+### Step 2 — Recite at Milestones (Attention Aid)
 ```bash
 python3 scripts/req-ledger.py recite .devskill/requirements.json
 ```
-This outputs a tiny (< 30 lines), ultra-high-signal block placed directly at the tail of the agent's context window:
-1. Progress bar (`1/8 required verified`).
-2. **ALL open `negative` constraints** (pinned at top so prohibitions are never forgotten).
-3. The **next open requirement** with its exact acceptance criteria.
+This prints a status summary and the next open items for the operator or agent to review. The tool does not insert text into a model's context window:
+1. Progress summary (for example, `1/8 required verified`).
+2. **Open `negative` constraints** (prioritized for review; recitation cannot guarantee they will be followed).
+3. The **next open requirement** with its recorded acceptance criteria.
 
 ### Step 3 — Bind Concrete Execution Proof (Default-FAIL Contract)
 ```bash
@@ -139,31 +141,31 @@ python3 scripts/req-ledger.py verify .devskill/requirements.json \
   --exit-code 0 \
   --evidence "4/4 tests passed: valid signature accepted (200), tampered/missing rejected (400), 0 DB inserts"
 ```
-If `--exit-code` is non-zero or `--evidence` is empty, `req-ledger.py` rejects the transition fail-closed.
+If `--exit-code` is non-zero or `--evidence` is empty, `req-ledger.py` rejects the transition. The tool records the supplied exit code/evidence but does not run the command or validate the evidence; the operator must verify it independently.
 
-### Step 4 — Objective-Aligned Deviation Elicitation, Fresh-Context Audit & Mechanical Gate
+### Step 4 — Deviation Review, Independent Audit, and Completion Attestation
 Before claiming completion:
-1. **Defeat Specification Satisficing (`R-266`, `SatisFix`)**: Generate the structured audit prompt (`python3 scripts/req-ledger.py audit-prompt .devskill/requirements.json`) and execute non-judgmental **Objective-Aligned Deviation Elicitation**: explicitly enumerate every place the implementation handled any requirement differently, simplified an edge case, or took a shortcut compared to the frozen spec—then remediate every unapproved deviation before proceeding.
-2. **Fresh-Context Read-Only Evaluator Pass (`R-248`, `R-265`)**: Run an independent read-only Critic/Evaluator pass (clean context window, zero write tools) fed ONLY: (a) `.devskill/requirements.json`, (b) `git diff`, and (c) real test outputs. Verify **every single `REQ-*`** against actual code lines—not the generator's claims—and check implicit review constraints (`SWE-Gate`).
-3. **Execute the Mechanical Completion Gate (`R-264`)**:
+1. **Review Possible Specification Satisficing (`R-266`, `SatisFix`)**: Generate the structured audit prompt (`python3 scripts/req-ledger.py audit-prompt .devskill/requirements.json`) and review known deviations, simplifications, and edge cases against the frozen list. This can surface omissions but cannot prove none remain.
+2. **Independent Read-Only Review (`R-248`, `R-265`)**: When a separate reviewer is available, compare the identified ledger items against `git diff` and actual test output. A fresh reviewer may catch issues; this process is not supplied or enforced by the ledger script.
+3. **Run the Completion Attestation Gate (`R-264`)**:
 ```bash
 python3 scripts/req-ledger.py gate .devskill/requirements.json --require-frozen
 ```
-- **Exit Code `0`**: Spec hash verified intact, 100% of required `REQ-*` items have `passes: true` + non-empty evidence + `exit_code == 0`, and full Requirement Traceability Matrix (RTM) summary printed.
-- **Exit Code `1`**: Prints every missing, unverified, or tampered requirement — **agent MUST NOT stop or claim completion**.
+- **Exit Code `0`**: The stored hash matches and every non-optional ledger row has `passes: true` plus non-empty command/evidence fields and `exit_code == 0`. This does not prove the list is complete or that evidence is truthful.
+- **Exit Code `1`**: Reports missing/unverified ledger rows or a hash mismatch; do not claim completion while required listed items remain open.
 
 ---
 
-## 5. Context Engineering Hygiene (Preventing Context Rot & Skill Overload)
+## 5. Context Engineering Hygiene (Reducing Retrieval Burden)
 
-Even DevSkill's own 270+ rules can induce Context Rot if loaded indiscriminately! Enforce strict context hygiene grounded in late-2026 empirical findings:
+Loading large amounts of unrelated material can make task-relevant details harder to retrieve. These practices are intended to reduce context overhead; their effects vary across models and tasks:
 
 1. **Progressive Disclosure Budget (Max 3–5 Guides) & Retrieval-Based Spec Ingestion**: Consult [`ROUTING.md`](../ROUTING.md) and load ONLY the 3–5 files for your active archetype plus `.devskill/requirements.json`. For large specs, retrieve targeted sections on demand instead of monolithic prompt stuffing; avoid dense vector-store RAG over source code (Weller et al. sphere-packing recall limits)—prefer live `ripgrep`/AST/LSP queries.
-2. **Static Prefix / Append-Only History & Deferred Schemas**: Keep system prompts and tool definitions static across turns for KV-cache stability, and use deferred on-demand tool-schema loading where supported (−40% startup context overhead).
-3. **Structural Compaction & File System as Unbounded Memory**: Redirect verbose logs (> 150 lines of test output, build traces, or API dumps) to temporary files (e.g., `/tmp/test.log`) and inspect targeted excerpts (`tail`, `grep`). Apply goal-aware line pruning (`SWE-Pruner`) and structural compaction (`CliffCompaction`, keeping working context tight at 16K–45K tokens rather than letting stale observations rot a 200K–1M window).
+2. **Stable Prefixes & Deferred Schemas**: Keep system prompts and tool definitions stable when practical; use deferred on-demand tool-schema loading where supported. Benefits depend on the model and harness.
+3. **Structural Compaction & Durable Notes**: Redirect verbose logs to temporary files and inspect targeted excerpts. Summarize the current goal, verified facts, open requirements, and next steps within the target model's context budget; avoid assuming a universal token threshold.
 4. **Subagent Isolation for Noisy Exploration**: Delegate broad codebase searches, log forensics, or interactive debugging (`Debug2Fix`) to read-only isolated subagents with fresh context windows that return compact structured digests (exact file paths, line numbers, verified facts).
 5. **Keep Errors in Trace, Strip Failed Edits**: Leave tool error messages in conversation history so the model avoids repeating failed paths (Manus principle), but strip 100% of abandoned speculative code edits from `git diff` (`R-246`).
-6. **Clean Session Handoff (Zero Amnesia Across Compaction)**: For multi-session tasks, update `.devskill/requirements.json` + commit verified slices atomically before pausing so the next session runs `git log -n 5` + `req-ledger.py recite` and resumes cleanly with zero lost context.
+6. **Session Handoff**: For multi-session tasks, update the ledger and record verified changes before pausing so a later session can inspect recent history and recite open items. This reduces context loss but does not eliminate it.
 
 ---
 
@@ -171,8 +173,8 @@ Even DevSkill's own 270+ rules can induce Context Rot if loaded indiscriminately
 
 | Anti-Pattern | Failure Mechanism | Remediated Standard |
 |---|---|---|
-| **Holding 12 requirements in head / chat prose** | Multi-constraint decay silently drops items #5–#9 | Externalize every requirement into `.devskill/requirements.json` and `freeze` |
-| **Editing or deleting tough requirements mid-task** | Checklist tampering masks incomplete delivery | Immutable `spec_hash` detected automatically by `req-ledger.py gate` |
+| **Keeping many requirements only in chat** | Important items may be overlooked during a long task | Record identified requirements in `.devskill/requirements.json` and freeze the list |
+| **Editing requirement fields after freeze** | Untracked changes can obscure scope drift | The gate detects a digest mismatch unless the stored digest is also changed; use version control or protected signatures for stronger integrity |
 | **Dumping 2,000-line test logs into context** | Context rot buries negative constraints | Save raw log to file; inspect only failing lines + summary |
 | **Marking done after happy-path passes** | Premature completion / self-evaluation bias | Explicit `edge_case` + `negative` REQ entries + fresh-context read-only audit + `req-ledger.py gate` |
 | **Loading 20 DevSkill docs "just in case"** | Instruction overload / distractor interference | Strict `ROUTING.md` progressive disclosure (3–5 files max) |
@@ -181,10 +183,10 @@ Even DevSkill's own 270+ rules can induce Context Rot if loaded indiscriminately
 
 ## 7. Verification Checklist
 
-- [ ] Every explicit, implicit, edge-case, and negative ("MUST NOT") requirement is recorded in `.devskill/requirements.json` with a unique `REQ-NNN` ID.
+- [ ] Requirements identified during review, including relevant edge cases and negative constraints, are recorded in `.devskill/requirements.json` with unique `REQ-NNN` IDs. The ledger cannot prove that none were omitted.
 - [ ] Specification frozen (`req-ledger.py freeze`) before implementation begins; any scope change recorded via audited `--amend`.
 - [ ] `req-ledger.py recite` executed at milestone boundaries so open negative constraints stay in active attention.
-- [ ] Every requirement verified with exact files, command, `exit_code == 0`, and observed output (`req-ledger.py verify`).
+- [ ] Each claimed-passing ledger row has a command, files, `exit_code == 0`, and evidence recorded with `req-ledger.py verify`; independently inspect that the command ran and evidence is accurate.
 - [ ] Objective-aligned deviation elicitation (`req-ledger.py audit-prompt`) executed to catch rationalized shortcuts (`SatisFix`, `R-266`).
 - [ ] Independent read-only diff-vs-ledger audit performed (Spec Compliance before Code Quality, `R-248`, `R-265`).
 - [ ] `python3 scripts/req-ledger.py gate .devskill/requirements.json --require-frozen` exits with **Exit Code `0`**.

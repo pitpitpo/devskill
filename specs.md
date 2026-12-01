@@ -212,9 +212,9 @@ devskill/
 │   ├── unslop-code-hygiene.md        # Comment Elimination, Anti-Slop Discipline & Structural Encoding
 │   └── scripts/pr-wait               # Executable wrapper delegating to scripts/pr-wait.py
 │
-├── scripts/                          # Automated Verification, CI Gate & Watcher Utilities
-│   ├── req-ledger.py                 # Tamper-Evident JSON Requirements Traceability Ledger & Ship Gate
-│   ├── ci-gate.sh                    # Universal DevSkill CI & Pre-Commit Quality Gate Scanner
+├── scripts/                          # Repository Validation, Focused Scans & Watcher Utilities
+│   ├── req-ledger.py                 # Hash-Checked Requirement Traceability & Attestation Gate
+│   ├── ci-gate.sh                    # Focused Source-Pattern Scan (repo and staged modes)
 │   ├── validate-skill.py             # Deterministic Skill Integrity Auditor & index.json Generator
 │   ├── pr-wait.py                    # Standalone Headless GitHub PR & Review Bot Watcher (with REST fallback)
 │   └── test_devskill.py              # Automated Unit Test Suite for Bundled Scripts
@@ -271,6 +271,6 @@ To prevent token waste when agents query `devskill`, an `index.json` catalog map
 
 ## 6. Maintenance, Quality Control & Extension Process
 
-1. **Zero Hallucination Tolerance**: All commands, package names, configuration keys, and code snippets must be verifiable against current stable releases.
+1. **Verification-First**: Verify commands, package names, configuration keys, and code snippets against project files or authoritative current sources; label unverified details instead of presenting them as facts.
 2. **Immutable Commit Standards**: All additions must follow Conventional Commits (`feat(frameworks): add nextjs-15 guide`).
 3. **Continuous Review**: Quarterly audits to prune deprecated practices, update security baselines, and integrate emerging LTS software releases.
