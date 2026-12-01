@@ -32,6 +32,20 @@ This file is the compact, standalone core. It is guidance, not a runtime, policy
 5. **Debug with evidence.** For a reproducible defect, first add or identify a failing test, then fix it and verify the test passes. Never weaken or delete tests to force a green result.
 6. **Verify the result.** Run relevant project checks, inspect the final diff, and report what passed, failed, was skipped, or could not be run. A prompt or repository scan is not a sandbox or a substitute for tests and review.
 
+## Checks agents most often miss
+
+In a trial of this skill, these were the failures that survived the models' own passing tests. Before reporting done, check each one that applies and test it:
+
+- **Types are strict at boundaries.** `"5"`, `5.0` and `true` are not the integer 5; reject them instead of coercing.
+- **Numbers have an upper bound** inside the storage column's range, not only "positive".
+- **Malformed input returns 4xx, never 500**: wrong JSON shape, non-ASCII headers, invalid encodings, missing fields.
+- **Unknown variants are handled on purpose**: an unrecognized event type or enum value is acknowledged or rejected by design, not by a validation crash.
+- **Signed requests expire.** Verify the signature on the raw bytes, reject stale timestamps, and fail closed when the secret is unset.
+- **Duplicates and reordering are normal.** Dedupe on the business object as well as the message ID; decide what a refund-before-payment does.
+- **Balances change in one conditional write** (`... WHERE balance >= amount`, then check the row count); read-then-write allows double spending. Test it with concurrent requests.
+- **Async handlers do not run blocking work** such as a synchronous database transaction; move it off the event loop.
+- **Existing deployments upgrade.** A new column or table needs a migration path for data that already exists.
+
 ## Task routing procedure
 
 1. Split separable workstreams and route each independently.

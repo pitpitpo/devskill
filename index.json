@@ -6,7 +6,7 @@
   "description": "Curated software engineering references, software factory blueprints, security guidance, task-routing matrices, MCP/A2A references, language/framework guides, and focused helper scripts.",
   "stats": {
     "total_documents": 171,
-    "total_lines": 75865,
+    "total_lines": 75879,
     "total_rules": 282,
     "rule_range": "R-001..R-282",
     "total_archetypes": 34,
@@ -185,7 +185,7 @@
       {
         "path": "SKILL.md",
         "title": "DevSkill: Engineering Guidance for Coding Agents",
-        "lines": 88,
+        "lines": 102,
         "tags": [
           "skill",
           "devskill",
