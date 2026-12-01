@@ -6,7 +6,7 @@
   "description": "Curated software engineering references, software factory blueprints, security guidance, task-routing matrices, MCP/A2A references, language/framework guides, and focused helper scripts.",
   "stats": {
     "total_documents": 138,
-    "total_lines": 50573,
+    "total_lines": 50613,
     "total_rules": 282,
     "rule_range": "R-001..R-282",
     "total_archetypes": 34,
@@ -41,7 +41,7 @@
       {
         "path": "BOOTSTRAP.md",
         "title": "⚡ Agent Intro Point: URL-Only Bootstrap Protocol (`BOOTSTRAP.md`)",
-        "lines": 66,
+        "lines": 71,
         "tags": [
           "bootstrap",
           "agent",
@@ -54,7 +54,7 @@
       {
         "path": "CLAUDE.md",
         "title": "🤖 Claude Code Guidelines & Configuration (`CLAUDE.md`)",
-        "lines": 148,
+        "lines": 159,
         "tags": [
           "claude",
           "code",
@@ -65,7 +65,7 @@
       {
         "path": "DEFINITION_OF_DONE.md",
         "title": "🏆 Definition of Done (DoD) & 100-Point Ship Gate (`DEFINITION_OF_DONE.md`)",
-        "lines": 176,
+        "lines": 193,
         "tags": [
           "definition",
           "of",
@@ -142,12 +142,11 @@
       },
       {
         "path": "ROUTING.md",
-        "title": "🧭 Deterministic Agent Routing Matrix (`ROUTING.md`)",
-        "lines": 501,
+        "title": "🧭 Task Routing Matrix (`ROUTING.md`)",
+        "lines": 508,
         "tags": [
           "routing",
-          "deterministic",
-          "agent",
+          "task",
           "matrix"
         ]
       },

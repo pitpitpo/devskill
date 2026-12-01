@@ -6,7 +6,7 @@
 > - [`BOOTSTRAP.md`](BOOTSTRAP.md) — URL-only agent intro point and remote activation protocol.
 > - [`agents.md`](agents.md) — Autonomous agent operating protocols, personas, boundaries, and reporting formats.
 > - [`RULES.md`](RULES.md) — Non-negotiable engineering rules (R-001 through R-282) and CI scan patterns.
-> - [`ROUTING.md`](ROUTING.md) — Deterministic 34-archetype task router and reading lists.
+> - [`ROUTING.md`](ROUTING.md) — 34-archetype task-routing reference and prescribed reading lists.
 > - [`agents/software-factory.md`](agents/software-factory.md) — End-to-end automated software production assembly line.
 
 ---
@@ -64,7 +64,7 @@ For all non-trivial tasks (touching > 2 files, modifying database schemas, addin
 
 ## 4. Declarative Harness Hooks (`.claude/settings.json`) — R-233
 
-Prose rules in `CLAUDE.md` can drift under long context windows; **Claude Code Hooks** enforce hard, deterministic guardrails at the harness boundary. Copy [`scaffolding/configs/.claude-settings.json`](scaffolding/configs/.claude-settings.json) into `.claude/settings.json` (team-shared) or `~/.claude/settings.json` (global):
+These optional Claude Code hook examples provide limited checks when installed; they are not a shell sandbox and do not guarantee that every prohibited action is blocked. Review the commands below and [`scaffolding/configs/.claude-settings.json`](scaffolding/configs/.claude-settings.json) before copying them into `.claude/settings.json` (team-shared) or `~/.claude/settings.json` (global):
 
 ```json
 {
@@ -105,6 +105,17 @@ Prose rules in `CLAUDE.md` can drift under long context windows; **Claude Code H
   }
 }
 ```
+
+### Hook Effects, Permissions, and Failure Modes
+
+These commands run in the consuming project's Claude Code environment with the host user's available command and filesystem permissions; this configuration does not create an OS sandbox. The matcher and command shown in the JSON configuration are authoritative.
+
+| Hook | What it reads / runs | Possible side effects | Failure and skip behavior |
+|---|---|---|---|
+| `PreToolUse` (`Bash`) | Reads `tool_input.command` from hook stdin and applies a regular expression to the command text. | No file writes. | A matching pattern exits `2` and blocks the tool call; otherwise exits `0`. This is text matching, not shell parsing, so aliases, indirection, or other equivalent commands may not match. |
+| `PostToolUse` (`Edit|Write`) | Reads `tool_input.file_path`; for a path ending in `.py`, runs `ruff format <path>` in the consuming environment. | May rewrite that edited Python file. | `subprocess.run(..., check=False)` means Ruff's nonzero exit status is not propagated; failure to start Ruff may still produce a hook error. Non-Python paths do nothing. |
+| `Stop` — CI scan | If `./scripts/ci-gate.sh` is executable from the current working directory, runs it. | Reads Git-tracked source through the focused `git grep` patterns; does not edit files. | A nonzero result is converted to exit `2` and blocks completion. If the script is absent or not executable, this check silently skips. |
+| `Stop` — requirement ledger | If both `.devskill/requirements.json` and `./scripts/req-ledger.py` exist, runs `python3 ./scripts/req-ledger.py gate .devskill/requirements.json --require-frozen`. | Reads the ledger; does not execute commands recorded inside it. | A nonzero result is converted to exit `2` and blocks completion. If either file is absent, this check silently skips. |
 
 ### Critical Exit-Code Semantics for Claude Code Hooks
 - **Exit `0`**: Allow tool execution / allow agent turn to finish.

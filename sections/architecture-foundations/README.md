@@ -14,4 +14,4 @@ This module distills empirically validated laws, architecture patterns, and anti
 - Universal Laws: [`RULES.md`](../../RULES.md)
 - System Design Baseline: [`ARCHITECTURE.md`](../../ARCHITECTURE.md)
 - Pre-Code Forensics & Boundary Settling: [`agents/code-forensics-interrogation.md`](../../agents/code-forensics-interrogation.md)
-- Deterministic Task Routing: [`ROUTING.md`](../../ROUTING.md)
+- Task Routing Guidance: [`ROUTING.md`](../../ROUTING.md)

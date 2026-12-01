@@ -1,7 +1,7 @@
-# 🧭 Deterministic Agent Routing Matrix (`ROUTING.md`)
+# 🧭 Task Routing Matrix (`ROUTING.md`)
 
-> **Classification**: Machine-Readable & Human-Auditable Agent Navigation Engine  
-> **Status**: Mandatory / Non-Negotiable Core Protocol  
+> **Classification**: Human-auditable task-routing reference
+> **Status**: Prescribed reading lists apply after an archetype is selected; classification remains a judgment call.
 > **Target Audience**: Autonomous AI Agents, LLM Orchestrator Engines, Engineering Leads  
 > **Objective**: Reduce unnecessary context and make task preparation more repeatable by prescribing reading lists, invariants, and verification ideas for documented software task archetypes. The matrix does not guarantee correct classification, model compliance, or successful execution.
 > **Version Policy**: Evergreen routing matrix — verify exact runtime/framework versions from project manifests or official stable/LTS docs (`R-281`, `R-282`).
@@ -11,10 +11,17 @@
 ## 1. How to Use This Matrix
 
 When an autonomous agent receives an engineering instruction:
-1. **Identify the Task Archetype** from the 34 categories below.
-2. **Ingest ONLY the Prescribed Files** in the strict sequential order listed under **Mandatory Reading List**. Do not waste context reading unrelated subsystems.
-3. **Enforce the Mandatory Invariants** associated with that archetype.
-4. **Execute the Verification Commands** and embed the resulting **`prove-it-works` Evidence Block** in the final delivery.
+1. **Choose a primary task archetype** from the 34 categories below, based on the main behavior or surface being changed.
+2. **Read its prescribed files** in order, and apply the relevant invariants.
+3. **Run relevant verification commands** and report the observed results; use the final evidence format required by the consuming project.
+
+### Classification and Fallback Guidance
+
+- If a task contains separable workstreams, split them and route each workstream independently.
+- For coupled work, choose one primary archetype and at most one secondary archetype. Deduplicate their reading lists; if safety-critical work requires more than five distinct guides, read them and state why rather than omit a required safeguard to meet a context budget.
+- If two plausible archetypes imply materially different security, data-integrity, or verification requirements, state the ambiguity and ask for clarification before making the affected change. Otherwise, choose the closest fit and record the assumption.
+- If no archetype fits, label the task **no-fit** instead of forcing a match. Use the relevant universal rules, security guidance when applicable, target language/framework documentation, and the project's tests; state the missing specialized guidance and define a task-specific verification plan.
+- These steps make routing more auditable, not deterministic: the agent or user still chooses the archetype.
 
 ```
                           AGENT TASK ROUTING FLOW
@@ -22,10 +29,10 @@ When an autonomous agent receives an engineering instruction:
    [User Prompt Received] 
              │
              ▼
-   [Classify Task Archetype] (e.g., Bug Fix, API Endpoint, Frontend UI, Migration)
+   [Choose Primary Archetype] (classification is a judgment call)
              │
              ▼
-   [Query ROUTING.md Matrix] ──► Fetch Exact Reading List (Max 3-5 Core Files)
+   [Consult ROUTING.md] ──► Use the selected archetype's reading list
              │
              ▼
    [Execute Phase 1-5 Lifecycle] 

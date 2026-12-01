@@ -152,24 +152,41 @@ Under this policy, a task or pull request MUST NOT be marked complete or merged 
 
 ## 3. Scorecard Self-Assessment Calculation Worksheet
 
-Every deliverable under this policy should include this self-assessment scorecard in its final report. Scores require reviewer judgment unless the project adds concrete automated checks:
+Every deliverable under this policy should include a criterion-level evidence register and this scorecard in its final report. Scores require reviewer judgment unless the project adds concrete automated checks; this document does not compute or enforce them.
+
+Before scoring, create one evidence-register row for **every criterion** in the detailed rubric above. Use the exact criterion label so a reviewer can trace the record back to the rubric:
+
+| Criterion (copy exact rubric label) | Status | Evidence: command and observed result, or artifact path | Reviewer |
+|---|---|---|---|
+| [Criterion label] | NOT CHECKED | — | — |
+
+Allowed statuses:
+- **PASS** — attach the exact command and observed exit/result, or link the artifact that demonstrates the criterion.
+- **FAIL** — record the observed failure and supporting evidence; award no points for that criterion.
+- **NOT CHECKED** — default status. It is not a pass and earns no points until assessed; an overall PASS verdict is not allowed while any applicable criterion remains unchecked.
+- **N/A** — requires a written scope rationale and reviewer approval. Do not silently count it as a pass; record how the reviewer handled its weight in the category calculation. If applicability is disputed, keep it NOT CHECKED.
+
+A command name by itself is not evidence: record the exact command, observed exit code/result, and a durable log or artifact location where available. For manual reviews, record the reviewer and the specific diff, report, or artifact inspected. Consumers may automate evidence collection, but must preserve the criterion-level status and evidence.
+
+For approved `N/A` criteria, let **A** be the sum of applicable points and **E** the earned points in that category. The relative score is `(E / A) × 10`; normalized category points are `(E / A) × the category's original maximum`. Sum normalized category points for the 100-point total. Keep `NOT CHECKED` criteria in the applicable denominator with zero earned points. A category with no applicable criteria cannot be scored as passing; resolve its scope with the reviewer rather than assuming a pass.
 
 ```markdown
 ### 📊 Definition of Done Scorecard
 
-| Category | Available Pts | Earned Pts | Relative Score (/10) | Gate Status |
-|---|---|---|---|---|
-| 1. Code Quality & Architecture | 20 | [  ] | [ Earned / 20 * 10 ] | PASS / FAIL (Min 9.0) |
-| 2. Testing & Quality Assurance | 20 | [  ] | [ Earned / 20 * 10 ] | PASS / FAIL (Min 9.0) |
-| 3. Security & Privacy | 15 | [  ] | [ Earned / 15 * 10 ] | PASS / FAIL (Min 9.0) |
-| 4. Performance & Efficiency | 10 | [  ] | [ Earned / 10 * 10 ] | PASS / FAIL (Min 9.0) |
-| 5. Documentation & Contracts | 10 | [  ] | [ Earned / 10 * 10 ] | PASS / FAIL (Min 9.0) |
-| 6. Accessibility & UX | 10 | [  ] | [ Earned / 10 * 10 ] | PASS / FAIL (Min 9.0) |
-| 7. Operations & Observability | 10 | [  ] | [ Earned / 10 * 10 ] | PASS / FAIL (Min 9.0) |
-| 8. Git Hygiene & Process | 5 | [  ] | [ Earned / 5 * 10 ] | PASS / FAIL (Min 9.0) |
-| **TOTAL** | **100** | **[  ]** | **[ Total / 10 ]** | **SHIP / BLOCK** |
+| Category | Applicable Pts | Earned Pts | Relative Score (/10) | Evidence Register | Status | Gate Status |
+|---|---:|---:|---:|---|---|---|
+| 1. Code Quality & Architecture | [  ] | [  ] | [ Earned / Applicable * 10 ] | [path/link] | NOT CHECKED | PASS / FAIL |
+| 2. Testing & Quality Assurance | [  ] | [  ] | [ Earned / Applicable * 10 ] | [path/link] | NOT CHECKED | PASS / FAIL |
+| 3. Security & Privacy | [  ] | [  ] | [ Earned / Applicable * 10 ] | [path/link] | NOT CHECKED | PASS / FAIL |
+| 4. Performance & Efficiency | [  ] | [  ] | [ Earned / Applicable * 10 ] | [path/link] | NOT CHECKED | PASS / FAIL |
+| 5. Documentation & Contracts | [  ] | [  ] | [ Earned / Applicable * 10 ] | [path/link] | NOT CHECKED | PASS / FAIL |
+| 6. Accessibility & UX | [  ] | [  ] | [ Earned / Applicable * 10 ] | [path/link] | NOT CHECKED | PASS / FAIL |
+| 7. Operations & Observability | [  ] | [  ] | [ Earned / Applicable * 10 ] | [path/link] | NOT CHECKED | PASS / FAIL |
+| 8. Git Hygiene & Process | [  ] | [  ] | [ Earned / Applicable * 10 ] | [path/link] | NOT CHECKED | PASS / FAIL |
+| **TOTAL** | **100 (normalized)** | **[sum normalized category points]** | **[ Total / 10 ]** | [path/link] | NOT CHECKED | **SHIP / BLOCK** |
 
 **Final Ship Gate Assessment**:
+- Evidence register complete: [YES / NO]
 - Total Score: [  ] / 100 (Required: >= 95.0)
 - Lowest Relative Category Score: [  ] / 10.0 (Required: >= 9.0)
 - **GATE VERDICT**: [APPROVED FOR SHIP / BLOCKED FOR REMEDIATION]

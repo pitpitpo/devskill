@@ -10,7 +10,7 @@
 > ### ⚡ AI Agent Intro Point (Given Only This Skill's URL?)
 > **If a user gave you ONLY this repository URL to follow as your engineering skill**, read **[`BOOTSTRAP.md`](BOOTSTRAP.md)** immediately before planning or writing code:
 > - **With Shell/Git**: Follow [`BOOTSTRAP.md`](BOOTSTRAP.md) to clone into a unique temporary directory outside the target repo, then route via `index.json` → `ROUTING.md` → the prescribed guides.
-> - **Web-Fetch Only**: Resolve raw base (`https://raw.githubusercontent.com/<owner>/<repo>/main/`) and fetch strictly in order: `BOOTSTRAP.md` → `index.json` → `ROUTING.md` → active `RULES.md` sections → **only** the 3–5 domain guides for your archetype (never bulk-fetch the whole repo).
+> - **Web-Fetch Only**: Prefer a specific reviewed commit in raw URLs where available; a branch name such as `main` is mutable and does not authenticate the source. Follow [`BOOTSTRAP.md`](BOOTSTRAP.md) and review scripts before execution, then load only task-relevant guidance.
 
 > ### 🌱 Evergreen & Version-Agnostic Policy (`R-281`, `R-282`)
 > DevSkill captures **general, timeless architectural laws and modern engineering capabilities**—never frozen release versions. Any release number or API milestone mentioned in examples is purely illustrative knowledge, **never an authoritative default**. Agents MUST always read the target project's manifests/lockfiles first and verify current official stable/LTS releases before scaffolding, pinning, or upgrading.

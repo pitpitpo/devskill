@@ -66,7 +66,7 @@ devskill/
 ├── README.md                         # Main Documentation, Quick Start & Verification Commands
 ├── specs.md                          # Complete System Specification (This Document)
 ├── RULES.md                          # Non-Negotiable Universal Engineering Rules (R-001–R-282)
-├── ROUTING.md                        # 34-Archetype Deterministic Task Router
+├── ROUTING.md                        # 34-Archetype Task-Routing Reference
 ├── security.md                       # OWASP Top 10, Agentic ASI01–ASI10, NIST 800-63B, NIST PQC
 ├── agents.md                         # Detailed Autonomous Agent Protocols & Boundaries
 ├── decisions.md                      # Tech Stack, Architecture & MCP/A2A Decision Matrices
