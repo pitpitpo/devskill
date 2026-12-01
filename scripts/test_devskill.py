@@ -681,6 +681,26 @@ class TestRouteScript(unittest.TestCase):
         usage = subprocess.run([sys.executable, script], capture_output=True, text=True, check=False)
         self.assertEqual(usage.returncode, 2)
 
+    def test_key_sections_finds_rule_pitfall_and_checklist_ranges(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "g.md").write_text(
+                "# T\n\n## 1. Scope\nx\n\n## 2. Core Philosophy & Golden Rules\na\n### 2.1 Decision Table\nb\n\n"
+                "## 3. Code\n```md\n## 6. Common Pitfalls inside a fence\n```\n\n"
+                "## 6. Common Pitfalls & Anti-Patterns\nc\n\n## 7. Verification Checklist\nd\n",
+                encoding="utf-8",
+            )
+            sections = route.key_sections("g.md", root)
+            self.assertEqual(
+                [(s["title"], s["start"], s["end"]) for s in sections],
+                [
+                    ("2. Core Philosophy & Golden Rules", 6, 10),
+                    ("6. Common Pitfalls & Anti-Patterns", 16, 18),
+                    ("7. Verification Checklist", 19, 20),
+                ],
+            )
+            self.assertEqual(route.key_sections("missing.md", root), [])
+
     def test_validator_reports_missing_and_unreachable_guides(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

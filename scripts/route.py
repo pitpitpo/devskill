@@ -39,6 +39,7 @@ from typing import Any
 SKILL_ROOT = Path(__file__).resolve().parent.parent
 ROUTES_PATH = Path(__file__).resolve().parent / "routes.json"
 DEFAULT_MAX_GUIDES = 6
+LONG_GUIDE_LINES = 300
 MAX_MANIFEST_BYTES = 512_000
 MAX_GLOB_MATCHES = 25
 SKIP_DIRS = {"node_modules", ".git", "vendor", "dist", "build", "target", ".venv", "venv", "__pycache__"}
@@ -228,6 +229,44 @@ def line_count(path: str, skill_root: Path = SKILL_ROOT) -> int | None:
         return None
 
 
+KEY_SECTION_RE = re.compile(r"golden rule|philosophy|pitfall|anti-pattern|checklist|decision", re.IGNORECASE)
+HEADING_RE = re.compile(r"^(#{2,3})\s+(.*\S)\s*$")
+
+
+def key_sections(path: str, skill_root: Path = SKILL_ROOT) -> list[dict[str, Any]]:
+    """Return the line ranges of a guide's rules, decision, pitfall and checklist sections.
+
+    Long guides are mostly reference material. These sections carry the decisions and the
+    mistakes to avoid, so a reader with a small context budget should start there.
+    """
+    try:
+        lines = (skill_root / path).read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return []
+    headings: list[tuple[int, int, str]] = []
+    in_fence = False
+    for number, line in enumerate(lines, start=1):
+        if line.lstrip().startswith(("```", "~~~")):
+            in_fence = not in_fence
+            continue
+        match = None if in_fence else HEADING_RE.match(line)
+        if match:
+            headings.append((number, len(match.group(1)), match.group(2)))
+    sections: list[dict[str, Any]] = []
+    for index, (start, level, title) in enumerate(headings):
+        if not KEY_SECTION_RE.search(title):
+            continue
+        end = len(lines)
+        for later_start, later_level, _ in headings[index + 1 :]:
+            if later_level <= level:
+                end = later_start - 1
+                break
+        if sections and start <= sections[-1]["end"]:
+            continue  # nested inside a section already listed
+        sections.append({"title": title, "start": start, "end": end})
+    return sections
+
+
 def render_text(
     task: str, selected: list[Selection], overflow: list[Selection], baseline: list[str]
 ) -> str:
@@ -248,6 +287,9 @@ def render_text(
         lines.append(f"  {index}. {item.path}  ({size})")
         for reason in item.reasons:
             lines.append(f"       - {reason}")
+        spans = [f"{s['start']}-{s['end']}" for s in key_sections(item.path)]
+        if spans and (count or 0) > LONG_GUIDE_LINES:
+            lines.append(f"       start with lines {', '.join(spans)} (rules, decisions, pitfalls, checklist)")
     lines += ["", f"Total: {total} lines across {len(selected)} guide(s)."]
     if overflow:
         names = ", ".join(item.path for item in overflow[:8])
@@ -272,6 +314,7 @@ def render_json(
             "lines": line_count(item.path),
             "score": round(item.score, 3),
             "reasons": item.reasons,
+            "key_sections": key_sections(item.path),
         }
 
     payload = {

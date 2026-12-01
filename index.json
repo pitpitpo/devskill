@@ -2987,7 +2987,7 @@
     },
     {
       "path": "scripts/route.py",
-      "lines": 319
+      "lines": 362
     },
     {
       "path": "scripts/routes.json",
@@ -2995,7 +2995,7 @@
     },
     {
       "path": "scripts/test_devskill.py",
-      "lines": 785
+      "lines": 805
     },
     {
       "path": "scripts/validate-skill.py",
