@@ -9,7 +9,7 @@
 
 > ### ⚡ AI Agent Intro Point (Given Only This Skill's URL?)
 > **If a user gave you ONLY this repository URL to follow as your engineering skill**, read **[`BOOTSTRAP.md`](BOOTSTRAP.md)** immediately before planning or writing code:
-> - **With Shell/Git**: Follow [`BOOTSTRAP.md`](BOOTSTRAP.md) to check out a reviewed release tag or full commit SHA in a unique temporary directory outside the target repo, then route to task-relevant guidance.
+> - **With Shell/Git**: [`SKILL.md`](SKILL.md) is the standalone core. Follow [`BOOTSTRAP.md`](BOOTSTRAP.md) only when you need its URL-only clone and revision-pin templates; then load task-relevant guidance.
 > - **Web-Fetch Only**: Use raw URLs pinned to a reviewed release tag or full commit SHA. A branch name such as `main` is mutable and does not authenticate the source; treat any branch-based example as **UNPINNED**.
 > - **Review before you run or install**: Inspect scripts under `scripts/` and the exact commands, effects, permissions, and failure behavior of hooks in `CLAUDE.md` before running or installing them.
 
@@ -64,8 +64,8 @@ python3 -m unittest discover -s scripts -p "test_*.py" -v
 
 ## 🛠️ Usage by AI Agents
 
-1. Start at [`AGENTS.md`](AGENTS.md) or [`SKILL.md`](SKILL.md) (progressive disclosure).
-2. Classify the task in [`ROUTING.md`](ROUTING.md) or look up tags/archetypes in [`index.json`](index.json).
-3. Consult [`RULES.md`](RULES.md) (including version-verification guidance `R-281`/`R-282`) and [`security.md`](security.md), applying the relevant guidance to the target project.
+1. Use [`SKILL.md`](SKILL.md) as the standalone core, while respecting the target project's own instructions.
+2. Apply its routing procedure; consult [`ROUTING.md`](ROUTING.md) for detailed reading lists. [`index.json`](index.json) is an optional lookup.
+3. Read only relevant sections of [`RULES.md`](RULES.md) (including version-verification guidance `R-281`/`R-282`) and [`security.md`](security.md).
 4. Load only the 3–5 prescribed domain guides for your archetype.
-5. Run relevant project checks, report observed results, and manually self-assess against the required [`DEFINITION_OF_DONE.md`](DEFINITION_OF_DONE.md) policy. The repository does not automatically calculate or enforce that score.
+5. Run relevant project checks and report observed results. If the target project uses [`DEFINITION_OF_DONE.md`](DEFINITION_OF_DONE.md), its score is a manual assessment, not automatically calculated or enforced by this repository.

@@ -2,18 +2,18 @@
 
 > **Integration Scope**: Claude Code CLI, Claude Code IDE Extensions, Claude Desktop, and Anthropic Developer Tooling  
 > **Universal Sibling Standard**: [`AGENTS.md`](AGENTS.md)  
-> **Mandatory Core Imports**:
-> - [`BOOTSTRAP.md`](BOOTSTRAP.md) — URL-only agent intro point and remote activation protocol.
-> - [`AGENT_PROTOCOLS.md`](AGENT_PROTOCOLS.md) — Autonomous agent operating protocols, personas, boundaries, and reporting formats.
-> - [`RULES.md`](RULES.md) — Non-negotiable engineering rules (R-001 through R-282) and CI scan patterns.
-> - [`ROUTING.md`](ROUTING.md) — 34-archetype task-routing reference and prescribed reading lists.
-> - [`agents/software-factory.md`](agents/software-factory.md) — End-to-end automated software production assembly line.
+> **Task-relevant references (not a blanket preload)**:
+> - [`SKILL.md`](SKILL.md) — standalone core; begin here and load only relevant details.
+> - [`BOOTSTRAP.md`](BOOTSTRAP.md) — use only for URL-only source access and revision pinning.
+> - [`AGENT_PROTOCOLS.md`](AGENT_PROTOCOLS.md) — consult for operating boundaries or reporting detail not covered by the core.
+> - [`RULES.md`](RULES.md) and [`ROUTING.md`](ROUTING.md) — use only the sections and reading lists needed for the task.
+> - [`agents/software-factory.md`](agents/software-factory.md) — use only for software-factory work.
 
 ---
 
 ## 1. Core Operating Principles
 
-When Claude Code operates in a repository governed by DevSkill, it MUST adhere strictly to [`AGENT_PROTOCOLS.md`](AGENT_PROTOCOLS.md) and [`RULES.md`](RULES.md):
+When Claude Code operates in a repository governed by DevSkill, it MUST follow [`SKILL.md`](SKILL.md) and the target repository's instructions, then consult relevant sections of [`AGENT_PROTOCOLS.md`](AGENT_PROTOCOLS.md), [`RULES.md`](RULES.md), and [`ROUTING.md`](ROUTING.md) as needed:
 
 1. **Anti-Hallucination, Evergreen Truth & Dynamic Version Verification (R-003, R-006, R-281, R-282)**:
    - Verify every library API, package name, and schema by reading local manifests/lockfiles or installed definitions before writing code.

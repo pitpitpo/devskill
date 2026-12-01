@@ -43,7 +43,8 @@ This protocol establishes the **Poteto Discipline**: a non-negotiable operationa
    ┌────────────────────────────────────────────────────────────────────────┐
    │ 1. BOUNDARY MAPPING                                                    │
    │    Inspect target files, lockfiles, existing tests, and constraints.  │
-   │    Query index.json & ROUTING.md for required reading list.            │
+   │    Consult ROUTING.md for task-specific guidance when useful; index.json │
+   │    is an optional lookup, not a required hop.                           │
    └───────────────────────────────────┬────────────────────────────────────┘
                                        │
                                        ▼

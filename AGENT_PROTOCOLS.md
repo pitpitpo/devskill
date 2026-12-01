@@ -19,22 +19,15 @@ Use a verification-first discipline:
 
 ## 2. Skill Files Ingestion & Read Order
 
-When an agent is initialized in a repository equipped with DevSkill, it MUST consult files in the following deterministic sequence before executing any code changes:
+[`SKILL.md`](SKILL.md) is the minimal, standalone core; this file is a conditional reference, not a required preload. For ordinary tasks:
 
-| Step | File | Purpose & Verification Scope |
-|---|---|---|
-| **1** | [`AGENTS.md`](AGENTS.md), [`AGENT_PROTOCOLS.md`](AGENT_PROTOCOLS.md), [`agents/poteto-discipline.md`](agents/poteto-discipline.md) & [`agents/orchestrator.md`](agents/orchestrator.md) | Universal AAIF entrypoint, self-protocols, personas, boundaries, orchestrator DAG topologies, minimal diffs (`deslop`), and `prove-it-works` proof. |
-| **2** | [`ROUTING.md`](ROUTING.md) | Task-routing matrix with 34 documented archetypes and prescribed reading lists and verification suggestions. Classification and compliance remain model/harness dependent. |
-| **3** | [`RULES.md`](RULES.md) | Curated engineering rules (R-001 through R-282); only selected patterns are scanned by the bundled CI helper. |
-| **4** | [`index.json`](index.json) | Fast machine-readable semantic index with tags, archetypes, and line counts across all modules. |
-| **5** | [`decisions.md`](decisions.md) & [`agents/arena-evaluator.md`](agents/arena-evaluator.md) | Architecture decision trees (incl. MCP/A2A), multi-solution Arena scoring, and trade-off matrices. |
-| **6** | [`agents/tdd-reproduction.md`](agents/tdd-reproduction.md) *(If Bug/Defect)* | Mandatory Red-Green test reproduction protocol before modifying production source code. |
-| **7** | [`agents/mcp-a2a-protocols.md`](agents/mcp-a2a-protocols.md) *(If Agentic/MCP/A2A)* | Stateless Streamable HTTP MCP, OAuth 2.1 + RFC 8707 scoping, A2A Agent Cards, OWASP ASI01–ASI10. |
-| **8** | [`specs.md`](specs.md) | Project specifications, domain entities, interfaces, schemas, and system requirements. |
-| **9** | [`security.md`](security.md) | Threat models, OWASP Top 10:2025, Agentic ASI01–ASI10, NIST SP 800-63B-4, and NIST PQC baselines. |
-| **10**| `languages/` & `frameworks/` | Specialized language guides (e.g., `typescript.md`, `python.md`) and framework playbooks (e.g., `nextjs.md`, `fastapi.md`). |
-| **11**| [`workflows/WORKFLOW.md`](workflows/WORKFLOW.md) | 8-phase development lifecycle and systematic debugging protocols. |
-| **12**| [`DEFINITION_OF_DONE.md`](DEFINITION_OF_DONE.md) & [`MISTAKES.md`](MISTAKES.md) | 100-point Dual-Threshold Ship Gate rubric and living AI failure catalog. |
+1. Read `SKILL.md` and follow its shell/Git or fetch-only order.
+2. Inspect the target project's own instructions, working tree, manifests, and tests.
+3. Use [`ROUTING.md`](ROUTING.md) when a task-specific reading list is helpful. Classification remains a judgment call.
+4. Read only the relevant `RULES.md` and `security.md` sections and selected domain guides. [`index.json`](index.json) is an optional catalog, not a required step.
+5. Load additional material only when the task calls for it: [`agents/poteto-discipline.md`](agents/poteto-discipline.md) for focused diffs; [`agents/orchestrator.md`](agents/orchestrator.md) for orchestration; [`decisions.md`](decisions.md) or [`agents/arena-evaluator.md`](agents/arena-evaluator.md) for trade-offs; [`agents/tdd-reproduction.md`](agents/tdd-reproduction.md) for defects; [`agents/mcp-a2a-protocols.md`](agents/mcp-a2a-protocols.md) for protocol work; [`workflows/WORKFLOW.md`](workflows/WORKFLOW.md) or [`DEFINITION_OF_DONE.md`](DEFINITION_OF_DONE.md) when their process detail is needed.
+
+No fixed list can guarantee correct classification or model compliance. |
 
 ---
 

@@ -10,13 +10,12 @@
 
 ## 1. Progressive Disclosure Read Order
 
-Load ONLY the files needed for your task archetype — do not dump the entire repository into context:
+Use [SKILL.md](SKILL.md) as the standalone core and load only task-relevant material:
 
-1. **Classify the task** using [ROUTING.md](ROUTING.md) (34 task archetypes → exact 3–5 file reading list + required verification commands).
-2. **Enforce non-negotiable invariants** from [RULES.md](RULES.md) (R-001 through R-282) and [security.md](security.md) (OWASP Top 10, OWASP Agentic ASI01–ASI10, NIST SP 800-63B, NIST PQC).
-3. **Locate domain guides fast** via [index.json](index.json) (machine-readable catalog with tags, archetypes, and exact paths).
-4. **Reduce requirement-omission risk** using [agents/zero-missed-requirements.md](agents/zero-missed-requirements.md), [agents/software-factory.md](agents/software-factory.md), [agents/agentic-sdlc-harness-architecture.md](agents/agentic-sdlc-harness-architecture.md), and `scripts/req-ledger.py` for complex tasks. The ledger tracks identified requirements and attestations; it cannot guarantee completeness or independently verify evidence.
-5. **Apply unified agent stack discipline** from [agents/unified-agent-stacks.md](agents/unified-agent-stacks.md) (`pstack`, `tstack`, `gstack`, `kstack`, `superpowers`, `compound-engineering`), [agents/code-forensics-interrogation.md](agents/code-forensics-interrogation.md), and [AGENT_PROTOCOLS.md](AGENT_PROTOCOLS.md) (Always/Ask/Never boundaries, 3-strike escalation).
+1. **Classify the task** with the routing procedure in `SKILL.md`. Consult [ROUTING.md](ROUTING.md) when its detailed task categories or reading lists help; classification remains a judgment call.
+2. **Read only relevant safeguards** from [RULES.md](RULES.md) and [security.md](security.md). The catalog covers more rules than the bundled CI scan checks.
+3. **Select domain guides** from the chosen reading list. [index.json](index.json) is an optional lookup, not a required step.
+4. **Use supporting protocols only when applicable**: [agents/zero-missed-requirements.md](agents/zero-missed-requirements.md) and `scripts/req-ledger.py` for complex tasks; [agents/software-factory.md](agents/software-factory.md) or [agents/agentic-sdlc-harness-architecture.md](agents/agentic-sdlc-harness-architecture.md) for factory/harness work; [agents/unified-agent-stacks.md](agents/unified-agent-stacks.md), [agents/code-forensics-interrogation.md](agents/code-forensics-interrogation.md), or [AGENT_PROTOCOLS.md](AGENT_PROTOCOLS.md) when their subjects apply. The ledger tracks identified requirements and attestations; it cannot guarantee completeness or independently verify evidence.
 
 ---
 

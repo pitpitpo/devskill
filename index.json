@@ -6,7 +6,7 @@
   "description": "Curated software engineering references, software factory blueprints, security guidance, task-routing matrices, MCP/A2A references, language/framework guides, and focused helper scripts.",
   "stats": {
     "total_documents": 139,
-    "total_lines": 50681,
+    "total_lines": 50635,
     "total_rules": 282,
     "rule_range": "R-001..R-282",
     "total_archetypes": 34,
@@ -18,7 +18,7 @@
       {
         "path": "AGENTS.md",
         "title": "AGENTS.md — Universal Repository Instructions for AI Coding Agents",
-        "lines": 56,
+        "lines": 55,
         "tags": [
           "agents",
           "universal",
@@ -31,7 +31,7 @@
       {
         "path": "AGENT_PROTOCOLS.md",
         "title": "🤖 Autonomous Agent Operating Protocols (`AGENT_PROTOCOLS.md`)",
-        "lines": 246,
+        "lines": 239,
         "tags": [
           "agent",
           "protocols",
@@ -52,7 +52,7 @@
       {
         "path": "BOOTSTRAP.md",
         "title": "⚡ Agent Intro Point: URL-Only Bootstrap Protocol (`BOOTSTRAP.md`)",
-        "lines": 86,
+        "lines": 87,
         "tags": [
           "bootstrap",
           "agent",
@@ -184,17 +184,15 @@
       },
       {
         "path": "SKILL.md",
-        "title": "DevSkill: Evergreen Engineering References & Software Factory Blueprint",
-        "lines": 120,
+        "title": "DevSkill: Engineering Guidance for Coding Agents",
+        "lines": 80,
         "tags": [
           "skill",
           "devskill",
-          "evergreen",
           "engineering",
-          "references",
-          "software",
-          "factory",
-          "blueprint"
+          "guidance",
+          "coding",
+          "agents"
         ]
       },
       {
@@ -422,7 +420,7 @@
       {
         "path": "agents/poteto-discipline.md",
         "title": "🥋 Agent Discipline & Execution Rigor (`poteto-discipline.md`)",
-        "lines": 194,
+        "lines": 195,
         "tags": [
           "agents",
           "poteto",
