@@ -6,9 +6,9 @@
   "description": "Curated software engineering references, software factory blueprints, security guidance, task-routing matrices, MCP/A2A references, language/framework guides, and focused helper scripts.",
   "stats": {
     "total_documents": 186,
-    "total_lines": 81565,
-    "total_rules": 289,
-    "rule_range": "R-001..R-289",
+    "total_lines": 81569,
+    "total_rules": 290,
+    "rule_range": "R-001..R-290",
     "total_archetypes": 36,
     "total_configs": 6,
     "total_scripts": 12
@@ -200,7 +200,7 @@
       {
         "path": "RULES.md",
         "title": "📜 Universal Engineering Rules (`RULES.md`)",
-        "lines": 540,
+        "lines": 541,
         "tags": [
           "rules",
           "universal",
@@ -223,7 +223,7 @@
       {
         "path": "START_HERE.md",
         "title": "START HERE: The DevSkill Operating Manual (`START_HERE.md`)",
-        "lines": 405,
+        "lines": 408,
         "tags": [
           "start",
           "here",

@@ -263,6 +263,8 @@ These rules apply to every task. Each has the rule, the reason, and what followi
 
 **OC-71. Make the harness enforce done.** When you can configure hooks, install the done gate (`scripts/done-gate.py`, Part V §4) so stopping with failing checks is blocked by the harness, not left to your judgment.
 
+**OC-72. Never hand back while your own work is still running.** A background test run, mutation run, build, server or subagent you started belongs to the current task. Wait for it, read its result, restore anything it changed (mutated files, temp config), stop what you started, and only then report. Ending a turn with "waiting for X to finish", or with any step still in progress, counts as stopping early (OC-57); the only exceptions are long jobs the user asked to leave running, named in the report with how to check them.
+
 ---
 
 # Part III: The Task Loop
@@ -320,6 +322,7 @@ Go through this list every time. Mark each line as you check it; an item you can
 - [ ] The Part V §1 row for this task type holds, line by line, with evidence.
 - [ ] Nothing in the report's "next steps" is work you could have done yourself (OC-59).
 - [ ] If stopping before done: the reason is one of Part V §2 and the report uses the Part V §3 format.
+- [ ] Nothing you started is still running or unfinished: background runs finished and were read, mutated files restored, servers and watchers stopped (OC-72).
 
 **DevSkill**
 - [ ] The `LIBRARY_MAP.md` area sweep is in the plan, every "yes" area's guides were read in full, and every "no" has a reason.
@@ -402,4 +405,4 @@ Claude Code settings (`.claude/settings.json` in the target project, with the us
 
 Set `DEVSKILL_DIR` to the absolute path of the DevSkill checkout (or write the path in directly). The same hook ships in [`scaffolding/configs/.claude-settings.json`](scaffolding/configs/.claude-settings.json). In hook mode the gate blocks the stop (exit 2, failing checks fed back to the agent) until the checks pass, a valid `.devskill/blocked.md` names an allowed reason with evidence, or `max_blocks` consecutive blocks have passed (a loop guard, after which the agent must report NOT DONE). Without a config it does nothing. Keep `.devskill/` out of the user's commits (`.git/info/exclude`) unless they want it.
 
-<!-- devskill:eof path=START_HERE.md read-check=7cf700 -->
+<!-- devskill:eof path=START_HERE.md read-check=c554c8 -->

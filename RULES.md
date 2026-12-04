@@ -4,7 +4,7 @@
 > **Applicability**: All Autonomous AI Agents, Coding Assistants, and Software Engineers across all repositories, programming languages, and runtime environments.  
 > **Enforcement**: Automated CI/CD pipelines, Pre-commit hooks, Static Analysis (AST), Runtime assertions, and Mandatory Code Review gates.  
 > **Specification Standard**: RFC 2119 Key Words (`MUST`, `MUST NOT`, `REQUIRED`, `SHALL`, `SHALL NOT`, `SHOULD`, `SHOULD NOT`, `RECOMMENDED`, `MAY`).  
-> **Version Policy**: Evergreen Standard (Rules R-001 through R-289 Active — Verify runtime/framework versions dynamically per R-281 & R-282)
+> **Version Policy**: Evergreen Standard (Rules R-001 through R-290 Active — Verify runtime/framework versions dynamically per R-281 & R-282)
 
 ---
 
@@ -34,7 +34,7 @@
 23. [Desktop & Terminal Frontend Engineering Invariants (R-273 to R-274)](#23-desktop--terminal-frontend-engineering-invariants)
 24. [Autonomous Dogfooding, Skill Engineering & Knowledge Compounding (R-275 to R-277)](#24-autonomous-dogfooding-skill-engineering--knowledge-compounding)
 25. [Autonomous Software Factory & Automated Production Assembly Line (R-278 to R-280)](#25-autonomous-software-factory--automated-production-assembly-line)
-26. [Evergreen Knowledge & Dynamic Version Verification (R-281 to R-289)](#26-evergreen-knowledge--dynamic-version-verification)
+26. [Evergreen Knowledge & Dynamic Version Verification (R-281 to R-290)](#26-evergreen-knowledge--dynamic-version-verification)
 27. [Automated CI Gate Scan Patterns](#27-automated-ci-gate-scan-patterns)
 
 ---
@@ -455,6 +455,7 @@
 - **R-287 [Upstream Contribution Conformance]**: Contributions to repositories the user does not own MUST follow that project's `CONTRIBUTING.md`, PR template, commit and sign-off rules, changelog mechanism, CI checks and AI-contribution policy (`workflows/open-source-contribution.md`). If the project bans AI-generated contributions, the agent MUST NOT submit. DCO sign-off and CLA acceptance MUST come from the user. Every public action requires the user's approval.
 - **R-288 [Whole-App Completion Gate]**: When the request is an application, service or tool, the agent MUST build every requested feature as a verified vertical slice with real data paths, meet the real-app requirements, pass the ledger gate, and pass a fresh-clone test from the README before reporting done (`workflows/app-delivery-to-completion.md`).
 - **R-289 [Harness-Enforced Done Gate]**: Where the harness supports stop hooks and the user approves, the done gate (`scripts/done-gate.py`) SHOULD be installed so that stopping with failing checks is blocked; the gate MUST keep a loop guard and an allowed-reason escape, and the agent MUST NOT edit the gate's configuration to weaken it.
+- **R-290 [No Hand-Back With Work In Flight]**: Agents MUST NOT end a turn or report while work they started for the task is still running or unfinished (background tests, mutation runs, builds, servers, subagents). They MUST wait for it, read its result, restore anything it modified and stop what they started before reporting. A turn that ends "waiting for X to finish" counts as stopping early under R-284, unless the user asked for the job to keep running and the report names it with how to check it.
 
 ---
 
@@ -537,4 +538,4 @@ echo "🎉 All DevSkill CI Gate checks passed successfully!"
 exit 0
 ```
 
-<!-- devskill:eof path=RULES.md read-check=f2558b -->
+<!-- devskill:eof path=RULES.md read-check=4e4336 -->
