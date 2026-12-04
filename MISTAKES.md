@@ -503,4 +503,44 @@
 - **Description**: The agent reads `SKILL.md`, glances at headings or the first screen of a routed guide, or stops where its read tool truncated the file, then reports that it "followed DevSkill". The rule that would have prevented the defect (an upper bound, a 4xx for malformed input, a conditional balance write) sat in the part it never read.
 - **Automated Guard**: Follow [`START_HERE.md`](START_HERE.md): read the core tier and every routed guide to its `devskill:eof` marker, keep a `READ <path> <code>` receipt, and run `python3 scripts/read-receipt.py verify` before starting the work. Report unfinished files as **NOT READ** (R-283).
 
-<!-- devskill:eof path=MISTAKES.md read-check=6dda1e -->
+### 45. Stopping Early and Calling It Done
+- **Severity**: **P0 [CRITICAL]**
+- **Description**: The agent builds a scaffold or the main path, then reports success with "the core functionality is in place", "you can now extend this to…" or "for brevity". The user discovers the missing features later.
+- **Automated Guard**: `START_HERE.md` Part V definitions of done and allowed stop reasons; FIELD_MANUAL S25 completion loop; `scripts/done-gate.py` as a Stop hook (R-284, R-289).
+
+### 46. "Next Steps" That Are the Agent's Own Unfinished Work
+- **Severity**: **P1 [HIGH]**
+- **Description**: The final report lists "add error handling", "write tests for X" or "wire up the settings page" as next steps for the user, although the agent had everything needed to do them.
+- **Automated Guard**: OC-59: every next step is something only the user can do or out of scope; FIELD_MANUAL S25 step 4 (R-284).
+
+### 47. "It Works" Without Ever Running It
+- **Severity**: **P1 [HIGH]**
+- **Description**: The agent reports a UI or CLI feature as working because unit tests pass, but the page never rendered, the command crashes on start, or the route is not registered.
+- **Automated Guard**: FIELD_MANUAL S14; OC-61; the observed-behavior evidence required in Part V (R-285).
+
+### 48. Giving Up on the Environment
+- **Severity**: **P1 [HIGH]**
+- **Description**: Dependency installation or a service fails, and the agent skips all verification with "tests could not be run in this environment", without the error or any setup attempt.
+- **Automated Guard**: FIELD_MANUAL S21; OC-67; checks reported as NOT CHECKED only with attempted steps and errors (R-285).
+
+### 49. Blaming Failures on the Codebase Without Proof
+- **Severity**: **P1 [HIGH]**
+- **Description**: A test fails after the change and the agent labels it "pre-existing" or "flaky" without running it on the base commit, or reruns CI until it passes.
+- **Automated Guard**: OC-62 and OC-63: reproduce on the base commit; classify flakiness with repeated runs (R-286).
+
+### 50. Open-Source PR That Ignores the Project's Rules
+- **Severity**: **P1 [HIGH]**
+- **Description**: The PR reformats files, bumps dependencies, skips the template, lacks DCO sign-off or a changelog fragment, duplicates an existing PR, or is AI-generated for a project that bans AI contributions. Maintainers close it.
+- **Automated Guard**: `workflows/open-source-contribution.md` and its pre-submit checklist; FIELD_MANUAL S23 (R-287).
+
+### 51. Demo App Presented as a Real App
+- **Severity**: **P1 [HIGH]**
+- **Description**: A "complete" app uses hardcoded arrays instead of a database, has no auth, no error or empty states, and a README that does not work on a fresh clone.
+- **Automated Guard**: `workflows/app-delivery-to-completion.md` real-app requirements and the fresh-clone test; FIELD_MANUAL S22 (R-288).
+
+### 52. A Stop Hook That Traps the Agent
+- **Severity**: **P2 [MEDIUM]**
+- **Description**: A Stop hook blocks on any failure with no re-entry check, cap or escape, so the agent loops forever, burns budget, or edits the hook to get out.
+- **Automated Guard**: `scripts/done-gate.py`: loop guard (`max_blocks`), allowed-reason escape (`.devskill/blocked.md`), no-config pass-through; never let the agent edit its own gate (R-289, OC-06).
+
+<!-- devskill:eof path=MISTAKES.md read-check=06922e -->

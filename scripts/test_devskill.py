@@ -34,6 +34,7 @@ def _load_module(module_name: str, file_path: Path) -> ModuleType:
 pr_wait = _load_module("pr_wait", REPO_ROOT / "scripts" / "pr-wait.py")
 validate_skill = _load_module("validate_skill", REPO_ROOT / "scripts" / "validate-skill.py")
 route = _load_module("route", REPO_ROOT / "scripts" / "route.py")
+done_gate = _load_module("done_gate", REPO_ROOT / "scripts" / "done-gate.py")
 read_receipt = _load_module("read_receipt", REPO_ROOT / "scripts" / "read-receipt.py")
 compound_solution = _load_module(
     "compound_solution", REPO_ROOT / "scripts" / "compound-solution.py"
@@ -864,6 +865,55 @@ class TestReadReceipt(unittest.TestCase):
 
     def test_repository_markers_are_current(self) -> None:
         self.assertEqual(read_receipt.check(REPO_ROOT), [])
+
+
+class TestDoneGate(unittest.TestCase):
+    def _project(self, root: Path, exit_code: int, max_blocks: int = 2) -> None:
+        (root / ".devskill").mkdir()
+        config = {
+            "checks": [{"name": "tests", "command": [sys.executable, "-c", f"import sys; sys.exit({exit_code})"]}],
+            "max_blocks": max_blocks,
+        }
+        (root / ".devskill" / "done.json").write_text(json.dumps(config), encoding="utf-8")
+
+    def test_run_reports_pass_and_fail(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            self._project(Path(tmp), 0)
+            self.assertEqual(done_gate.main(["run", "--project", tmp]), 0)
+        with tempfile.TemporaryDirectory() as tmp:
+            self._project(Path(tmp), 3)
+            self.assertEqual(done_gate.main(["run", "--project", tmp]), 1)
+
+    def test_hook_blocks_then_loop_guard_releases(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._project(root, 1, max_blocks=2)
+            self.assertEqual(done_gate.cmd_hook(root, "{}"), 2)
+            self.assertEqual(done_gate.cmd_hook(root, '{"stop_hook_active": true}'), 2)
+            self.assertEqual(done_gate.cmd_hook(root, '{"stop_hook_active": true}'), 0, "loop guard")
+            self.assertEqual(done_gate.cmd_hook(root, "{}"), 2, "a fresh stop attempt resets the counter")
+
+    def test_hook_allows_stop_only_with_a_valid_blocker(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._project(root, 1, max_blocks=5)
+            blocker = root / ".devskill" / "blocked.md"
+            blocker.write_text("REASON: tired\nI want to stop\n", encoding="utf-8")
+            self.assertEqual(done_gate.cmd_hook(root, "{}"), 2, "unknown reason is not accepted")
+            blocker.write_text("REASON: missing-credentials\n", encoding="utf-8")
+            self.assertEqual(done_gate.cmd_hook(root, "{}"), 2, "a reason needs evidence")
+            blocker.write_text("REASON: missing-credentials\nNo Stripe test key; asked the user.\n", encoding="utf-8")
+            self.assertEqual(done_gate.cmd_hook(root, "{}"), 0)
+
+    def test_hook_without_config_never_traps_and_init_detects_checks(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.assertEqual(done_gate.main(["hook", "--project", tmp]), 0)
+            (root / "go.mod").write_text("module example.com/x\n", encoding="utf-8")
+            self.assertEqual(done_gate.main(["init", "--project", tmp]), 0)
+            config = json.loads((root / ".devskill" / "done.json").read_text(encoding="utf-8"))
+            self.assertIn(["go", "test", "./..."], [c["command"] for c in config["checks"]])
+            self.assertEqual(done_gate.main(["init", "--project", tmp]), 3, "init does not overwrite")
 
 
 class TestDevSkillRepositoryIntegrity(unittest.TestCase):

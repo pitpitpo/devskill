@@ -47,6 +47,8 @@ Reading is complete or it does not count. See [START_HERE.md](START_HERE.md) for
 | **Select Guides for a Task** | `python3 scripts/route.py --project <target> "<task>"` |
 | **Print Mandatory Reading List** | `python3 scripts/read-receipt.py manifest --tier core\|task\|all [--project <target>] "<task>"` |
 | **Verify a Reading Receipt** | `python3 scripts/read-receipt.py verify --tier task --project <target> --task "<task>" receipt.txt` |
+| **Propose / Run the Done Gate** | `python3 scripts/done-gate.py init --project <target>` (review `.devskill/done.json`) / `python3 scripts/done-gate.py run --project <target>` |
+| **Block Stopping Until Done (Claude Code Stop hook)** | `python3 "$DEVSKILL_DIR/scripts/done-gate.py" hook` (see [START_HERE.md](START_HERE.md) Part V §4) |
 | **Refresh / Check Read-Check Markers** | `python3 scripts/read-receipt.py stamp` / `python3 scripts/read-receipt.py check` |
 | **File / Search / Lint Solution Records** | `python3 scripts/compound-solution.py new\|search\|check` |
 | **Recite Open Requirements & Negative Rules** | `python3 scripts/req-ledger.py recite .devskill/requirements.json` |
@@ -62,4 +64,4 @@ Every completed task MUST satisfy the Dual-Threshold Ship Gate in [DEFINITION_OF
 - **Total Score ≥ 95 / 100** AND **Every individual category ≥ 9.0 / 10 relative**.
 - All verification commands executed cleanly with **Exit Code 0**.
 
-<!-- devskill:eof path=AGENTS.md read-check=06aac9 -->
+<!-- devskill:eof path=AGENTS.md read-check=0416b2 -->

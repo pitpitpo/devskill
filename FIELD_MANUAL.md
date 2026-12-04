@@ -30,6 +30,12 @@
 | S18 | Production incidents | Something is broken for users now |
 | S19 | Managing your own context and helpers | Long tasks, big repos, subagents |
 | S20 | Reporting and asking | Every progress update and final report |
+| S21 | Setting up and repairing the environment | Before the first build or test run; when tools are missing |
+| S22 | Building a whole app to completion | The request is an app, service or tool, not an edit |
+| S23 | Contributing to someone else's project | Any pull request to a repository you do not own |
+| S24 | Working while the user is away | Long autonomous runs |
+| S25 | The completion loop: not stopping early | Every task, at every point you feel "finished" |
+| S26 | Documentation that matches reality | Every change with a user-visible or operator-visible effect |
 
 ---
 
@@ -456,7 +462,7 @@ async def get_rate(client: httpx.AsyncClient, currency: str) -> Rate:
 **Procedure**
 1. **Start the real thing** the way a user would: the dev server, the CLI binary, the worker. Use the project's documented commands.
 2. **Exercise the acceptance criteria by hand**, including at least one failure path (bad input, missing permission).
-3. **For UI:** load the page in a browser, use the feature with keyboard and mouse, check the console and network tabs for errors, check a narrow (phone) width and dark mode if the app supports it ([`agents/browser-qa-dogfooding.md`](agents/browser-qa-dogfooding.md)).
+3. **For UI:** load the page in a browser, use the feature with keyboard and mouse, check the console and network tabs for errors, check a narrow (phone) width and dark mode if the app supports it ([`agents/browser-qa-dogfooding.md`](agents/browser-qa-dogfooding.md)). Without a browser tool, drive the page with a headless browser script (for example Playwright: load the page, perform the action, assert on visible text, capture console errors and a screenshot). If neither is possible, the UI criteria are NOT CHECKED; say so.
 4. **For APIs:** call them with `curl` or `httpie` and check status, headers and body against the contract.
 5. **For jobs and CLIs:** run with real-shaped input, check exit codes and output, run twice to confirm idempotence.
 6. **Read the logs** produced by your run. Warnings you introduced count as defects.
@@ -608,4 +614,126 @@ Threats and controls:
 
 **Done when:** the reader knows what is true, how you know it, what is not known, and what they need to decide, from the first screen.
 
-<!-- devskill:eof path=FIELD_MANUAL.md read-check=f9ff3a -->
+---
+
+## S21. Setting up and repairing the environment
+
+**When:** before the first build or test run in a project, and whenever a command fails because something is missing.
+
+**Procedure**
+1. **Use the project's own setup, in this order of preference:** dev container (`.devcontainer/`), `docker compose` file for services, a documented setup script (`make setup`, `just bootstrap`, `script/bootstrap`), the README, CI's setup steps (the most reliable record of what is needed).
+2. **Match versions** from `.nvmrc`, `.node-version`, `.python-version`, `.tool-versions`, `rust-toolchain.toml`, `go.mod`'s `go` line, `engines` in `package.json`. Use the version manager the project uses (`mise`, `asdf`, `nvm`, `pyenv`, `uv`, `rustup`).
+3. **Install from the lockfile, frozen:** `npm ci`, `pnpm install --frozen-lockfile`, `yarn install --immutable`, `uv sync --frozen`, `poetry install --sync`, `pip install -r requirements.txt` with hashes when present, `cargo fetch --locked`, `go mod download`, `bundle install` with `--frozen` or `BUNDLE_FROZEN=true`.
+4. **Start required services** (database, cache, queue) with the project's compose file or test containers, never by pointing at a shared or production instance.
+5. **Configuration:** copy `.env.example` to `.env` with development values; never invent real secrets; leave a credential that only the user can provide as a named blocker (OC-60).
+6. **When a step fails:** read the whole error, then check in order: wrong tool version, missing system library (install via the package manager the environment uses), network or registry access, platform difference (architecture, OS), stale cache (`rm -rf node_modules/.cache`, `cargo clean -p <crate>`). Fix the cause; do not skip the step.
+7. **Record what you did** in your notes so the report (and the README, if it was wrong) can say it.
+8. **If it truly cannot be set up** (no network, no permission to install, platform unsupported): say so, list the exact steps tried and their errors, mark every check that depends on it as NOT CHECKED, and continue with work that does not depend on it.
+
+**Warning signs:** "tests could not be run" without the error; installing globally with `sudo`; upgrading the project's toolchain to make setup easier; editing the lockfile to get past an install error.
+
+**Done when:** the project's own test, lint and build commands run (pass or fail on their merits), and you can state how you set it up.
+
+---
+
+## S22. Building a whole app to completion
+
+**When:** the request is an application, service, CLI tool or set of features, not a single edit. The full procedure is [`workflows/app-delivery-to-completion.md`](workflows/app-delivery-to-completion.md); read it in full for these tasks. The core:
+
+1. **Spec and ledger first**: features with acceptance criteria, plus the requirements every real app has (configuration, secrets, migrations, auth, validation, error and empty states, logging, accessibility, tests, README). Freeze them (`scripts/req-ledger.py`).
+2. **Scaffold with quality tools from the first commit**: formatter, linter, types, tests, one command each for dev, test and build.
+3. **Vertical slices**: each feature end to end (data → logic → API → UI), with tests, manual verification and a commit, before the next.
+4. **Real everything**: real database, real auth, real validation from the first slice that needs them. Seed scripts for development data; no mock arrays in application paths.
+5. **Keep going through blockers**: a blocked feature is recorded and asked about; the other features continue.
+6. **Harden**: walk every screen and endpoint as a new user; close the real-app requirement gaps; security and performance pass; remove scaffold leftovers.
+7. **Completion gate**: ledger gate, all checks, production build, journey test, and the **fresh-clone test** (clone into a temp directory, follow only the README, everything works).
+
+**Warning signs:** a "foundation" with features to "add later"; UI wired to hardcoded data; auth postponed; the README never tested; one giant commit.
+
+**Done when:** the completion gate of the workflow passes and the report lists every feature with its evidence.
+
+---
+
+## S23. Contributing to someone else's project
+
+**When:** any pull request or patch to a repository you do not own. The full procedure is [`workflows/open-source-contribution.md`](workflows/open-source-contribution.md); read it in full for these tasks. The core:
+
+1. **Read their rules completely**: `CONTRIBUTING.md`, PR template, code of conduct, `SECURITY.md`, agent instruction files, CI workflows. Write a contribution profile (commit style, sign-off, changelog mechanism, checks, AI policy).
+2. **Respect the AI policy**: if the project bans AI-generated contributions, stop and tell the user; if it requires disclosure, disclose.
+3. **Issue first** when the project asks or the change is not small; never duplicate an open PR; security bugs go through `SECURITY.md`, never a public issue.
+4. **Branch from the latest upstream default branch**; reproduce the bug there first.
+5. **Match their code, tests and docs**; add the changelog entry in their format; no new dependencies, reformatting or unrelated fixes.
+6. **Run exactly what their CI runs**, locally, all green.
+7. **Commits in their convention**; DCO sign-off or CLA only by the user, with the user's identity.
+8. **PR description fills their template** with exact verification commands; the user approves before anything public happens.
+9. **Stay with it**: watch CI and answer every review comment until it is merged or closed.
+
+**Done when:** the workflow's pre-submit checklist is complete, the user approved, and the PR is being watched (or handed to the user with its link and state).
+
+---
+
+## S24. Working while the user is away
+
+**When:** the user started a long task and is not watching, or said "don't ask, just do it".
+
+**Procedure**
+1. **Separate decisions into three kinds** at the start:
+   - *Reversible and in scope* (naming, structure, library choice within the stack, UI details): decide, record in a decision log (`decisions` section of your notes or `.devskill/decisions.md`), continue.
+   - *Needs the user* (OC-05 actions, credentials, scope or cost changes): prepare everything up to that point, add it to one batched question list, and continue with other work.
+   - *Dangerous if wrong* (data deletion, security model, money flows): take the most conservative option that keeps work moving (feature flag off, dry-run mode, sandbox keys), and flag it.
+2. **Leave a trail**: commit at each green milestone with clear messages; keep the handoff note current.
+3. **Do not widen permissions or bypass guards** to avoid waiting (OC-06).
+4. **When the user returns**, lead with: what is done and verified, the batched questions, and the decisions you made on their behalf (so they can reverse any).
+
+**Warning signs:** stopping after the first question; making an irreversible choice silently; a decision log the user cannot find.
+
+**Done when:** the work is either done (Part V) or stopped only on batched questions, with every autonomous decision recorded.
+
+---
+
+## S25. The completion loop: not stopping early
+
+**When:** every task, every time you feel "finished".
+
+**Procedure: before you write the final report**
+1. **Re-read the original request** word by word. List every noun and verb that asks for something. Check each against what exists now.
+2. **Re-read the acceptance criteria and the ledger.** Every item is CHECKED with evidence, or blocked with an allowed reason.
+3. **Find the Part V §1 row** for this task type and check every line.
+4. **Read your draft report's "next steps" and "limitations".** For each line, ask: could I do this now, within scope and permissions? If yes, go do it and remove the line.
+5. **Scan your diff and output for unfinished-work tells:** `TODO`, `FIXME`, `not implemented`, `placeholder`, `mock`, `for now`, `simplified`, `left as an exercise`, `you can add`, `in a real app`, `would need to`. Each one is either removed by finishing the work or justified in the report.
+6. **Run the done gate** (`scripts/done-gate.py run`) or the full check set by hand.
+7. **Only then write the report.** If any step above failed, you are not finished: go back to work.
+
+**Tells that you are stopping early**
+
+| You are about to write | What it usually means | Do instead |
+|---|---|---|
+| "The core functionality is in place" | Some functionality is not | Finish it |
+| "You can now extend this to…" | The request included that extension | Build it |
+| "For brevity, I…" | Work was skipped | Do it; length is not a reason |
+| "Tests should pass" | They were not run | Run them |
+| "This is a simplified version" | The real version was asked for | Build the real version, or ask if the simplification was intended |
+| "Due to the complexity…" | It is hard, not impossible | Break it down (S3) and continue |
+| "In a production app you would…" | The user asked for a production app | Do what a production app does |
+
+**Done when:** all seven steps pass. Then, and only then, report done.
+
+---
+
+## S26. Documentation that matches reality
+
+**When:** any change that a user, operator or developer would notice: new feature, changed behavior, new configuration, new command, removed option, new dependency on a service.
+
+**Procedure**
+1. **Find the docs the change affects:** README, `docs/`, API reference (OpenAPI, docstrings, JSDoc, rustdoc), CLI `--help` text, configuration references, `.env.example`, examples, migration and upgrade guides, changelog.
+2. **Update them in the same change**, in the project's format and voice.
+3. **Make examples runnable**: every command and code sample you add or touch is run once as written.
+4. **Changelog**: user-visible changes go in the project's changelog mechanism, written for users ("Invoices can now be deleted"), not as commit messages.
+5. **Remove stale docs**: documentation of removed behavior is deleted, not left to mislead.
+6. **Decision records**: a significant architectural choice gets an ADR when the project uses them ([`workflows/documentation-adr-standards.md`](workflows/documentation-adr-standards.md)).
+
+**Warning signs:** a new environment variable missing from `.env.example`; a README command that fails; API docs describing the old response shape.
+
+**Done when:** a reader who only has the docs would set up, configure and use the changed behavior correctly.
+
+<!-- devskill:eof path=FIELD_MANUAL.md read-check=b606fd -->

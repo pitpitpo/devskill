@@ -13,7 +13,7 @@
 > **Shortcut**: `python3 scripts/read-receipt.py manifest --tier task --project <target> "<task>"` prints the core tier plus every routed guide. Every listed file is mandatory reading ([`START_HERE.md`](START_HERE.md)). Use this matrix for invariants, prohibited actions and agent-process archetypes, and read your archetype's whole list.
 
 When an autonomous agent receives an engineering instruction:
-1. **Choose a primary task archetype** from the 34 categories below, based on the main behavior or surface being changed.
+1. **Choose a primary task archetype** from the 36 categories below, based on the main behavior or surface being changed.
 2. **Read its prescribed files** in order, each in full to its `devskill:eof` marker, after the core tier in [`START_HERE.md`](START_HERE.md), and apply the relevant invariants.
 3. **Run relevant verification commands** and report the observed results; use the final evidence format required by the consuming project.
 
@@ -499,6 +499,30 @@ Regardless of archetype, agents should use these as guidance; a prompt file alon
 | **Prohibited Actions** | ❌ Auto-merging or deploying based solely on unit tests visible to or authored by the builder agent.<br>❌ Running unbounded CI retry loops (> 3 attempts) or giving builder sandboxes live third-party credentials.<br>❌ Shipping container images without immutable `@sha256` digests, SBOM, SLSA provenance, and cryptographic signatures.<br>❌ Hardcoding stale runtime/framework/action versions instead of reading repo manifests or verifying current official LTS releases.<br>❌ Bypassing Policy-as-Code or human governance on auth, migrations, IAM, billing, or harness-config diffs. |
 | **Mandatory Verification** | 1. Spec & Ledger Gate: `python3 scripts/req-ledger.py gate .devskill/requirements.json --require-frozen` exits `0`.<br>2. Golden Path & Isolation Gate: Repo deterministic `install-frozen`, `lint`, `typecheck`, `test-unit`, `test-integration`, and `build` pass inside clean sandbox.<br>3. Evaluation Wall: Isolated Holdout Scenarios pass against Digital Twin Universe (DTU) with zero regressions.<br>4. Supply Chain & Rollout Gate: SBOM + SLSA + Cosign signature + OPA admission pass; GitOps Canary auto-rollback tested against simulated SLO breach. |
 
+
+### Archetype 35: Open-Source Contribution & Upstream Pull Request
+
+*Changing a repository the user does not own and proposing it upstream: issue triage, fork workflow, the project's conventions, DCO/CLA, changelog fragments, PR template, CI and maintainer review until merged.*
+
+| Dimension | Specification |
+|---|---|
+| **Mandatory Reading List (In Order)** | 1. [`workflows/open-source-contribution.md`](workflows/open-source-contribution.md) *(contribution profile, issue-first, AI policy, fork workflow, pre-submit checklist)*<br>2. [`workflows/git-branching-pr.md`](workflows/git-branching-pr.md) *(branching and commit hygiene)*<br>3. [`workflows/pr-lifecycle-babysitting.md`](workflows/pr-lifecycle-babysitting.md) *(CI and review until merged)*<br>4. [`workflows/code-review-standards.md`](workflows/code-review-standards.md) *(self-review before submitting)* |
+| **Key Invariant Rules** | **R-287** (Upstream contribution conformance), **R-284** (Completion before stopping), **R-286** (Pre-existing failure proof), **R-015** (Surgical diffs) |
+| **Prohibited Actions** | ❌ Opening a PR, issue or comment without the user's approval.<br>❌ Submitting to a project whose policy bans AI-generated contributions.<br>❌ Reformatting, dependency bumps or unrelated fixes in the same PR.<br>❌ Signing the DCO or a CLA on the user's behalf.<br>❌ Public issues for undisclosed security vulnerabilities. |
+| **Mandatory Verification** | 1. Every CI command that applies, run locally, exit `0`.<br>2. Regression test fails on the upstream default branch and passes with the change.<br>3. `git diff --stat upstream/<default>...HEAD` lists only intended files.<br>4. Pre-submit checklist in `workflows/open-source-contribution.md` §8 complete. |
+
+---
+
+### Archetype 36: Whole Application Build to Completion
+
+*Building a complete application, service or tool from a description: spec and ledger, scaffold with quality tools, vertical slices with real data paths, hardening, and the completion gate with a fresh-clone test.*
+
+| Dimension | Specification |
+|---|---|
+| **Mandatory Reading List (In Order)** | 1. [`workflows/app-delivery-to-completion.md`](workflows/app-delivery-to-completion.md) *(vertical slices, real-app requirements, completion gate)*<br>2. [`workflows/spec-driven-development.md`](workflows/spec-driven-development.md) *(spec, clarify, plan, tasks)*<br>3. [`agents/zero-missed-requirements.md`](agents/zero-missed-requirements.md) *(frozen ledger and gate)*<br>4. [`decisions.md`](decisions.md) *(stack selection)*<br>5. [`workflows/session-handoff.md`](workflows/session-handoff.md) *(multi-session continuity)* |
+| **Key Invariant Rules** | **R-288** (Whole-app completion gate), **R-284** (Completion before stopping), **R-285** (Observed working behavior), **R-002** (Zero mock data), **R-282** (Live version resolution) |
+| **Prohibited Actions** | ❌ Reporting a scaffold or partial feature set as the app.<br>❌ Hardcoded or mock data in application paths.<br>❌ Postponing auth, validation or migrations to "later".<br>❌ Stopping on one blocked feature while others are unblocked. |
+| **Mandatory Verification** | 1. `python3 scripts/req-ledger.py gate .devskill/requirements.json --require-frozen` exits `0`.<br>2. Lint, types, all test suites and the production build exit `0`.<br>3. Fresh-clone test: a new clone set up only from the README installs, migrates, runs and passes tests.<br>4. `python3 scripts/done-gate.py run` exits `0` when configured. |
 ---
 
 ## 4. Conflict Resolution Protocol
@@ -509,4 +533,4 @@ If two guides or rules appear to conflict in a specific context:
 3. **Explicit Typing Over Implicit Inference**: When type inference produces `unknown` or loose types, provide explicit schema parsing.
 4. **Escalation**: If a genuine contradiction between project constraints is detected, invoke the **3-Strike Escalation Protocol** in [`AGENT_PROTOCOLS.md`](AGENT_PROTOCOLS.md) Section 7.
 
-<!-- devskill:eof path=ROUTING.md read-check=cea779 -->
+<!-- devskill:eof path=ROUTING.md read-check=1d1107 -->

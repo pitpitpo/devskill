@@ -458,7 +458,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_verify.add_argument("--evidence", required=True)
     p_verify.set_defaults(func=cmd_verify)
 
-    p_gate = sub.add_parser("gate", help="Fail-closed ship gate requiring 100% verified required items")
+    p_gate = sub.add_parser("gate", help="Fail-closed ship gate requiring 100%% verified required items")
     p_gate.add_argument("ledger")
     p_gate.add_argument("--require-frozen", action="store_true")
     p_gate.set_defaults(func=cmd_gate)

@@ -98,7 +98,8 @@ These optional Claude Code hook examples provide limited checks when installed; 
         "hooks": [
           {
             "type": "command",
-            "command": "bash -c 'if [ -x ./scripts/ci-gate.sh ]; then ./scripts/ci-gate.sh || exit 2; fi'"
+            "command": "python3 \"${DEVSKILL_DIR:?set DEVSKILL_DIR to the DevSkill checkout}/scripts/done-gate.py\" hook",
+            "timeout": 1800
           }
         ]
       }
@@ -115,8 +116,7 @@ These commands run in the consuming project's Claude Code environment with the h
 |---|---|---|---|
 | `PreToolUse` (`Bash`) | Reads `tool_input.command` from hook stdin and applies a regular expression to the command text. | No file writes. | A matching pattern exits `2` and blocks the tool call; otherwise exits `0`. This is text matching, not shell parsing, so aliases, indirection, or other equivalent commands may not match. |
 | `PostToolUse` (`Edit|Write`) | Reads `tool_input.file_path`; for a path ending in `.py`, runs `ruff format <path>` in the consuming environment. | May rewrite that edited Python file. | `subprocess.run(..., check=False)` means Ruff's nonzero exit status is not propagated; failure to start Ruff may still produce a hook error. Non-Python paths do nothing. |
-| `Stop` — CI scan | If `./scripts/ci-gate.sh` is executable from the current working directory, runs it. | Reads Git-tracked source through the focused `git grep` patterns; does not edit files. | A nonzero result is converted to exit `2` and blocks completion. If the script is absent or not executable, this check silently skips. |
-| `Stop` — requirement ledger | If both `.devskill/requirements.json` and `./scripts/req-ledger.py` exist, runs `python3 ./scripts/req-ledger.py gate .devskill/requirements.json --require-frozen`. | Reads the ledger; does not execute commands recorded inside it. | A nonzero result is converted to exit `2` and blocks completion. If either file is absent, this check silently skips. |
+| `Stop` — done gate | Runs `scripts/done-gate.py hook` from the DevSkill checkout named by `DEVSKILL_DIR`. It reads `.devskill/done.json` in the project (created by `done-gate.py init`, then reviewed) and runs each configured check plus the optional requirement-ledger gate. | Runs the project's own check commands (tests, lint, build), which may write caches or build output; writes `.devskill/done-gate-state.json`. | Exit `2` blocks completion and feeds the failing checks back. It allows the stop when all checks pass, when `.devskill/blocked.md` names an allowed reason with evidence, or after `max_blocks` consecutive blocks (loop guard). With no config it allows the stop; with `DEVSKILL_DIR` unset the command fails with a non-blocking error. See [`START_HERE.md`](START_HERE.md) Part V. |
 
 ### Critical Exit-Code Semantics for Claude Code Hooks
 - **Exit `0`**: Allow tool execution / allow agent turn to finish.
@@ -159,4 +159,4 @@ Before generating the final delivery report, execute the full project verificati
 - **Run DevSkill Integrity Audit**: `python3 scripts/validate-skill.py && python3 -m unittest discover -s scripts -p "test_*.py" -v`
 - **One-Step Quality Gate**: `./scripts/ci-gate.sh`
 
-<!-- devskill:eof path=CLAUDE.md read-check=4565e7 -->
+<!-- devskill:eof path=CLAUDE.md read-check=bba8c2 -->

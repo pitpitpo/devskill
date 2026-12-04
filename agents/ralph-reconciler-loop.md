@@ -216,7 +216,7 @@ exit 1
 
 ### 4.3 Agent-Native Loop via a Stop Hook, and a Stateless Executor Prompt
 
-A Stop hook can keep a single agent session looping:
+A Stop hook can keep a single agent session looping. [`scripts/done-gate.py`](../scripts/done-gate.py) implements the check-gated version (configured checks plus the ledger, an allowed-reason escape and a loop guard; see [`START_HERE.md`](../START_HERE.md) Part V §4). A hand-written loop follows these steps:
 1. If no loop-state file exists (for example `.claude/loop.local.md`), allow the stop.
 2. Parse `iteration` and `max_iterations` from the file. If it is corrupt, or the iteration cap is reached, allow the stop.
 3. **Allow the stop only when an external check passes**: the test or CI-gate command exits 0, *and* no unchecked task remains in the task list.
@@ -271,4 +271,4 @@ Before an agent operating under the Ralph Loop may declare completion:
 - [ ] **Linter / Formatter**: Zero warnings or errors under repository linter.
 - [ ] **Sentinel Emitted**: Final output contains the explicit completion promise `<promise>COMPLETE</promise>`.
 
-<!-- devskill:eof path=agents/ralph-reconciler-loop.md read-check=580f55 -->
+<!-- devskill:eof path=agents/ralph-reconciler-loop.md read-check=414ab1 -->

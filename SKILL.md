@@ -21,7 +21,7 @@ metadata:
 
 # DevSkill: Engineering Guidance for Coding Agents
 
-> **STOP. Read [`START_HERE.md`](START_HERE.md) (operating code: reading protocol, 56 rules, task loop, final self-check) [`LIBRARY_MAP.md`](LIBRARY_MAP.md) (every area of the library, with a sweep question each) and [`FIELD_MANUAL.md`](FIELD_MANUAL.md) (20 working skills) in full before anything else.**
+> **STOP. Read [`START_HERE.md`](START_HERE.md) (operating code: reading protocol, 71 rules, task loop, final self-check, definitions of done and the only allowed reasons to stop) [`LIBRARY_MAP.md`](LIBRARY_MAP.md) (every area of the library, with a sweep question each) and [`FIELD_MANUAL.md`](FIELD_MANUAL.md) (26 working skills) in full before anything else.**
 > Reading is mandatory and complete: every core file and every routed guide, each to its
 > last line (the `devskill:eof` marker carries a read-check code). Keep a receipt
 > (`READ <path> <code>`) and report it. This file alone is not enough to start work.
@@ -108,4 +108,4 @@ If the target project uses [`DEFINITION_OF_DONE.md`](DEFINITION_OF_DONE.md), fol
 - [`AGENTS.md`](AGENTS.md), [`AGENT_PROTOCOLS.md`](AGENT_PROTOCOLS.md), and [`CLAUDE.md`](CLAUDE.md): repository or client integration details, as applicable.
 - [`DEFINITION_OF_DONE.md`](DEFINITION_OF_DONE.md): expanded manual evidence register and scorecard.
 
-<!-- devskill:eof path=SKILL.md read-check=f14d98 -->
+<!-- devskill:eof path=SKILL.md read-check=0f7969 -->

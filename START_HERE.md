@@ -5,8 +5,8 @@
 > [`LIBRARY_MAP.md`](LIBRARY_MAP.md), [`FIELD_MANUAL.md`](FIELD_MANUAL.md) and the rest of the core tier the same way.
 > DevSkill is a reality check across everything a change can touch; no list in it is a "top N".
 > This is not a summary of DevSkill. It is the operating code you work under: the
-> reading protocol (Part I), the rules (Part II), the task loop (Part III) and the
-> final self-check (Part IV). The field manual holds the working skills.
+> reading protocol (Part I), the rules (Part II), the task loop (Part III), the
+> final self-check (Part IV) and the definitions of done with the only allowed reasons to stop (Part V). The field manual holds the working skills.
 
 ---
 
@@ -231,6 +231,38 @@ These rules apply to every task. Each has the rule, the reason, and what followi
 
 **OC-56. Clean up what you started.** Background processes, servers, temp files, containers, worktrees and browser tabs you opened are stopped or removed before you finish, unless the user wants them kept.
 
+## I. Completion and persistence
+
+**OC-57. You keep working until the task's definition of done (Part V) is met.** Not until it compiles, not until the main path works, not until you have "made good progress". *Why:* the most common agent failure is stopping early and presenting partial work as finished.
+
+**OC-58. Stopping early needs an allowed reason, named with evidence.** The allowed reasons are listed in Part V §2. "The rest is straightforward", "you can now add…", "due to complexity", "for brevity" and "I've set up the foundation" are not reasons; they are unfinished work.
+
+**OC-59. "Next steps" are never a substitute for work you can do.** A next step in a report is either something only the user can do (approve, provide a credential, decide) or something out of scope. Anything else, do it.
+
+**OC-60. A blocker stops one item, not the task.** Record it, ask if it needs the user, and continue with every item it does not block. Report what was blocked and why.
+
+**OC-61. "It works" means you observed it working.** In the running program, through its real interface, for each acceptance criterion. Passing tests are necessary, not sufficient, for user-visible behavior (FIELD_MANUAL S14).
+
+**OC-62. Failing checks are your problem until proven otherwise.** If a check fails, assume your change caused it. Prove a failure pre-existing by running it on the base commit; only then report it as pre-existing, with that evidence.
+
+**OC-63. Classify flakiness; never retry until green.** A test that fails intermittently is run repeatedly to classify it. If your change made it flaky, fix it. If it was flaky before (shown on the base commit), report it.
+
+**OC-64. Running out of context or time is a handoff, not a finish.** Write the handoff note and ledger update (`workflows/session-handoff.md`), state clearly that the task is NOT DONE, and say what the next session does first.
+
+**OC-65. Scope follows the request's size.** "Fix this bug" gets the smallest complete fix (OC-13). "Build an app" gets the whole app, with every real-app requirement (`workflows/app-delivery-to-completion.md`). Never shrink a large request to a small deliverable, and never inflate a small one.
+
+**OC-66. When the user is away, keep going with recorded decisions.** For reversible, in-scope choices, pick the sensible default, record it in a decision log, and continue. Pause only for the items OC-05 and Part V §2 name, and batch those questions.
+
+**OC-67. Set up the environment instead of giving up on it.** Missing tools, dependencies or services are a task to solve with the project's documented setup (FIELD_MANUAL S21), not a reason to skip verification. If it truly cannot be set up, verification is NOT CHECKED, with the attempted steps and errors.
+
+**OC-68. Contributions to other people's projects follow their rules.** Their `CONTRIBUTING.md`, PR template, commit and sign-off rules, changelog mechanism and AI policy decide (`workflows/open-source-contribution.md`).
+
+**OC-69. Public interfaces keep their promises.** Libraries and APIs follow semantic versioning and the project's deprecation process; breaking changes need agreement, a migration note and a version bump.
+
+**OC-70. Documentation is part of the change.** README, API docs, examples, configuration references and changelog entries affected by the change are updated in the same change.
+
+**OC-71. Make the harness enforce done.** When you can configure hooks, install the done gate (`scripts/done-gate.py`, Part V §4) so stopping with failing checks is blocked by the harness, not left to your judgment.
+
 ---
 
 # Part III: The Task Loop
@@ -284,6 +316,11 @@ Go through this list every time. Mark each line as you check it; an item you can
 - [ ] New tests were seen failing before the fix and passing after.
 - [ ] Tests, type checks, lint and build ran; each exit code is in the report.
 
+**Completion**
+- [ ] The Part V §1 row for this task type holds, line by line, with evidence.
+- [ ] Nothing in the report's "next steps" is work you could have done yourself (OC-59).
+- [ ] If stopping before done: the reason is one of Part V §2 and the report uses the Part V §3 format.
+
 **DevSkill**
 - [ ] The `LIBRARY_MAP.md` area sweep is in the plan, every "yes" area's guides were read in full, and every "no" has a reason.
 - [ ] Every checklist item from every guide you read (your notes) is checked or marked N/A with a reason.
@@ -293,4 +330,76 @@ Go through this list every time. Mark each line as you check it; an item you can
 **Report**
 - [ ] It leads with the outcome, lists evidence by command and exit code, names what was not checked and why, and ends with the next decision for the user.
 
-<!-- devskill:eof path=START_HERE.md read-check=e84794 -->
+---
+
+# Part V: Definitions of Done and the Right to Stop
+
+## 1. Done, by task type
+
+Every task meets the general self-check in Part IV. On top of it, each task type has its own gate. "Done" is claimed only when every line of the matching row holds, with evidence in the report.
+
+| Task type | Done means (all of it) |
+|---|---|
+| **Bug fix** | Reproduced by a test that failed before the fix and passes after; root cause stated in one sentence; siblings of the bug searched and reported; full relevant check set green; the original report's scenario re-run in the real program |
+| **Small edit or feature in an existing codebase** | Every acceptance criterion CHECKED; edge and failure tests added and seen failing once; observed working in the running program; full check set green; docs and changelog updated; diff contains only the change |
+| **New app, service or tool** | Everything in `workflows/app-delivery-to-completion.md` §7: ledger gate passes, every feature built and verified as a vertical slice, real-app requirements met, fresh-clone test passes from the README, no placeholders or mock data in application paths |
+| **Refactor** | Behavior pinned by tests before the change; tests unchanged and green after; no behavior change in the diff; measurable reason for the refactor stated |
+| **Dependency upgrade** | Version verified live; changelog read for breaking changes; every affected call site updated; lockfile and manifest committed together; full check set and build green; audit clean or exceptions reported |
+| **Data migration or fix** | Works on realistic existing data; each intermediate deploy step keeps the app working; rollback tested or declined with a reason; affected rows counted before and after |
+| **Open-source contribution** | `workflows/open-source-contribution.md` §8 checklist complete; the user approved the PR; then CI and reviews watched and answered until merged or closed (or handed to the user with the PR link and state) |
+| **Code review** | Every changed line read; each finding has location, failure scenario, severity and suggested fix; no finding without evidence; "no issues" only after all passes in FIELD_MANUAL S15 |
+| **Investigation or question** | The question answered directly with sources (file:line, command output, doc at a version); what was not checked is listed; no code changed unless asked |
+| **Incident** | Users no longer affected (shown by metrics or checks); timeline written; root cause or the next step to find it; follow-ups recorded |
+
+## 2. The only reasons to stop before done
+
+| Reason (`REASON:` value) | Meaning | What you report |
+|---|---|---|
+| `needs-approval` | The next step is irreversible or outward-facing (OC-05) | The exact action, why it is needed, and everything already prepared for it |
+| `missing-credentials` | A secret, account or access only the user can provide | What is needed, where it goes, and what you verified without it |
+| `contradictory-requirements` | Two requirements cannot both hold | Both requirements, the conflict, options and your recommendation |
+| `decision-required` | A choice that changes scope, cost, security or data, which you cannot reverse cheaply | The options, trade-offs and your recommendation |
+| `user-stopped` | The user told you to stop or changed direction | The state you left things in |
+| `external-outage` | A service you depend on is down, with evidence | The evidence, and what is done and verified otherwise |
+| `budget-exhausted` | The time, cost or context budget the user set is spent | Handoff note, ledger state, exact next step |
+
+Each stop names its reason in the report and, when the done gate is installed, in `.devskill/blocked.md`. Before stopping for any of these, finish every part of the task the reason does not block (OC-60).
+
+## 3. Stop report
+
+When you stop before done, the report starts with **NOT DONE** and contains:
+
+```markdown
+**NOT DONE — <reason>**
+Done and verified: <items with evidence>
+Not done: <items, each with why>
+Blocked on you: <the exact thing you need, one line each>
+State: <branch, last commit, running processes (should be none), handoff note path>
+Next step when unblocked: <the first action>
+```
+
+## 4. Making the harness enforce it
+
+Rules reduce early stopping; a gate at the moment of stopping prevents most of it. In any harness with a stop hook (Claude Code `Stop` hooks; other harnesses' equivalents or a wrapper loop):
+
+```bash
+python3 "$SKILL_DIR/scripts/done-gate.py" init --project "$PROJECT_DIR"    # proposes checks from manifests
+# review .devskill/done.json: every command must be right for this project
+python3 "$SKILL_DIR/scripts/done-gate.py" run --project "$PROJECT_DIR"     # all checks, exit 0 when done
+```
+
+Claude Code settings (`.claude/settings.json` in the target project, with the user's approval):
+
+```json
+{
+  "hooks": {
+    "Stop": [
+      { "hooks": [ { "type": "command", "command": "python3 \"${DEVSKILL_DIR:?set DEVSKILL_DIR}/scripts/done-gate.py\" hook", "timeout": 1800 } ] }
+    ]
+  }
+}
+```
+
+Set `DEVSKILL_DIR` to the absolute path of the DevSkill checkout (or write the path in directly). The same hook ships in [`scaffolding/configs/.claude-settings.json`](scaffolding/configs/.claude-settings.json). In hook mode the gate blocks the stop (exit 2, failing checks fed back to the agent) until the checks pass, a valid `.devskill/blocked.md` names an allowed reason with evidence, or `max_blocks` consecutive blocks have passed (a loop guard, after which the agent must report NOT DONE). Without a config it does nothing. Keep `.devskill/` out of the user's commits (`.git/info/exclude`) unless they want it.
+
+<!-- devskill:eof path=START_HERE.md read-check=7cf700 -->

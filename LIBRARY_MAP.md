@@ -9,7 +9,7 @@ task, walk every area below and answer its sweep question. Each "yes" adds that 
 guides to your required reading, in full, on top of what the router suggested. Record
 the sweep in your plan (`START_HERE.md` Part III, phase 2).
 
-184 files in 28 areas.
+186 files in 28 areas.
 
 ## Root (core and cross-cutting)
 
@@ -319,6 +319,7 @@ the sweep in your plan (`START_HERE.md` Part III, phase 2).
 
 - [`workflows/README.md`](workflows/README.md): Development & Operational Workflows
 - [`workflows/WORKFLOW.md`](workflows/WORKFLOW.md): 8-Phase Engineering Workflow & Systematic Debugging Protocol
+- [`workflows/app-delivery-to-completion.md`](workflows/app-delivery-to-completion.md): Building an App to Completion
 - [`workflows/code-review-standards.md`](workflows/code-review-standards.md): Senior Engineering Code Review Standards & PR Hygiene
 - [`workflows/context-engineering-prp.md`](workflows/context-engineering-prp.md): Context Engineering & PRP Packets
 - [`workflows/dependency-upgrade-maintenance.md`](workflows/dependency-upgrade-maintenance.md): Dependency Upgrades, Patch SLAs & Runtime Lifecycle Maintenance
@@ -326,6 +327,7 @@ the sweep in your plan (`START_HERE.md` Part III, phase 2).
 - [`workflows/feature-flags.md`](workflows/feature-flags.md): Feature Flags & Progressive Delivery Guide
 - [`workflows/git-branching-pr.md`](workflows/git-branching-pr.md): Trunk-Based Development, Git Branching & PR Hygiene
 - [`workflows/incident-response.md`](workflows/incident-response.md): Industrial Incident Response, On-Call Runbooks & Blameless Post-Mortems
+- [`workflows/open-source-contribution.md`](workflows/open-source-contribution.md): Contributing to an Open-Source Project
 - [`workflows/pr-lifecycle-babysitting.md`](workflows/pr-lifecycle-babysitting.md): PR Lifecycle, Bot Babysitting, Modernization & Takeover
 - [`workflows/pr-modernize-takeover.md`](workflows/pr-modernize-takeover.md): PR Modernization, Stale Branch Triage & Contributor Takeover
 - [`workflows/release-versioning.md`](workflows/release-versioning.md): Semantic Versioning, Automated Releases & Changelog Governance
@@ -334,4 +336,4 @@ the sweep in your plan (`START_HERE.md` Part III, phase 2).
 - [`workflows/tech-debt-refactoring.md`](workflows/tech-debt-refactoring.md): Technical Debt Management & Safe Refactoring
 - [`workflows/unslop-code-hygiene.md`](workflows/unslop-code-hygiene.md): Anti-Slop Code Hygiene, Comment Elimination & Structural Encoding
 
-<!-- devskill:eof path=LIBRARY_MAP.md read-check=7fbdfc -->
+<!-- devskill:eof path=LIBRARY_MAP.md read-check=1d1b2f -->

@@ -65,7 +65,7 @@ devskill/
 ├── CLAUDE.md                         # Claude Code Harness & Declarative Hook Configuration
 ├── README.md                         # Main Documentation, Quick Start & Verification Commands
 ├── specs.md                          # Complete System Specification (This Document)
-├── RULES.md                          # Non-Negotiable Universal Engineering Rules (R-001–R-283)
+├── RULES.md                          # Non-Negotiable Universal Engineering Rules (R-001–R-289)
 ├── ROUTING.md                        # 34-Archetype Task-Routing Reference
 ├── security.md                       # OWASP Top 10, Agentic ASI01–ASI10, NIST 800-63B, NIST PQC
 ├── AGENT_PROTOCOLS.md               # Detailed Autonomous Agent Protocols & Boundaries
@@ -293,4 +293,4 @@ The validator fails when a routed guide is missing or a guide under `frameworks/
 2. **Immutable Commit Standards**: All additions must follow Conventional Commits (`feat(frameworks): add nextjs-15 guide`).
 3. **Continuous Review**: Quarterly audits to prune deprecated practices, update security baselines, and integrate emerging LTS software releases.
 
-<!-- devskill:eof path=specs.md read-check=b04ee1 -->
+<!-- devskill:eof path=specs.md read-check=fa64bf -->

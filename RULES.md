@@ -4,7 +4,7 @@
 > **Applicability**: All Autonomous AI Agents, Coding Assistants, and Software Engineers across all repositories, programming languages, and runtime environments.  
 > **Enforcement**: Automated CI/CD pipelines, Pre-commit hooks, Static Analysis (AST), Runtime assertions, and Mandatory Code Review gates.  
 > **Specification Standard**: RFC 2119 Key Words (`MUST`, `MUST NOT`, `REQUIRED`, `SHALL`, `SHALL NOT`, `SHOULD`, `SHOULD NOT`, `RECOMMENDED`, `MAY`).  
-> **Version Policy**: Evergreen Standard (Rules R-001 through R-283 Active — Verify runtime/framework versions dynamically per R-281 & R-282)
+> **Version Policy**: Evergreen Standard (Rules R-001 through R-289 Active — Verify runtime/framework versions dynamically per R-281 & R-282)
 
 ---
 
@@ -34,7 +34,7 @@
 23. [Desktop & Terminal Frontend Engineering Invariants (R-273 to R-274)](#23-desktop--terminal-frontend-engineering-invariants)
 24. [Autonomous Dogfooding, Skill Engineering & Knowledge Compounding (R-275 to R-277)](#24-autonomous-dogfooding-skill-engineering--knowledge-compounding)
 25. [Autonomous Software Factory & Automated Production Assembly Line (R-278 to R-280)](#25-autonomous-software-factory--automated-production-assembly-line)
-26. [Evergreen Knowledge & Dynamic Version Verification (R-281 to R-283)](#26-evergreen-knowledge--dynamic-version-verification)
+26. [Evergreen Knowledge & Dynamic Version Verification (R-281 to R-289)](#26-evergreen-knowledge--dynamic-version-verification)
 27. [Automated CI Gate Scan Patterns](#27-automated-ci-gate-scan-patterns)
 
 ---
@@ -449,6 +449,12 @@
 - **R-281 [Evergreen Guidance & Zero Hardcoded Version Assumptions]**: DevSkill principles, architectures, and idioms are evergreen and version-agnostic; any software version numbers or API milestones cited in guides serve purely as historical capability references—NEVER as authoritative defaults. Agents MUST NOT assume a version mentioned in documentation is the latest or appropriate release for a target project.
 - **R-282 [Manifest-First & Live Stable/LTS Version Resolution]**: Before scaffolding, upgrading, or pinning any language, runtime, framework, container base image, CI action, or dependency, agents MUST inspect the target repository's existing manifests/lockfiles first, and for greenfield or upgrade decisions MUST dynamically verify the current official stable or LTS release from live registries/documentation (pinning exact lockfiles and SHA-256 digests at build time rather than relying on stale training-cutoff or skill-embedded version numbers).
 - **R-283 [Mandatory Complete Reading of DevSkill Guidance]**: Before acting on DevSkill, agents MUST read the core tier (`START_HERE.md`, `LIBRARY_MAP.md`, `FIELD_MANUAL.md`, `SKILL.md`, `AGENT_PROTOCOLS.md`, `MISTAKES.md`, `RULES.md`, `security.md`, `DEFINITION_OF_DONE.md`) and every guide routed for the task or selected by the `LIBRARY_MAP.md` area sweep, each from its first line to its `devskill:eof` marker, and the whole library when the user asks for it or when changing DevSkill itself. Skimming, heading-only passes, reading only "relevant sections" and stopping at a tool's line limit count as not read. Agents MUST keep a reading receipt (`READ <path> <read-check>`), verify it with `scripts/read-receipt.py verify` when a shell is available, include it in progress and final reports, and list any unfinished file as **NOT READ**. When the reading does not fit one context, split it (sequential reads with notes, or batched fresh subagents that return receipt lines); never drop a required file. See [`START_HERE.md`](START_HERE.md).
+- **R-284 [Completion Before Stopping]**: Agents MUST keep working until the task type's definition of done in `START_HERE.md` Part V §1 holds, and MAY stop earlier only for a reason listed in Part V §2, named in a report that starts with **NOT DONE**. "Next steps" MUST NOT list work the agent could have done within scope and permissions. A blocker stops only the items it blocks; all other work continues.
+- **R-285 [Observed Working Behavior]**: User-visible behavior MUST be observed working in the running program through its real interface before it is reported as working; passing tests alone do not establish it. Checks that cannot be run are reported as NOT CHECKED with the attempted setup steps and errors.
+- **R-286 [Pre-Existing Failure Proof]**: A failing check MUST be treated as caused by the change unless the same failure is reproduced on the base commit; flaky tests MUST be classified by repeated runs and MUST NOT be retried until green.
+- **R-287 [Upstream Contribution Conformance]**: Contributions to repositories the user does not own MUST follow that project's `CONTRIBUTING.md`, PR template, commit and sign-off rules, changelog mechanism, CI checks and AI-contribution policy (`workflows/open-source-contribution.md`). If the project bans AI-generated contributions, the agent MUST NOT submit. DCO sign-off and CLA acceptance MUST come from the user. Every public action requires the user's approval.
+- **R-288 [Whole-App Completion Gate]**: When the request is an application, service or tool, the agent MUST build every requested feature as a verified vertical slice with real data paths, meet the real-app requirements, pass the ledger gate, and pass a fresh-clone test from the README before reporting done (`workflows/app-delivery-to-completion.md`).
+- **R-289 [Harness-Enforced Done Gate]**: Where the harness supports stop hooks and the user approves, the done gate (`scripts/done-gate.py`) SHOULD be installed so that stopping with failing checks is blocked; the gate MUST keep a loop guard and an allowed-reason escape, and the agent MUST NOT edit the gate's configuration to weaken it.
 
 ---
 
@@ -531,4 +537,4 @@ echo "🎉 All DevSkill CI Gate checks passed successfully!"
 exit 0
 ```
 
-<!-- devskill:eof path=RULES.md read-check=1ee5a5 -->
+<!-- devskill:eof path=RULES.md read-check=f2558b -->

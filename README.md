@@ -22,7 +22,7 @@
 
 - **Software Factory Blueprint (Spec → Production)**: [`agents/software-factory.md`](agents/software-factory.md) and [`pipelines/software-factory-pipeline.md`](pipelines/software-factory-pipeline.md) describe a six-stage reference architecture. They are design guidance, not a shipped factory runtime: this repository does not provision isolated sandboxes, holdout infrastructure, a Digital Twin Universe, signing services, OPA admission, or GitOps deployments.
 - **Progressive-Disclosure Entrypoints**: [`SKILL.md`](SKILL.md) uses `agentskills.io` frontmatter; [`AGENTS.md`](AGENTS.md) documents cross-tool operating instructions; [`CLAUDE.md`](CLAUDE.md) describes Claude Code permissions and example hooks. Hook behavior is active only when a consuming project installs the configuration.
-- **34-Archetype Task-Routing Matrix**: [`ROUTING.md`](ROUTING.md) provides prescribed reading lists, invariants, prohibited actions, and verification commands for 34 documented task categories. The lists are deterministic once an archetype is selected; task classification, model compliance, and correct implementation are not deterministic or guaranteed by the matrix.
+- **36-Archetype Task-Routing Matrix**: [`ROUTING.md`](ROUTING.md) provides prescribed reading lists, invariants, prohibited actions, and verification commands for 34 documented task categories. The lists are deterministic once an archetype is selected; task classification, model compliance, and correct implementation are not deterministic or guaranteed by the matrix.
 - **Task Router**: [`scripts/route.py`](scripts/route.py) turns a task description plus the project's manifests into every matching guide, ranked, with line counts; nothing is cut to a budget. [`LIBRARY_MAP.md`](LIBRARY_MAP.md) lists every file by area so agents sweep the whole library, not a top-N list. The validator fails when a guide under `frameworks/`, `languages/`, `sections/`, `pipelines/` or `workflows/` is unreachable from it. It matches keywords; it does not understand the task.
 - **282 Curated Engineering Rules**: [`RULES.md`](RULES.md) contains consecutive entries `R-001` through `R-282` across code quality, testing, security, architecture, agent workflows, and version verification. These are guidance and policy statements; they are not all mechanically enforced by this repository.
 - **Requirement Traceability & Agentic SDLC References**: [`agents/zero-missed-requirements.md`](agents/zero-missed-requirements.md), [`agents/agentic-sdlc-harness-architecture.md`](agents/agentic-sdlc-harness-architecture.md), and [`scripts/req-ledger.py`](scripts/req-ledger.py) provide ledger and architecture guidance. The ledger hashes requirement fields and records user-supplied command/evidence attestations; it cannot discover omitted requirements, execute the recorded commands, or independently prove that evidence is truthful. The larger harness controls described in the guides are reference designs, not included runtime infrastructure.
@@ -69,6 +69,9 @@ DevSkill is documentation plus helper scripts, not a model, runtime policy engin
 # 0. What must the agent read in full for this task? (core tier + routed guides)
 python3 scripts/read-receipt.py manifest --tier task --project . "add rate limiting to the login endpoint"
 
+# 0b. Is the work actually done? (project checks + requirement ledger; usable as a Stop hook)
+python3 scripts/done-gate.py run --project <target>
+
 # 1. Audit skill repository integrity (links, rules, frontmatter, configs, index.json)
 python3 scripts/validate-skill.py
 
@@ -89,4 +92,4 @@ python3 -m unittest discover -s scripts -p "test_*.py" -v
 4. Record a receipt (`READ <path> <code>`), check it with `read-receipt.py verify`, and include it in your reports.
 5. Run relevant project checks and report observed results. If the target project uses [`DEFINITION_OF_DONE.md`](DEFINITION_OF_DONE.md), its score is a manual assessment, not automatically calculated or enforced by this repository.
 
-<!-- devskill:eof path=README.md read-check=27f955 -->
+<!-- devskill:eof path=README.md read-check=440030 -->
