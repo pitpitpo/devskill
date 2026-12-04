@@ -725,9 +725,9 @@ def validate_repo(root: Path, write_index: bool = False) -> list[str]:
     errors.extend(validate_routing_citations(root / "ROUTING.md", rules))
     for archetype in parse_archetypes(root / "ROUTING.md"):
         count = archetype["reading_list_file_count"]
-        if not 3 <= count <= 5:
+        if count < 3:
             errors.append(
-                f"Archetype {archetype['id']} reading list has {count} files; expected 3–5"
+                f"Archetype {archetype['id']} reading list has {count} files; expected at least 3"
             )
 
     expected_index = build_index(root)

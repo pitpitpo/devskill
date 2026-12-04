@@ -852,6 +852,16 @@ class TestReadReceipt(unittest.TestCase):
         batched = [rel for group in read_receipt.batches(everything) for rel in group]
         self.assertEqual(batched, everything)
 
+    def test_library_map_lists_every_file_and_router_is_uncapped(self) -> None:
+        rendered = read_receipt.render_map(REPO_ROOT)
+        for rel in read_receipt.md_files(REPO_ROOT):
+            if rel != read_receipt.MAP_PATH:
+                self.assertIn(f"[`{rel}`]({rel})", rendered)
+        self.assertNotIn("top 10", rendered.lower())
+        selected, overflow = route.select_guides("add avatar upload to the profile page", None, route.load_routes())
+        self.assertEqual(overflow, [], "the default reading list is never cut to a budget")
+        self.assertGreaterEqual(len(selected), 3)
+
     def test_repository_markers_are_current(self) -> None:
         self.assertEqual(read_receipt.check(REPO_ROOT), [])
 

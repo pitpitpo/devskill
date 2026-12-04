@@ -26,7 +26,8 @@ Usage:
   python3 scripts/read-receipt.py manifest --tier task --project ../app "add avatar upload"
   python3 scripts/read-receipt.py manifest --tier all            # whole library, in batches
   python3 scripts/read-receipt.py verify --tier task --project ../app "add avatar upload" receipt.txt
-  python3 scripts/read-receipt.py stamp                          # maintainers: refresh markers
+  python3 scripts/read-receipt.py map                            # print the library map
+  python3 scripts/read-receipt.py stamp                          # maintainers: refresh map and markers
   python3 scripts/read-receipt.py check                          # CI: markers present and current
 
 Exit codes: 0 ok, 1 verification or check failed, 2 usage error.
@@ -48,6 +49,7 @@ SKIP_DIRS = {".git", "node_modules", "__pycache__", ".devskill", ".venv", "venv"
 # Tier 1: read in full before any task, every time, in this order.
 CORE_FILES = [
     "START_HERE.md",
+    "LIBRARY_MAP.md",
     "FIELD_MANUAL.md",
     "SKILL.md",
     "AGENT_PROTOCOLS.md",
@@ -56,6 +58,111 @@ CORE_FILES = [
     "security.md",
     "DEFINITION_OF_DONE.md",
 ]
+
+MAP_PATH = "LIBRARY_MAP.md"
+
+# Sweep question per area: the agent asks it of every task, so no area is out of view.
+AREA_SWEEP = {
+    ".": "Rules, security, decisions, architecture, delivery and the agent operating code. Always in play.",
+    "_coordination": "Governance status of this library. Relevant when changing DevSkill.",
+    "agents": "Does an AI agent plan, delegate, review, run tools, hold secrets or loop on this task? These govern how you work, not only what you build.",
+    "frameworks": "Which framework does the project already use? Its guide overrides generic advice.",
+    "frameworks/backend": "Server frameworks: routing, validation, ORM, background work, deployment shape.",
+    "frameworks/desktop": "Desktop shells: process isolation, IPC trust, auto-update, signing.",
+    "frameworks/erp": "ERP platforms: module structure, access rules, upgrades.",
+    "frameworks/frontend": "Web UI frameworks: rendering mode, data loading, state, forms, hydration.",
+    "frameworks/mobile": "Mobile apps: lifecycle, offline, permissions, store release.",
+    "frameworks/tui": "Terminal UIs: input handling, redraw, accessibility in the terminal.",
+    "languages": "Which languages does the change touch? Each has its own traps (types, errors, concurrency, packaging).",
+    "pipelines": "Does the change affect build, test, scan, release or deploy automation?",
+    "scaffolding": "Is something new being created (service, repo, config)? Start from these templates.",
+    "scaffolding/configs": "Ready-made tool configs: lint, types, hooks, editor, agent settings.",
+    "scaffolding/templates": "Ready-made project and instruction templates.",
+    "sections": "Domain deep dives. Ask the question for each subfolder below.",
+    "sections/ai-ml": "Does the change call a model, build prompts, retrieve documents or evaluate outputs?",
+    "sections/architecture-foundations": "Does it change module boundaries, coupling, distribution or long-term design?",
+    "sections/backend": "Does it add or change an API, upload, job, cache, realtime channel or auth flow?",
+    "sections/data-engineering": "Does it move, transform or report on data in bulk?",
+    "sections/database": "Does it touch queries, schemas, indexes, transactions, migrations or pooling?",
+    "sections/devops-infrastructure": "Does it change how the system is built, hosted, configured, scaled or observed?",
+    "sections/erp-enterprise": "Does it touch accounting, inventory, HR or other enterprise records?",
+    "sections/frontend": "Does a user see or interact with it: UI, accessibility, performance, forms, state?",
+    "sections/mobile": "Does it run on a phone: offline sync, push, permissions, battery?",
+    "sections/security": "Does it cross a trust boundary? (Almost every change does.)",
+    "sections/systems-kernel": "Does it touch low-level code: memory, concurrency primitives, OS interfaces?",
+    "sections/testing-qa": "How will this be proven? Unit, integration, end-to-end, load, contract.",
+    "workflows": "Which process applies: review, debugging, incident, refactor, spec, handoff, release?",
+    "workflows/scripts": "Helper scripts used by the workflows.",
+}
+
+TITLE_RE = re.compile(r"^#\s+(.*)$")
+
+
+def doc_title(rel: str, root: Path = SKILL_ROOT) -> str:
+    """Return a clean one-line title for a Markdown file."""
+    in_fence = False
+    for line in (root / rel).read_text(encoding="utf-8").splitlines():
+        if line.lstrip().startswith("```"):
+            in_fence = not in_fence
+            continue
+        match = None if in_fence else TITLE_RE.match(line)
+        if match:
+            title = re.sub(r"\s*\(`[^`]*`\)\s*$", "", match.group(1))
+            title = re.sub(r"^[^\w`\[(]+", "", title).replace("`", "").strip()
+            return title or rel
+    return rel
+
+
+def render_map(root: Path = SKILL_ROOT) -> str:
+    """Render LIBRARY_MAP.md: every file in the library, grouped by folder, with its sweep question."""
+    groups: dict[str, list[str]] = {}
+    for rel in md_files(root):
+        if rel == MAP_PATH:
+            continue
+        folder = rel.rsplit("/", 1)[0] if "/" in rel else "."
+        groups.setdefault(folder, []).append(rel)
+    out = [
+        "# Library Map: Everything DevSkill Covers (`LIBRARY_MAP.md`)",
+        "",
+        "> **Core tier: read in full before every task** ([`START_HERE.md`](START_HERE.md)).",
+        "> Generated by `python3 scripts/read-receipt.py map`; do not edit by hand.",
+        "",
+        "DevSkill is a reality check across the whole of software work, not a short list of",
+        "favorite tips. This map shows all of it, so no area falls outside your view. For every",
+        "task, walk every area below and answer its sweep question. Each \"yes\" adds that area's",
+        "guides to your required reading, in full, on top of what the router suggested. Record",
+        "the sweep in your plan (`START_HERE.md` Part III, phase 2).",
+        "",
+        f"{sum(len(v) for v in groups.values()) + 1} files in {len(groups)} areas.",
+        "",
+    ]
+    for folder in sorted(groups, key=lambda f: (f != ".", f)):
+        heading = "Root (core and cross-cutting)" if folder == "." else f"`{folder}/`"
+        out += [f"## {heading}", ""]
+        question = AREA_SWEEP.get(folder) or AREA_SWEEP.get(folder.split("/")[0], "")
+        if question:
+            out += [f"**Sweep:** {question}", ""]
+        for rel in groups[folder]:
+            link = rel if folder == "." else rel
+            out.append(f"- [`{rel}`]({link}): {doc_title(rel, root)}")
+        out.append("")
+    return "\n".join(out).rstrip("\n") + "\n"
+
+
+def manages_map(root: Path) -> bool:
+    """True for a DevSkill checkout (scripts/ and LIBRARY_MAP.md present), false for bare test trees."""
+    return (root / "scripts").is_dir() and (root / MAP_PATH).is_file()
+
+
+def write_map(root: Path = SKILL_ROOT) -> bool:
+    """Write LIBRARY_MAP.md if its body differs. Returns True when the file changed."""
+    path = root / MAP_PATH
+    body = render_map(root)
+    if path.is_file() and split_marker(path.read_text(encoding="utf-8"))[0] == body:
+        return False
+    path.write_text(body, encoding="utf-8")
+    return True
+
 
 # Upper bound on lines per batch in `--tier all`, so each batch fits one fresh context.
 BATCH_LINES = 4000
@@ -105,8 +212,10 @@ def expected_code(rel: str, root: Path = SKILL_ROOT) -> str | None:
 
 
 def stamp(root: Path = SKILL_ROOT) -> list[str]:
-    """Add or refresh the end-of-file marker in every Markdown file. Returns changed paths."""
+    """Regenerate the library map, then add or refresh every end-of-file marker. Returns changed paths."""
     changed = []
+    if manages_map(root):
+        write_map(root)
     for rel in md_files(root):
         path = root / rel
         text = path.read_text(encoding="utf-8")
@@ -121,6 +230,9 @@ def stamp(root: Path = SKILL_ROOT) -> list[str]:
 def check(root: Path = SKILL_ROOT) -> list[str]:
     """Return one error per Markdown file whose marker is missing, misplaced or stale."""
     errors = []
+    map_path = root / MAP_PATH
+    if manages_map(root) and split_marker(map_path.read_text(encoding="utf-8"))[0] != render_map(root):
+        errors.append(f"{MAP_PATH}: out of date (run read-receipt.py stamp)")
     for rel in md_files(root):
         text = (root / rel).read_text(encoding="utf-8")
         body, match = split_marker(text)
@@ -269,9 +381,13 @@ def main(argv: list[str] | None = None) -> int:
         else:
             cmd.add_argument("words", nargs="*", help="Task description (alternative to --task)")
     sub.add_parser("stamp")
+    sub.add_parser("map")
     sub.add_parser("check")
     args = parser.parse_args(argv)
 
+    if args.command == "map":
+        print(render_map(), end="")
+        return 0
     if args.command == "stamp":
         changed = stamp()
         print(f"stamped {len(changed)} file(s)")

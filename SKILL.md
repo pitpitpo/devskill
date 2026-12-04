@@ -21,7 +21,7 @@ metadata:
 
 # DevSkill: Engineering Guidance for Coding Agents
 
-> **STOP. Read [`START_HERE.md`](START_HERE.md) (operating code: reading protocol, 56 rules, task loop, final self-check) and [`FIELD_MANUAL.md`](FIELD_MANUAL.md) (20 working skills) in full before anything else.**
+> **STOP. Read [`START_HERE.md`](START_HERE.md) (operating code: reading protocol, 56 rules, task loop, final self-check) [`LIBRARY_MAP.md`](LIBRARY_MAP.md) (every area of the library, with a sweep question each) and [`FIELD_MANUAL.md`](FIELD_MANUAL.md) (20 working skills) in full before anything else.**
 > Reading is mandatory and complete: every core file and every routed guide, each to its
 > last line (the `devskill:eof` marker carries a read-check code). Keep a receipt
 > (`READ <path> <code>`) and report it. This file alone is not enough to start work.
@@ -37,9 +37,9 @@ This file is the compact, standalone core. It is guidance, not a runtime, policy
 5. **Debug with evidence.** For a reproducible defect, first add or identify a failing test, then fix it and verify the test passes. Never weaken or delete tests to force a green result.
 6. **Verify the result.** Run relevant project checks, inspect the final diff, and report what passed, failed, was skipped, or could not be run. A prompt or repository scan is not a sandbox or a substitute for tests and review.
 
-## Checks agents most often miss
+## Reality checks: a sample, not the boundary
 
-In a trial of this skill, these were the failures that survived the models' own passing tests. Before reporting done, check each one that applies and test it:
+DevSkill is a reality check across the whole of software work. Nothing in it is a "top N": the full set of checks is every rule in [`RULES.md`](RULES.md), every entry in [`MISTAKES.md`](MISTAKES.md), the self-check in [`START_HERE.md`](START_HERE.md) Part IV, and the checklist of every guide your [`LIBRARY_MAP.md`](LIBRARY_MAP.md) sweep selects. The items below are only examples from one trial, where they survived the models' own passing tests; they show how specific the checks are. Check each one that applies, then keep going through the full set:
 
 - **Types are strict at boundaries.** `"5"`, `5.0` and `true` are not the integer 5; reject them instead of coercing.
 - **Numbers have an upper bound** inside the storage column's range, not only "positive".
@@ -61,7 +61,7 @@ In a trial of this skill, these were the failures that survived the models' own 
 
 ## Access and reading order
 
-Reading is mandatory, not optional. Before any task, read the core tier in full: [`START_HERE.md`](START_HERE.md), [`FIELD_MANUAL.md`](FIELD_MANUAL.md), this file, [`AGENT_PROTOCOLS.md`](AGENT_PROTOCOLS.md), [`MISTAKES.md`](MISTAKES.md), [`RULES.md`](RULES.md), [`security.md`](security.md) and [`DEFINITION_OF_DONE.md`](DEFINITION_OF_DONE.md). Then read every guide routed for the task in full. If the user asks you to read all of DevSkill, or you are changing DevSkill itself, read the whole library (Tier 3). Each file ends with a `devskill:eof` marker; record its read-check code in your receipt.
+Reading is mandatory, not optional. Before any task, read the core tier in full: [`START_HERE.md`](START_HERE.md), [`LIBRARY_MAP.md`](LIBRARY_MAP.md), [`FIELD_MANUAL.md`](FIELD_MANUAL.md), this file, [`AGENT_PROTOCOLS.md`](AGENT_PROTOCOLS.md), [`MISTAKES.md`](MISTAKES.md), [`RULES.md`](RULES.md), [`security.md`](security.md) and [`DEFINITION_OF_DONE.md`](DEFINITION_OF_DONE.md). Then read every guide routed for the task in full. If the user asks you to read all of DevSkill, or you are changing DevSkill itself, read the whole library (Tier 3). Each file ends with a `devskill:eof` marker; record its read-check code in your receipt.
 
 ### Shell / Git available
 
@@ -74,7 +74,7 @@ Reading is mandatory, not optional. Before any task, read the core tier in full:
    python3 "$SKILL_DIR/scripts/route.py" --project "$PROJECT_DIR" "add avatar upload to the profile page"
    ```
 
-   It matches the task against topics, detects the stack from manifests, and lists the matching guides with line counts. Every listed guide is required reading, including those under "also matched". `read-receipt.py manifest --tier task` prints the same list with the core files first. The router matches keywords and does not understand the task: a guide that is plainly irrelevant may be skipped only with a `SKIPPED <path> <reason>` receipt line. Exit code 1 means **no-fit**. For agent-process work (reviews, orchestration, PR shepherding), [`ROUTING.md`](ROUTING.md) has fuller lists. [`index.json`](index.json) is an optional catalog.
+   It matches the task against topics, detects the stack from manifests, and lists every matching guide with line counts; nothing is cut to a budget. Every listed guide is required reading. Keyword matching cannot see everything, so also walk every area of [`LIBRARY_MAP.md`](LIBRARY_MAP.md) and add the guides of each area the change touches. `read-receipt.py manifest --tier task` prints the same list with the core files first. The router matches keywords and does not understand the task: a guide that is plainly irrelevant may be skipped only with a `SKIPPED <path> <reason>` receipt line. Exit code 1 means **no-fit**. For agent-process work (reviews, orchestration, PR shepherding), [`ROUTING.md`](ROUTING.md) has fuller lists. [`index.json`](index.json) is an optional catalog.
 5. Read every required guide from its first line to its `devskill:eof` marker. The router's line ranges (rules, pitfalls, checklist) mark what to re-check before you report done, not what to read instead of the whole file.
 6. Verify the receipt: `python3 "$SKILL_DIR/scripts/read-receipt.py" verify --tier task --project "$PROJECT_DIR" --task "<task>" <receipt>`. Fix every `NOT READ` before you start.
 7. Implement, run applicable checks, inspect the diff, and report observed evidence together with the reading receipt.
@@ -108,4 +108,4 @@ If the target project uses [`DEFINITION_OF_DONE.md`](DEFINITION_OF_DONE.md), fol
 - [`AGENTS.md`](AGENTS.md), [`AGENT_PROTOCOLS.md`](AGENT_PROTOCOLS.md), and [`CLAUDE.md`](CLAUDE.md): repository or client integration details, as applicable.
 - [`DEFINITION_OF_DONE.md`](DEFINITION_OF_DONE.md): expanded manual evidence register and scorecard.
 
-<!-- devskill:eof path=SKILL.md read-check=736e39 -->
+<!-- devskill:eof path=SKILL.md read-check=f14d98 -->

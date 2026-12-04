@@ -5,8 +5,8 @@
   "spec_standard": "agentskills.io + AAIF AGENTS.md",
   "description": "Curated software engineering references, software factory blueprints, security guidance, task-routing matrices, MCP/A2A references, language/framework guides, and focused helper scripts.",
   "stats": {
-    "total_documents": 183,
-    "total_lines": 80552,
+    "total_documents": 184,
+    "total_lines": 80900,
     "total_rules": 283,
     "rule_range": "R-001..R-283",
     "total_archetypes": 34,
@@ -125,6 +125,18 @@
         ]
       },
       {
+        "path": "LIBRARY_MAP.md",
+        "title": "Library Map: Everything DevSkill Covers (`LIBRARY_MAP.md`)",
+        "lines": 337,
+        "tags": [
+          "library",
+          "map",
+          "everything",
+          "devskill",
+          "covers"
+        ]
+      },
+      {
         "path": "MISTAKES.md",
         "title": "⚠️ Living Error Log & AI Failure Catalog (`MISTAKES.md`)",
         "lines": 506,
@@ -211,7 +223,7 @@
       {
         "path": "START_HERE.md",
         "title": "START HERE: The DevSkill Operating Manual (`START_HERE.md`)",
-        "lines": 285,
+        "lines": 296,
         "tags": [
           "start",
           "here",
@@ -3147,7 +3159,7 @@
     },
     {
       "path": "scripts/read-receipt.py",
-      "lines": 304
+      "lines": 420
     },
     {
       "path": "scripts/req-ledger.py",
@@ -3155,7 +3167,7 @@
     },
     {
       "path": "scripts/route.py",
-      "lines": 365
+      "lines": 370
     },
     {
       "path": "scripts/routes.json",
@@ -3163,7 +3175,7 @@
     },
     {
       "path": "scripts/test_devskill.py",
-      "lines": 866
+      "lines": 876
     },
     {
       "path": "scripts/validate-skill.py",

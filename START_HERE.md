@@ -2,7 +2,8 @@
 
 > **Every agent that uses DevSkill starts here, whichever file it was pointed at.**
 > Read this file to its last line before you plan, write code or answer. Then read
-> [`FIELD_MANUAL.md`](FIELD_MANUAL.md) and the rest of the core tier the same way.
+> [`LIBRARY_MAP.md`](LIBRARY_MAP.md), [`FIELD_MANUAL.md`](FIELD_MANUAL.md) and the rest of the core tier the same way.
+> DevSkill is a reality check across everything a change can touch; no list in it is a "top N".
 > This is not a summary of DevSkill. It is the operating code you work under: the
 > reading protocol (Part I), the rules (Part II), the task loop (Part III) and the
 > final self-check (Part IV). The field manual holds the working skills.
@@ -31,9 +32,18 @@ The `read-check` code comes from the file's content and changes whenever the fil
 
 | Tier | When | What you must read in full |
 |---|---|---|
-| **1. Core** | Every task, before anything else | `START_HERE.md`, `FIELD_MANUAL.md`, `SKILL.md`, `AGENT_PROTOCOLS.md`, `MISTAKES.md`, `RULES.md`, `security.md`, `DEFINITION_OF_DONE.md` |
-| **2. Task** | Every task | Core, plus **every** guide the router matches (including "also matched"), plus every file on the `ROUTING.md` reading list of the archetype you pick |
+| **1. Core** | Every task, before anything else | `START_HERE.md`, `LIBRARY_MAP.md`, `FIELD_MANUAL.md`, `SKILL.md`, `AGENT_PROTOCOLS.md`, `MISTAKES.md`, `RULES.md`, `security.md`, `DEFINITION_OF_DONE.md` |
+| **2. Task** | Every task | Core, plus **every** guide the router matches, plus every file on the `ROUTING.md` reading list of the archetype you pick, plus every guide in each `LIBRARY_MAP.md` area your change touches (section 3a) |
 | **3. Whole library** | The user asks you to read all of DevSkill; you are auditing, changing or reviewing DevSkill; you are building a knowledge base from it | Every Markdown file in the repository, in batches |
+
+## 3a. The whole picture: no top-N lists
+
+DevSkill is a reality check across everything a change can touch, not a short list of favorite tips. Any list in it that looks short (the trial examples in `SKILL.md`, the router's output, an archetype's reading list) is a starting point, never the boundary. What keeps your view whole:
+
+1. **The area sweep.** [`LIBRARY_MAP.md`](LIBRARY_MAP.md) lists every file in the library by area, each area with a sweep question. For every task, answer every area's question in your plan, one line each: `sections/database — yes: new column and backfill` or `frameworks/mobile — no: no mobile client`. Each "yes" puts that area's relevant guides on your Tier 2 list, read in full.
+2. **The router is uncapped.** It lists every guide it matches, ranked. It matches keywords, so it misses what the task description does not name; the sweep covers that gap.
+3. **Every check counts.** The full set is every rule in `RULES.md`, every entry in `MISTAKES.md`, Part IV below and the checklist of every guide you read. None of them is optional because a shorter list did not mention it.
+4. **Cross-domain consequences.** A backend change can break a mobile client, a migration can break a report, a dependency bump can break the build pipeline. When the sweep says "maybe", read the guide and decide; do not default to "no".
 
 Print the exact list for a tier:
 
@@ -231,7 +241,7 @@ Every task, small or large, goes through these phases. Small tasks pass through 
 |---|---|---|---|
 | **0. Read** | Core tier, then the routed guides, with a receipt | Receipt verifies | Part I |
 | **1. Understand** | Restate the request as outcomes and acceptance criteria; list unknowns | Each unknown is answered, decided with a stated default, or asked | S1 |
-| **2. Explore** | Read the code that will change, its callers, tests and history | You can name the files to change and why, and how the change will be tested | S2 |
+| **2. Explore and sweep** | Read the code that will change, its callers, tests and history; answer every area's sweep question in `LIBRARY_MAP.md` | You can name the files to change, how they will be tested, and every area the change touches (each "yes" area's guides read in full) | S2 |
 | **3. Plan** | Steps, files, data and interface changes, test plan, rollback | The plan covers every acceptance criterion and every applicable checklist item from your notes | S3, S7, S8 |
 | **4. Prove the problem** | For bugs, a failing test; for features, the first acceptance test | The test fails for the right reason | S4, S5 |
 | **5. Build** | Smallest complete change, in small verified steps | Each step compiles and its tests pass before the next | S6–S13 |
@@ -275,6 +285,7 @@ Go through this list every time. Mark each line as you check it; an item you can
 - [ ] Tests, type checks, lint and build ran; each exit code is in the report.
 
 **DevSkill**
+- [ ] The `LIBRARY_MAP.md` area sweep is in the plan, every "yes" area's guides were read in full, and every "no" has a reason.
 - [ ] Every checklist item from every guide you read (your notes) is checked or marked N/A with a reason.
 - [ ] Every `MISTAKES.md` entry that applies to this kind of task was checked against the diff.
 - [ ] The reading receipt verifies and is in the report.
@@ -282,4 +293,4 @@ Go through this list every time. Mark each line as you check it; an item you can
 **Report**
 - [ ] It leads with the outcome, lists evidence by command and exit code, names what was not checked and why, and ends with the next decision for the user.
 
-<!-- devskill:eof path=START_HERE.md read-check=b7f877 -->
+<!-- devskill:eof path=START_HERE.md read-check=e84794 -->

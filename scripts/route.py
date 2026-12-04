@@ -10,9 +10,10 @@ ROUTING.md end to end:
      matching framework and language guides.
   2. Topic matching: matches whole words and phrases in the task description
      against the curated topic table in scripts/routes.json.
-  3. Ranking: prints the best --max-guides guides first, with line counts, and lists
-     the remaining matches as "also matched". Every listed guide is mandatory reading
-     under START_HERE.md; scripts/read-receipt.py builds the full manifest.
+  3. Ranking: prints every match, best first, with line counts. Nothing is cut to a
+     budget: every listed guide is mandatory reading under START_HERE.md. The router
+     is a starting point, not the boundary: the LIBRARY_MAP.md sweep adds the areas
+     keywords cannot see.
 
 Usage:
   python3 scripts/route.py "add avatar upload to the profile page"
@@ -39,7 +40,7 @@ from typing import Any
 
 SKILL_ROOT = Path(__file__).resolve().parent.parent
 ROUTES_PATH = Path(__file__).resolve().parent / "routes.json"
-DEFAULT_MAX_GUIDES = 6
+DEFAULT_MAX_GUIDES = 0  # 0 = list every match; the reading list is never cut to a budget
 LONG_GUIDE_LINES = 300
 MAX_MANIFEST_BYTES = 512_000
 MAX_GLOB_MATCHES = 25
@@ -219,6 +220,8 @@ def select_guides(
         (item for item in chosen.values() if item.score >= MIN_SCORE),
         key=lambda item: (-item.score, item.path),
     )
+    if max_guides <= 0:
+        return ranked, []
     return ranked[:max_guides], ranked[max_guides:]
 
 
@@ -293,15 +296,17 @@ def render_text(
             lines.append(f"       re-check lines {', '.join(spans)} before done (rules, decisions, pitfalls, checklist)")
     lines += ["", f"Total: {total} lines across {len(selected)} guide(s)."]
     if overflow:
-        names = ", ".join(item.path for item in overflow[:8])
+        names = ", ".join(item.path for item in overflow)
         lines.append(f"Also matched (also required reading): {names}")
     lines += [
         "",
-        "Before these, read the core tier in full (START_HERE.md lists it; core: FIELD_MANUAL.md, "
+        "Before these, read the core tier in full (START_HERE.md lists it; core: LIBRARY_MAP.md, FIELD_MANUAL.md, "
         + ", ".join(baseline) + ", AGENT_PROTOCOLS.md, MISTAKES.md, RULES.md, security.md, DEFINITION_OF_DONE.md).",
         "Read each file to its devskill:eof marker and record READ <path> <code>.",
         "Matching is by keyword and manifest: a plainly irrelevant guide may be skipped only with",
         "a receipt line SKIPPED <path> <reason>. Full list: scripts/read-receipt.py manifest --tier task.",
+        "Keyword matching cannot see everything: also walk every area in LIBRARY_MAP.md and add",
+        "the guides of each area your change touches.",
     ]
     return "\n".join(lines)
 
@@ -350,8 +355,8 @@ def main(argv: list[str] | None = None) -> int:
         parser.print_usage(sys.stderr)
         print("error: a task description is required", file=sys.stderr)
         return 2
-    if args.max_guides < 1:
-        print("error: --max-guides must be at least 1", file=sys.stderr)
+    if args.max_guides < 0:
+        print("error: --max-guides must be 0 (no limit) or more", file=sys.stderr)
         return 2
 
     project = None if args.no_detect else args.project
