@@ -5,8 +5,8 @@
   "spec_standard": "agentskills.io + AAIF AGENTS.md",
   "description": "Curated software engineering references, software factory blueprints, security guidance, task-routing matrices, MCP/A2A references, language/framework guides, and focused helper scripts.",
   "stats": {
-    "total_documents": 171,
-    "total_lines": 76147,
+    "total_documents": 181,
+    "total_lines": 79275,
     "total_rules": 282,
     "rule_range": "R-001..R-282",
     "total_archetypes": 34,
@@ -31,7 +31,7 @@
       {
         "path": "AGENT_PROTOCOLS.md",
         "title": "🤖 Autonomous Agent Operating Protocols (`AGENT_PROTOCOLS.md`)",
-        "lines": 239,
+        "lines": 382,
         "tags": [
           "agent",
           "protocols",
@@ -114,7 +114,7 @@
       {
         "path": "MISTAKES.md",
         "title": "⚠️ Living Error Log & AI Failure Catalog (`MISTAKES.md`)",
-        "lines": 440,
+        "lines": 500,
         "tags": [
           "mistakes",
           "living",
@@ -140,7 +140,7 @@
       {
         "path": "README.md",
         "title": "🚀 DevSkill: Evergreen Engineering Library & Software Factory Blueprint",
-        "lines": 77,
+        "lines": 90,
         "tags": [
           "devskill",
           "evergreen",
@@ -196,6 +196,17 @@
         ]
       },
       {
+        "path": "THIRD_PARTY_NOTICES.md",
+        "title": "Third-Party Notices",
+        "lines": 29,
+        "tags": [
+          "third",
+          "party",
+          "notices",
+          "third-party"
+        ]
+      },
+      {
         "path": "decisions.md",
         "title": "⚖️ Technology Selection & Architectural Decision Matrix (`decisions.md`)",
         "lines": 788,
@@ -229,6 +240,50 @@
       }
     ],
     "agents": [
+      {
+        "path": "agents/agent-config-portability.md",
+        "title": "🔌 Agent Configuration Portability: Rules, Memory, Modes, Gateways (`agents/agent-config-portability.md`)",
+        "lines": 260,
+        "tags": [
+          "agents",
+          "agent",
+          "config",
+          "portability",
+          "configuration",
+          "rules",
+          "memory",
+          "modes"
+        ]
+      },
+      {
+        "path": "agents/agent-sandboxing-secret-redaction.md",
+        "title": "🧱 Agent Sandboxing, Secret Handling & Redaction (`agents/agent-sandboxing-secret-redaction.md`)",
+        "lines": 221,
+        "tags": [
+          "agents",
+          "agent",
+          "sandboxing",
+          "secret",
+          "redaction",
+          "handling",
+          "agent-sandboxing-secret-redaction"
+        ]
+      },
+      {
+        "path": "agents/agent-tool-selection.md",
+        "title": "🧭 AI Coding Tool Selection & Supervised Vibe Coding (`agents/agent-tool-selection.md`)",
+        "lines": 501,
+        "tags": [
+          "agents",
+          "agent",
+          "tool",
+          "selection",
+          "ai",
+          "coding",
+          "supervised",
+          "vibe"
+        ]
+      },
       {
         "path": "agents/agentic-sdlc-harness-architecture.md",
         "title": "🏗️ Production Agentic SDLC Architecture, Harness Engineering & Zero-Trust Runtime Governance (`agents/agentic-sdlc-harness-architecture.md`)",
@@ -363,7 +418,7 @@
       {
         "path": "agents/mcp-a2a-protocols.md",
         "title": "🔌 Model Context Protocol (MCP) & Agent2Agent (A2A) Interoperability (`agents/mcp-a2a-protocols.md`)",
-        "lines": 221,
+        "lines": 238,
         "tags": [
           "agents",
           "mcp",
@@ -391,6 +446,21 @@
         ]
       },
       {
+        "path": "agents/multi-agent-pr-review.md",
+        "title": "🔎 Multi-Agent PR Review & Second-Model Delegation (`agents/multi-agent-pr-review.md`)",
+        "lines": 294,
+        "tags": [
+          "agents",
+          "multi",
+          "agent",
+          "pr",
+          "review",
+          "multi-agent",
+          "second-model",
+          "delegation"
+        ]
+      },
+      {
         "path": "agents/multi-model-council.md",
         "title": "🏛️ Multi-Provider Model Council & Iterative Review Loops (`agents/multi-model-council.md`)",
         "lines": 281,
@@ -408,13 +478,27 @@
       {
         "path": "agents/orchestrator.md",
         "title": "🎼 Autonomous Agent Orchestrator Skills (`agents/orchestrator.md`)",
-        "lines": 570,
+        "lines": 647,
         "tags": [
           "agents",
           "orchestrator",
           "autonomous",
           "agent",
           "skills"
+        ]
+      },
+      {
+        "path": "agents/parallel-agent-worktrees.md",
+        "title": "🌳 Parallel Agent Orchestration with Git Worktrees (`agents/parallel-agent-worktrees.md`)",
+        "lines": 252,
+        "tags": [
+          "agents",
+          "parallel",
+          "agent",
+          "worktrees",
+          "orchestration",
+          "git",
+          "parallel-agent-worktrees"
         ]
       },
       {
@@ -434,7 +518,7 @@
       {
         "path": "agents/ralph-reconciler-loop.md",
         "title": "🔁 The Ralph Loop & Non-Stop Reconciler Protocol (`agents/ralph-reconciler-loop.md`)",
-        "lines": 248,
+        "lines": 272,
         "tags": [
           "agents",
           "ralph",
@@ -505,7 +589,7 @@
       {
         "path": "agents/unified-agent-stacks.md",
         "title": "🧩 Unified AI Coding Agent Stacks & Harness Architecture (`unified-agent-stacks.md`)",
-        "lines": 167,
+        "lines": 169,
         "tags": [
           "agents",
           "unified",
@@ -561,7 +645,7 @@
       {
         "path": "workflows/code-review-standards.md",
         "title": "🔍 Senior Engineering Code Review Standards & PR Hygiene",
-        "lines": 463,
+        "lines": 481,
         "tags": [
           "workflows",
           "code",
@@ -570,6 +654,19 @@
           "engineering",
           "pr",
           "hygiene"
+        ]
+      },
+      {
+        "path": "workflows/context-engineering-prp.md",
+        "title": "📦 Context Engineering & PRP Packets (`workflows/context-engineering-prp.md`)",
+        "lines": 406,
+        "tags": [
+          "workflows",
+          "context",
+          "engineering",
+          "prp",
+          "packets",
+          "context-engineering-prp"
         ]
       },
       {
@@ -685,6 +782,33 @@
           "releases",
           "changelog",
           "governance"
+        ]
+      },
+      {
+        "path": "workflows/session-handoff.md",
+        "title": "🔁 Session Continuity & Handoff (`workflows/session-handoff.md`)",
+        "lines": 205,
+        "tags": [
+          "workflows",
+          "session",
+          "handoff",
+          "continuity",
+          "session-handoff"
+        ]
+      },
+      {
+        "path": "workflows/spec-driven-development.md",
+        "title": "📐 Spec-Driven Development: Specify → Clarify → Plan → Tasks → Analyze → Implement (`workflows/spec-driven-development.md`)",
+        "lines": 282,
+        "tags": [
+          "workflows",
+          "spec",
+          "driven",
+          "development",
+          "spec-driven",
+          "specify",
+          "clarify",
+          "plan"
         ]
       },
       {
@@ -1288,7 +1412,7 @@
       {
         "path": "sections/ai-ml/llm-integration.md",
         "title": "LLM Integration & AI-Powered Features",
-        "lines": 1192,
+        "lines": 1207,
         "tags": [
           "sections",
           "ai",
@@ -2201,6 +2325,21 @@
         ]
       },
       {
+        "path": "scaffolding/templates/agent-instructions-kit.md",
+        "title": "🧰 Agent-Ready Repository Kit (`scaffolding/templates/agent-instructions-kit.md`)",
+        "lines": 309,
+        "tags": [
+          "scaffolding",
+          "templates",
+          "agent",
+          "instructions",
+          "kit",
+          "agent-ready",
+          "repository",
+          "agent-instructions-kit"
+        ]
+      },
+      {
         "path": "scaffolding/templates/api-microservice.md",
         "title": "🔌 Production API Microservice Blueprint",
         "lines": 475,
@@ -2991,7 +3130,7 @@
     },
     {
       "path": "scripts/routes.json",
-      "lines": 116
+      "lines": 121
     },
     {
       "path": "scripts/test_devskill.py",

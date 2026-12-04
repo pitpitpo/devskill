@@ -290,6 +290,24 @@ Process rules for agent-authored PRs:
 
 ---
 
+### 5.1 Four Checks for Every Agent Diff, and the Multi-Agent Protocol
+
+For each agent-written diff, check:
+1. **Scope**: did it touch only what the task required?
+2. **Missing edge cases**: what is absent (empty, failure, concurrency, malformed input)?
+3. **Baked-in assumptions**: did it guess an API shape, config value or business rule?
+4. **Tests**: do they exercise the changed behavior, or restate the implementation?
+
+Run the code path yourself. When something is off, ask the agent to explain its reasoning before fixing it silently. The answer exposes the wrong assumption at its source.
+
+For a rigorous review, use [`../agents/multi-agent-pr-review.md`](../agents/multi-agent-pr-review.md):
+- seven review angles;
+- consistency obligations;
+- a skeptic per finding;
+- separate confidence and severity scores, reporting only confidence ≥75 at P0/P1;
+- policy read at the base SHA;
+- "not covered" never counted as "clean".
+
 ## 6. Security Review Prompts
 
 Use these as questions to ask of the diff. They are prompts for a reviewer's attention on T2/T3 changes and whenever the listed area is touched; they do not replace scanners (Section 8) or a threat model. Reference material: [`../security.md`](../security.md).

@@ -80,6 +80,7 @@ cd ../wt-feature-xyz && eval "$TEST_COMMAND"
 git worktree remove ../wt-feature-xyz
 ```
 Worktree isolation prevents cross-task merge collisions, preserves clean `git diff` baselines, and enables safe parallel execution (`pstack /swarm`, `Gas Town`).
+A worktree isolates *git state*, not the machine. For the full lifecycle (locking, expiry, per-turn checkpoints and rewind, merge/rebase hand-back, PR flow) see [`parallel-agent-worktrees.md`](parallel-agent-worktrees.md). For sandboxing when approvals are skipped, see [`agent-sandboxing-secret-redaction.md`](agent-sandboxing-secret-redaction.md).
 
 ### 4.3 Two-Stage Subagent Review (`R-248`)
 Never combine functional specification auditing and code-style nitpicking in a single review pass. Run two sequential, isolated reviewer passes:
@@ -134,6 +135,7 @@ Modern LLM runtimes achieve massive latency and cost reductions via prompt prefi
 ### 6.3 8-Phase Spec-Driven Development (`spec-kit`)
 For greenfield systems or complex cross-cutting epics, execute the full SDD chain:
 `Constitution (RULES.md) → Specify (Problem & Given-When-Then) → Clarify (/interrogate) → Plan (/architect) → Checklist (Edge Cases & Security) → Tasks (Atomic DAG) → Analyze (Consistency Audit) → Implement (TDD + Prove-It-Works)`.
+Templates, the clarification algorithm (at most 5 questions), EARS patterns and the read-only analyze pass are in [`../workflows/spec-driven-development.md`](../workflows/spec-driven-development.md). Execution packets (PRP) are in [`../workflows/context-engineering-prp.md`](../workflows/context-engineering-prp.md).
 
 ### 6.4 Diff-Centric Auditing
 Conversational agent summaries frequently omit subtle changes or overstate verification. Humans and orchestrators MUST audit ground truth exclusively from:

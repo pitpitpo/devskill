@@ -26,6 +26,19 @@
 - **Task Router**: [`scripts/route.py`](scripts/route.py) turns a task description plus the project's manifests into at most six guides with line counts. The validator fails when a guide under `frameworks/`, `languages/`, `sections/`, `pipelines/` or `workflows/` is unreachable from it. It matches keywords; it does not understand the task.
 - **282 Curated Engineering Rules**: [`RULES.md`](RULES.md) contains consecutive entries `R-001` through `R-282` across code quality, testing, security, architecture, agent workflows, and version verification. These are guidance and policy statements; they are not all mechanically enforced by this repository.
 - **Requirement Traceability & Agentic SDLC References**: [`agents/zero-missed-requirements.md`](agents/zero-missed-requirements.md), [`agents/agentic-sdlc-harness-architecture.md`](agents/agentic-sdlc-harness-architecture.md), and [`scripts/req-ledger.py`](scripts/req-ledger.py) provide ledger and architecture guidance. The ledger hashes requirement fields and records user-supplied command/evidence attestations; it cannot discover omitted requirements, execute the recorded commands, or independently prove that evidence is truthful. The larger harness controls described in the guides are reference designs, not included runtime infrastructure.
+- **Supervised Vibe-Coding Toolkit**: material from the ten repositories in KDnuggets' "10 GitHub Repositories to Master Vibe Coding", distilled with corrections into these guides:
+  - [`agents/agent-tool-selection.md`](agents/agent-tool-selection.md): choosing a tool class, autonomy levels, reviewing agent diffs, and a catalog of about 250 tools.
+  - [`workflows/context-engineering-prp.md`](workflows/context-engineering-prp.md): PRP packets, layered gates, and the discovery-to-build flow.
+  - [`workflows/spec-driven-development.md`](workflows/spec-driven-development.md): clarification, EARS and the analyze pass.
+  - [`workflows/session-handoff.md`](workflows/session-handoff.md): handing work between sessions.
+  - [`scaffolding/templates/agent-instructions-kit.md`](scaffolding/templates/agent-instructions-kit.md): `AGENTS.md`, `MEMORY.md`, adapters and permissions for a target project.
+  - [`agents/agent-config-portability.md`](agents/agent-config-portability.md): rule sync across assistants, memory bank, modes and gateways.
+  - [`agents/parallel-agent-worktrees.md`](agents/parallel-agent-worktrees.md): running agents in parallel worktrees.
+  - [`agents/agent-sandboxing-secret-redaction.md`](agents/agent-sandboxing-secret-redaction.md): sandboxing and secret redaction.
+  - [`agents/multi-agent-pr-review.md`](agents/multi-agent-pr-review.md): multi-agent PR review and second-model delegation.
+  - Self-oversight checkpoints in [`AGENT_PROTOCOLS.md`](AGENT_PROTOCOLS.md) §6.1.
+
+  Sources and licenses are listed in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 - **Multi-Surface Frontend References**: [`FRONTEND.md`](FRONTEND.md), [`sections/frontend/design-systems-ui-craft.md`](sections/frontend/design-systems-ui-craft.md), and framework guides covering Web (React, Next.js, Vue/Nuxt, SvelteKit, Angular, Astro, SolidJS, Tailwind CSS), Desktop (Tauri, Electron), Terminal UIs (Ratatui, Bubble Tea, Textual), and Mobile (Flutter, React Native/Expo, Android Kotlin/Compose, iOS SwiftUI).
 - **Software Engineering References (`sections/architecture-foundations/`)**: Curates design, distributed-systems reliability, and evolutionary-delivery principles in [`software-design-craft.md`](sections/architecture-foundations/software-design-craft.md), [`distributed-systems-reliability.md`](sections/architecture-foundations/distributed-systems-reliability.md), and [`evolutionary-delivery-architecture.md`](sections/architecture-foundations/evolutionary-delivery-architecture.md).
 - **Executable Guardrails & Self-Validation**:

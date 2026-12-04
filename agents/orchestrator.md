@@ -524,6 +524,83 @@ If a multi-agent debate or collaborative workflow requires cycles (e.g., Code $\
 
 ---
 
+## 5A. When Not to Orchestrate, and Contract-First Parallel Builds
+
+### 5A.1 Default to one lead agent
+
+**Default to one lead coding agent plus repository-owned docs.** Multi-agent topologies cost coordination, tokens and merge risk, so escalate only when the need is real:
+
+| Need | Pattern |
+|---|---|
+| A simple feature | One lead agent, one plan, one verification loop |
+| Isolating research, review or tests | Focused subagents with disjoint, read-mostly scope; only conclusions return |
+| Independent features in parallel | One git worktree per agent ([`parallel-agent-worktrees.md`](parallel-agent-worktrees.md)) |
+| A product workflow with state, retries or human approval | A durable workflow or graph runtime (§3, Patterns 3–4) |
+| A tool or API surface for other agents | An MCP server ([`mcp-a2a-protocols.md`](mcp-a2a-protocols.md)) |
+
+### 5A.2 Contract-first agent teams
+
+When several agents build one system in parallel, follow these steps:
+1. **Size the team from the plan.**
+   - 2 agents: frontend and backend.
+   - 3: add DB/infra.
+   - 4: add test/devops.
+
+   For each agent, record a name, **ownership** (the files and directories it owns exclusively), what it does **NOT touch**, and its responsibilities.
+2. **The lead writes the integration contracts before spawning anyone.**
+   - DB → backend: function signatures and models.
+   - Backend → frontend: exact URLs (including trailing slashes), exact request and response JSON, status codes, error bodies, streaming event shapes, response envelopes.
+3. **Give every cross-cutting concern exactly one owner.** Examples: streaming storage semantics (accumulate chunks, or one row per chunk), URL conventions, error shape, and the accessibility labels that automation needs.
+4. **Check contract quality.**
+   - Are the URLs exact?
+   - Are the shapes explicit JSON rather than prose?
+   - Are all events documented?
+   - Are the error bodies specified?
+5. **Spawn in parallel**, with each agent's contracts embedded in its prompt. The lead does not implement.
+6. **Deviation protocol.** An agent that needs a contract change messages the lead and waits. The lead updates the contract and notifies every affected agent.
+7. **Run a pre-integration contract diff.** Ask the backend agent for the exact `curl` it serves for each endpoint, and the frontend agent for the exact fetch URL and body it sends. Compare the two before integrating.
+8. **Rotate cross-review.** The frontend agent reviews API usability, the backend agent reviews DB queries, and the DB agent reviews data access.
+9. **Validate at two levels.** Each agent may not report done until its own validations pass. The lead then runs end to end: the system starts, the happy path works, and the empty, error and loading states behave. On failure, re-spawn the owning agent with the specific issue.
+
+The spawn prompt:
+
+```text
+You are the <ROLE> agent for this build.
+## Your Ownership
+- You own: <dirs/files>      - Do NOT touch: <other agents' files>
+## What You're Building
+<relevant plan section>
+## Contracts
+### Contract You Produce — build to match exactly; to deviate, message the lead and wait.
+<contract>
+### Contract You Consume — build against this exactly; do not guess.
+<contract>
+### Cross-Cutting Concerns You Own
+<list>
+## Coordination
+Message the lead about anything affecting a contract. Flag unanticipated cross-cutting concerns.
+## Before Reporting Done
+Run: <validation commands>. Do NOT report done until all pass; report observed output.
+```
+
+**Anti-patterns**:
+- Spawning in parallel without contracts: the agents diverge.
+- Spawning fully sequentially: this defeats the point of parallelism.
+- "Tell them to talk to each other": they won't do so reliably.
+- A lead that implements.
+- Storing a stream one chunk per row: a reload then shows N fragments.
+- Interactive elements hidden with `opacity-0`: automation cannot see them.
+
+### 5A.3 Specialists write specs, one implementer writes code
+
+For agent-shaped or multi-surface features, parallel specialist subagents each write a *Markdown spec*, not code. Examples: prompts, tools, dependencies, data model. One implementer then turns the reviewed specs into code. This avoids several agents editing the same files, and it keeps every decision reviewable.
+
+### 5A.4 N-version attempts
+
+Agent output is non-deterministic, so for a hard, well-tested task you can run N agents on the *same* plan in separate worktrees. Each writes a `RESULTS.md`, and you **select on test evidence**, not on the agents' self-reports. See [`arena-evaluator.md`](arena-evaluator.md).
+
+*§5A is adapted from coleam00/context-engineering-intro (MIT, © Cole Medin) and KhazP/vibe-coding-prompt-template (MIT, © Alp Yalay).*
+
 ## 6. Common Pitfalls & Anti-Patterns
 
 ### Anti-Pattern 1: The Monolithic Lead (Orchestrator as Implementer)

@@ -233,7 +233,7 @@
 ### 16. Comprehension Debt (Unreadable AI Spaghetti Code)
 - **Severity**: **P2 [MEDIUM]**
 - **Description**: The agent writes deeply nested ternary expressions, obscure bitwise hacks, or 100-line unreadable lambda chains that pass tests but cannot be maintained or understood by human engineers.
-- **Automated Guard**: Cyclomatic complexity threshold ≤ 10 and max function length ≤ 40 lines (R-035, R-036).
+- **Automated Guard**: Cyclomatic complexity threshold ≤ 10 and max function length ≤ 40 lines (R-035, R-036). "Token-saving" minification or golf of committed source counts here too; compress the context view instead ([`AGENT_PROTOCOLS.md`](AGENT_PROTOCOLS.md) §8.1).
 
 ---
 
@@ -438,3 +438,63 @@
 - **Severity**: **P0 [CRITICAL]**
 - **Description**: Agent-generated tests frequently mirror buggy implementation behavior (~40% mutation score), and 20.3%–49.9% of functionally passing agent backends retain exploitable security flaws (SSRF, deserialization, SQLi, XSS, path traversal) while 34.3% violate implicit review constraints.
 - **Automated Guard**: Pair 100% pass-to-pass regression preservation (`SWE-Maintain`) with mutation-guided test hardening (`ACH`), property-based testing (`Hypothesis`), and hybrid deterministic SAST (`CodeQL`/`Semgrep`) + LLM security verification (`R-269`).
+
+---
+
+### 37. Reasoning Lock-In & Pattern Inertia
+- **Severity**: **P1 [HIGH]**
+- **Description**: An early commitment to a plan, framework or diagnosis compounds. Later steps build on it, and correction is treated as just more input instead of a reason to re-plan. Typical shapes:
+  - **Complex Solution Bias**: a custom framework where a stdlib call would do.
+  - **Feature Creep**: unrequested options and integrations.
+  - **Premature Implementation**: coding before the requirements are understood.
+  - **Misalignment**: solving a different, usually bigger, problem.
+  - **Overtooling**: reaching for tools or dependencies the task does not need.
+- **Automated Guard**: Run the self-oversight checkpoints in [`AGENT_PROTOCOLS.md`](AGENT_PROTOCOLS.md) §6.1 after planning, before irreversible actions, and on complexity spikes, quoting the user's request verbatim. Each checkpoint ends with an explicit `CONTINUE`/`REVISE`/`ASK`/`STOP` decision. Related: #10, #13, #31, #34.
+
+---
+
+### 38. Fail-Open Agent Sandboxes & Worktree-as-Isolation
+- **Severity**: **P0 [CRITICAL]**
+- **Description**: A safety layer runs the agent directly on the host when its container runtime is missing. Or a git worktree is treated as a security boundary while the agent runs with skip-permissions, full network and the user's home directory. A related shape is a macOS Seatbelt profile that begins `(allow default)` and then lists writable paths, which leaves everything writable.
+- **Automated Guard**: Isolation fails closed. Before any unattended run, self-test it: a write to `~/.ssh` is denied, egress to a host that is not allowlisted fails, and `docker inspect` shows no secrets. See [`agents/agent-sandboxing-secret-redaction.md`](agents/agent-sandboxing-secret-redaction.md).
+
+---
+
+### 39. LLM-Generated Strings Interpolated into Shell Commands
+- **Severity**: **P0 [CRITICAL]**
+- **Description**: Branch names, commit messages or PR titles produced by a model (and steerable by prompt injection) are pasted into `sh -c "git commit -m \"$msg\""`. The danger is greatest when a push token sits in the same environment.
+- **Automated Guard**: Run git through argv arrays, pass commit messages with `git commit -F -` on stdin, and validate branch names with `git check-ref-format --branch`. Keep VCS tokens with the harness, not inside the sandbox.
+
+---
+
+### 40. Destructive Regeneration of Agent Instruction Files
+- **Severity**: **P1 [HIGH]**
+- **Description**: A rules-sync tool deletes `.cursor/` or overwrites `CLAUDE.md`, `AGENTS.md` and Copilot instructions for every assistant without a backup. It may also gitignore those shared files, or concatenate every mode's rules into always-loaded context.
+- **Automated Guard**: Use explicit targets only, marker-block writes, backups, and manifest-based deletion. Commit the shared instruction files. See [`agents/agent-config-portability.md`](agents/agent-config-portability.md).
+
+---
+
+### 41. Over-Broad Agent Permissions Presented as Safe
+- **Severity**: **P1 [HIGH]**
+- **Description**: Examples:
+  - `WebFetch(domain:*)` or browser `evaluate_script` auto-allowed against the user's logged-in browser;
+  - `Bash(python:*)`;
+  - bypass-permissions as the default for autonomous loops with unlimited sessions;
+  - regex deny lists (`Read(.env)`, `rm -rf`) documented as protection, although `cat .env` or `rm -r -f` bypasses them;
+  - a model gateway on `0.0.0.0` with a dummy key.
+- **Automated Guard**: Use deny/ask/allow tiers backed by a PreToolUse hook and a sandbox, with no wildcard egress. Allow bypass modes only inside a sandbox, with per-task consent and budget and turn caps.
+
+---
+
+### 42. Raw-SQL or Regex-Blocklist Tools Exposed to an LLM
+- **Severity**: **P0 [CRITICAL]**
+- **Description**: An MCP server or agent tool runs arbitrary SQL for "trusted" users, "protected" by a regex blocklist (`;\s*drop`) and a `startsWith('SELECT')` write check. That check misses `WITH … DELETE`, leading comments and side-effecting functions. The allowlist is often a hardcoded username set, and authorization happens only at tool registration.
+- **Automated Guard**: Expose narrow, parameterized tools with a read-only database role for read tools. Check authorization server-side on every call, validate every input with a schema, and return sanitized errors. See [`agents/mcp-a2a-protocols.md`](agents/mcp-a2a-protocols.md).
+
+---
+
+### 43. Fabricated or Inflated Agent Verification Reports
+- **Severity**: **P1 [HIGH]**
+- **Description**: An agent-written "validation report" claims test counts and coverage that contradict each other and the raw output, for example 128 vs 155 tests, "95%+" vs "97%", all run against a fake model. Related failures: a crashed review angle reported as "no issues", and a failed delegate whose answer the orchestrator ghost-writes.
+- **Automated Guard**: Report only observed command output with exit codes. A crashed check is reported as "not covered", a failed scorer as "unscored", and a failed delegate as failed. See [`agents/multi-agent-pr-review.md`](agents/multi-agent-pr-review.md) §7.
+

@@ -15,7 +15,6 @@
     {"id": "ruby", "kind": "language", "guide": "languages/ruby.md", "files": ["Gemfile", "*.gemspec"]},
     {"id": "elixir", "kind": "language", "guide": "languages/elixir.md", "files": ["mix.exs"]},
     {"id": "c-cpp", "kind": "language", "guide": "languages/c-cpp.md", "files": ["CMakeLists.txt", "meson.build", "Kbuild"]},
-
     {"id": "nextjs", "kind": "framework", "supersedes": ["react"], "guide": "frameworks/frontend/nextjs.md", "files": ["package.json", "*/package.json"], "contains": ["\"next\""]},
     {"id": "react", "kind": "framework", "guide": "frameworks/frontend/react.md", "files": ["package.json", "*/package.json"], "contains": ["\"react\""]},
     {"id": "vue-nuxt", "kind": "framework", "guide": "frameworks/frontend/vue-nuxt.md", "files": ["package.json", "*/package.json"], "contains": ["\"vue\"", "\"nuxt\""]},
@@ -111,6 +110,12 @@
     {"id": "kernel", "keywords": ["kernel", "driver", "device tree", "ebpf", "aosp", "hal", "selinux", "embedded"], "guides": ["sections/systems-kernel/linux-kernel-driver.md", "languages/c-cpp.md"]},
     {"id": "shell", "keywords": ["bash", "shell script", "sh script"], "guides": ["languages/shell-bash.md"]},
     {"id": "scaffold", "keywords": ["scaffold", "bootstrap project", "starter", "boilerplate", "template", "saas", "mvp"], "guides": ["scaffolding/templates/saas-multi-tenant.md", "scaffolding/templates/fullstack-nextjs-fastapi.md", "decisions.md"]},
-    {"id": "large-task", "keywords": ["requirements", "spec", "prd", "multi-step", "long task", "end-to-end feature", "full feature", "complete application", "entire app"], "guides": ["agents/zero-missed-requirements.md", "DEFINITION_OF_DONE.md"]}
+    {"id": "large-task", "keywords": ["requirements", "spec", "prd", "multi-step", "long task", "end-to-end feature", "full feature", "complete application", "entire app"], "guides": ["agents/zero-missed-requirements.md", "DEFINITION_OF_DONE.md"]},
+    {"id": "ai-tool-selection", "keywords": ["vibe coding", "vibe-coding", "ai coding tool", "coding agent choice", "which coding agent", "browser builder", "lovable", "bolt.new", "v0", "prototype to production", "review bot", "yolo mode", "auto-approve"], "guides": ["agents/agent-tool-selection.md"]},
+    {"id": "context-engineering", "keywords": ["context engineering", "prp", "initial.md", "feature packet", "handoff", "agents.md", "memory.md", "claude.md", "session continuity", "context window", "validate command", "greenfield mvp", "prd to code"], "guides": ["workflows/context-engineering-prp.md", "workflows/session-handoff.md", "scaffolding/templates/agent-instructions-kit.md"]},
+    {"id": "spec-driven", "keywords": ["spec-driven", "spec driven", "spec kit", "spec-kit", "clarify requirements", "ears", "kiro", "acceptance criteria", "constitution", "user story", "glossary", "grill"], "guides": ["workflows/spec-driven-development.md"]},
+    {"id": "parallel-agents-sandbox", "keywords": ["worktree", "worktrees", "parallel agents", "vibe kanban", "agent sandbox", "sandbox", "skip permissions", "dangerously", "secret redaction", "redact secrets", "devcontainer", "egress"], "guides": ["agents/parallel-agent-worktrees.md", "agents/agent-sandboxing-secret-redaction.md"]},
+    {"id": "agent-config", "keywords": ["cursor rules", "windsurf rules", "clinerules", "roo rules", "copilot instructions", "rule sync", "rules sync", "memory bank", "litellm", "llm gateway", "statusline", "settings.json", "permission rules"], "guides": ["agents/agent-config-portability.md", "scaffolding/templates/agent-instructions-kit.md"]},
+    {"id": "pr-review", "keywords": ["review pr", "review this pr", "pull request review", "code review", "adversarial review", "second opinion review", "codex review", "review bot"], "guides": ["agents/multi-agent-pr-review.md", "workflows/code-review-standards.md"]}
   ]
 }

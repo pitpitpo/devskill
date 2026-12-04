@@ -202,6 +202,23 @@ export async function handleGetInvoiceTool(
 
 ---
 
+### 4.1 MCP Install Hygiene and Multi-Client Configuration
+
+- **Pin versions.** Do not run `npx …@latest`/`uvx …@latest` from agent configs; an unpinned package executes whatever was published last.
+- **Prefer vendor-maintained servers** over archived reference servers. Several community lists still point at `modelcontextprotocol/servers-archived` packages.
+- **Keep secrets out of argv.** For example, `--api-key=sk_live_…` lands in the process list and shell history. Use env injection or a secret store, restricted keys, and the narrowest flags (`--read-only`, an allow-listed directory, a minimal `--tools` set rather than `--tools=all`).
+- **Prefer streamable HTTP** over the legacy SSE transport for remote servers.
+- **A specification is not evidence of client support.** Before claiming compatibility, record the client and version, SDK and version, protocol revision, transport, auth flow, scenario tested, date, result and evidence path.
+- **One canonical server map, translated per client.** Config shapes differ:
+  - Some clients want `httpUrl` plus an `Accept: application/json, text/event-stream` header.
+  - Some use `type: local|remote` with a command array.
+  - Some support only stdio.
+
+  Write per-project configs where the client supports them instead of mutating global home-directory configs. See [`parallel-agent-worktrees.md`](parallel-agent-worktrees.md) §4.10.
+- **Scope tools by context and fail closed.** A server started inside a workspace defaults its tool arguments to that workspace and refuses to start an orchestrator-scoped mode without one.
+- **Localhost HTTP servers** must check `Host` and `Origin` to block DNS rebinding ([`parallel-agent-worktrees.md`](parallel-agent-worktrees.md) §4.11).
+- **Raw SQL tools are an anti-pattern**: see `MISTAKES.md` #42.
+
 ## 5. Common Anti-Patterns
 
 - **Token Passthrough Anti-Pattern**: Forwarding a user's broad session JWT directly from an MCP server to an upstream API without token exchange and RFC 8707 audience scoping.

@@ -214,6 +214,30 @@ exit 1
 
 ---
 
+### 4.3 Agent-Native Loop via a Stop Hook, and a Stateless Executor Prompt
+
+A Stop hook can keep a single agent session looping:
+1. If no loop-state file exists (for example `.claude/loop.local.md`), allow the stop.
+2. Parse `iteration` and `max_iterations` from the file. If it is corrupt, or the iteration cap is reached, allow the stop.
+3. **Allow the stop only when an external check passes**: the test or CI-gate command exits 0, *and* no unchecked task remains in the task list.
+4. Otherwise, increment the iteration atomically (write a temp file, then `mv`) and block the stop, re-feeding the executor prompt.
+
+Never accept a self-declared completion token (such as `<promise>DONE</promise>`) as proof by itself, because the model can emit it just to escape. Never parse internal transcript files; use the documented hook input. Cap budget and turns per session, cap the number of sessions, and run inside a sandbox ([`agent-sandboxing-secret-redaction.md`](agent-sandboxing-secret-redaction.md)). Bypass-permissions combined with unlimited sessions is not acceptable.
+
+The executor prompt for each stateless session (adapted from feiskyer/claude-code-settings, MIT):
+
+```text
+You are continuing a multi-session task. You have NO memory of previous sessions; your state is the files below.
+1. Orient: read task_list.md and progress.md, list files, read `git log -10`, run the build and tests.
+2. Verify previous work: if anything is broken, fix it first. If a task marked [x] is actually broken, unmark it.
+3. Pick the first unchecked task. If it is blocked, append "(blocked: reason)" and move on.
+4. Implement it, run the checks, and commit.
+5. Update tracking: in task_list.md change ONLY the checkbox (never delete, reorder or reword tasks);
+   append to progress.md: "## Session N — date / Accomplished / Issues / Next / Status M/T".
+6. End the session when context is filling up, the next task needs review, or a decision is needed.
+Never leave half-finished work marked done.
+```
+
 ## 5. Security & Performance Considerations
 
 | Dimension | Risk / Vulnerability | Ralph Loop Protocol Mitigation |
