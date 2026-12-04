@@ -10,17 +10,17 @@
 
 ## 1. How to Use This Matrix
 
-> **Shortcut**: for product work, `python3 scripts/route.py --project <target> "<task>"` returns a short reading list without reading this file. Use this matrix for invariants, prohibited actions and agent-process archetypes.
+> **Shortcut**: `python3 scripts/read-receipt.py manifest --tier task --project <target> "<task>"` prints the core tier plus every routed guide. Every listed file is mandatory reading ([`START_HERE.md`](START_HERE.md)). Use this matrix for invariants, prohibited actions and agent-process archetypes, and read your archetype's whole list.
 
 When an autonomous agent receives an engineering instruction:
 1. **Choose a primary task archetype** from the 34 categories below, based on the main behavior or surface being changed.
-2. **Read its prescribed files** in order, and apply the relevant invariants.
+2. **Read its prescribed files** in order, each in full to its `devskill:eof` marker, after the core tier in [`START_HERE.md`](START_HERE.md), and apply the relevant invariants.
 3. **Run relevant verification commands** and report the observed results; use the final evidence format required by the consuming project.
 
 ### Classification and Fallback Guidance
 
 - If a task contains separable workstreams, split them and route each workstream independently.
-- For coupled work, choose one primary archetype and at most one secondary archetype. Deduplicate their reading lists; if safety-critical work requires more than five distinct guides, read them and state why rather than omit a required safeguard to meet a context budget.
+- For coupled work, choose one primary archetype and at most one secondary archetype. Deduplicate their reading lists and read every file on them in full (R-283, [`START_HERE.md`](START_HERE.md)); never omit a required guide to meet a context budget.
 - If two plausible archetypes imply materially different security, data-integrity, or verification requirements, state the ambiguity and ask for clarification before making the affected change. Otherwise, choose the closest fit and record the assumption.
 - If no archetype fits, label the task **no-fit** instead of forcing a match. Use the relevant universal rules, security guidance when applicable, target language/framework documentation, and the project's tests; state the missing specialized guidance and define a task-specific verification plan.
 - These steps make routing more auditable, not deterministic: the agent or user still chooses the archetype.
@@ -508,3 +508,5 @@ If two guides or rules appear to conflict in a specific context:
 2. **Standard Library Over Third-Party**: When functionality exists natively in the target runtime (e.g., Node.js `crypto.timingSafeEqual` or Go `net/http`), prefer native implementation over adding an unverified micro-package.
 3. **Explicit Typing Over Implicit Inference**: When type inference produces `unknown` or loose types, provide explicit schema parsing.
 4. **Escalation**: If a genuine contradiction between project constraints is detected, invoke the **3-Strike Escalation Protocol** in [`AGENT_PROTOCOLS.md`](AGENT_PROTOCOLS.md) Section 7.
+
+<!-- devskill:eof path=ROUTING.md read-check=cea779 -->

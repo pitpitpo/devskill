@@ -595,3 +595,5 @@ Even with multi-argument `system`, an argument beginning with `-` can be interpr
 - [ ] If a type checker is adopted, `steep check` or `srb tc` runs in CI; if not, that decision is recorded.
 - [ ] The test suite runs in random order with real network access blocked, and uses verifying doubles for collaborators.
 - [ ] Gems: `required_ruby_version` set, explicit `files`, `rubygems_mfa_required` metadata, CI matrix covers all supported Ruby versions.
+
+<!-- devskill:eof path=languages/ruby.md read-check=a275d8 -->

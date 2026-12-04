@@ -558,3 +558,5 @@ Operating rules:
 - [ ] Each large migration has a count-to-zero metric, a CI ratchet, an owner, and a tracked plan for the tail and for deleting the old path.
 - [ ] Any rewrite has an ADR addressing the §10 questions, a comparison harness, cohort cutover and a kill criterion.
 - [ ] Feature and fix PRs contain no unrelated refactoring, reformatting or dependency bumps; observed debt is recorded instead.
+
+<!-- devskill:eof path=workflows/tech-debt-refactoring.md read-check=154345 -->

@@ -1046,3 +1046,5 @@ CMD ["node", "dist/main.js"]
 - [ ] **Microservices Ack Protocol**: Message consumers explicitly call `channel.ack()` and route failed payloads to dead-letter queues.
 - [ ] **Graceful Shutdown**: `app.enableShutdownHooks()` registered in bootstrap to ensure clean teardown of socket and database pools.
 - [ ] **Container Security**: Multi-stage Docker build producing an unprivileged runtime container (`USER nestuser`).
+
+<!-- devskill:eof path=frameworks/backend/nestjs.md read-check=d71f7d -->

@@ -609,3 +609,5 @@ Before merging any flag-gated code, verify:
 - [OpenFeature Specification](https://openfeature.dev/specification/)
 - [Martin Fowler — Feature Toggles](https://martinfowler.com/articles/feature-toggles.html)
 - Cross-reference: `../pipelines/gitlab-ci.md` for integrating flag-based deployment gates into CI/CD pipelines
+
+<!-- devskill:eof path=workflows/feature-flags.md read-check=8f4c80 -->

@@ -1205,3 +1205,5 @@ Modern production AI features have moved beyond single-turn chat completions to 
 - [OpenTelemetry GenAI Semantic Conventions](https://opentelemetry.io/docs/specs/semconv/gen-ai/)
 - [OWASP Top 10 for LLM & Agentic Applications](https://genai.owasp.org/)
 - [pgvector Documentation](https://github.com/pgvector/pgvector)
+
+<!-- devskill:eof path=sections/ai-ml/llm-integration.md read-check=108cef -->

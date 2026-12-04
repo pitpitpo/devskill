@@ -2,18 +2,19 @@
 
 > **Integration Scope**: Claude Code CLI, Claude Code IDE Extensions, Claude Desktop, and Anthropic Developer Tooling  
 > **Universal Sibling Standard**: [`AGENTS.md`](AGENTS.md)  
-> **Task-relevant references (not a blanket preload)**:
-> - [`SKILL.md`](SKILL.md) — standalone core; begin here and load only relevant details.
+> **🛑 Mandatory first read: [`START_HERE.md`](START_HERE.md)** — read the core tier and every routed guide in full, to each `devskill:eof` marker, and report the reading receipt.
+> **References**:
+> - [`SKILL.md`](SKILL.md) — core rules and routing; part of the mandatory core tier.
 > - [`BOOTSTRAP.md`](BOOTSTRAP.md) — use only for URL-only source access and revision pinning.
 > - [`AGENT_PROTOCOLS.md`](AGENT_PROTOCOLS.md) — consult for operating boundaries or reporting detail not covered by the core.
-> - [`RULES.md`](RULES.md) and [`ROUTING.md`](ROUTING.md) — use only the sections and reading lists needed for the task.
+> - [`RULES.md`](RULES.md) (core tier, read in full) and [`ROUTING.md`](ROUTING.md) (read the chosen archetype's whole reading list).
 > - [`agents/software-factory.md`](agents/software-factory.md) — use only for software-factory work.
 
 ---
 
 ## 1. Core Operating Principles
 
-When Claude Code operates in a repository governed by DevSkill, it MUST follow [`SKILL.md`](SKILL.md) and the target repository's instructions, then consult relevant sections of [`AGENT_PROTOCOLS.md`](AGENT_PROTOCOLS.md), [`RULES.md`](RULES.md), and [`ROUTING.md`](ROUTING.md) as needed:
+When Claude Code operates in a repository governed by DevSkill, it MUST first complete the reading protocol in [`START_HERE.md`](START_HERE.md) (core tier plus every routed guide, each read to its last line), then follow [`SKILL.md`](SKILL.md), [`AGENT_PROTOCOLS.md`](AGENT_PROTOCOLS.md), [`RULES.md`](RULES.md), [`ROUTING.md`](ROUTING.md) and the target repository's instructions:
 
 1. **Anti-Hallucination, Evergreen Truth & Dynamic Version Verification (R-003, R-006, R-281, R-282)**:
    - Verify every library API, package name, and schema by reading local manifests/lockfiles or installed definitions before writing code.
@@ -157,3 +158,5 @@ Before generating the final delivery report, execute the full project verificati
 - **Run Unit Tests**: `npm test` / `pytest -v tests/unit/` / `go test -race ./...`
 - **Run DevSkill Integrity Audit**: `python3 scripts/validate-skill.py && python3 -m unittest discover -s scripts -p "test_*.py" -v`
 - **One-Step Quality Gate**: `./scripts/ci-gate.sh`
+
+<!-- devskill:eof path=CLAUDE.md read-check=4565e7 -->

@@ -66,3 +66,5 @@ This directory houses evergreen, end-to-end engineering domains that span across
   - [`unit-testing-test-design.md`](testing-qa/unit-testing-test-design.md): Test design and idioms.
   - [`performance-load-testing.md`](testing-qa/performance-load-testing.md): Workload models, percentiles, capacity.
   - [`property-mutation-fuzz-testing.md`](testing-qa/property-mutation-fuzz-testing.md): Laws, mutants, fuzzers.
+
+<!-- devskill:eof path=sections/README.md read-check=60f0c2 -->

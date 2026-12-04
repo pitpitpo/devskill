@@ -177,3 +177,5 @@ test.describe('Regression Guard: Modal Dismissal & Focus Trapping', () => {
 - [ ] Horizontal layout verified free of horizontal scrollbars or clipped interactive touch targets.
 - [ ] All bugs or visual regressions surfaced during dogfooding are codified into permanent Playwright regression specs.
 - [ ] Final visual screenshot artifacts saved to disk and linked in the pull request review summary.
+
+<!-- devskill:eof path=agents/browser-qa-dogfooding.md read-check=bd363d -->

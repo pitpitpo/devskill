@@ -645,3 +645,5 @@ Before marking an orchestrated multi-agent task complete, the orchestrator MUST 
 ---
 
 *See also*: [`./poteto-discipline.md`](./poteto-discipline.md) for minimal surgical diffs, [`./arena-evaluator.md`](./arena-evaluator.md) for multi-agent trade-off scoring, and [`../ROUTING.md`](../ROUTING.md) for task routing matrices.
+
+<!-- devskill:eof path=agents/orchestrator.md read-check=62b6e5 -->

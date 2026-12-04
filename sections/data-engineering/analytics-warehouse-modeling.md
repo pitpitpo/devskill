@@ -636,3 +636,5 @@ Know the billing model before optimizing, because the levers differ:
 - [ ] Events carry `message_id`, anonymous and identified ids, and client/server timestamps; revenue-critical events are emitted server-side.
 - [ ] PII columns are classified and masked by default; consumers have no access to raw/staging; audit logging is on.
 - [ ] Cost guardrails (query limits, budget alerts, auto-suspend or equivalent) are configured, and cost is attributable per team or model.
+
+<!-- devskill:eof path=sections/data-engineering/analytics-warehouse-modeling.md read-check=736871 -->

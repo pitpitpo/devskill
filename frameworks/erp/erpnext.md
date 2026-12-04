@@ -579,3 +579,5 @@ Calling `frappe.db.commit()` inside tight loops creates disk I/O thrashing and l
 ---
 
 *See also*: [`./odoo.md`](./odoo.md) for Odoo comparisons, and [`../../sections/erp-enterprise/inventory-supply-chain.md`](../../sections/erp-enterprise/inventory-supply-chain.md) for stock ledger calculation engines.
+
+<!-- devskill:eof path=frameworks/erp/erpnext.md read-check=366280 -->

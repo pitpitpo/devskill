@@ -10,8 +10,9 @@ ROUTING.md end to end:
      matching framework and language guides.
   2. Topic matching: matches whole words and phrases in the task description
      against the curated topic table in scripts/routes.json.
-  3. Budgeting: prints at most --max-guides guides, best matches first, with line
-     counts so the caller can see the context cost before reading anything.
+  3. Ranking: prints the best --max-guides guides first, with line counts, and lists
+     the remaining matches as "also matched". Every listed guide is mandatory reading
+     under START_HERE.md; scripts/read-receipt.py builds the full manifest.
 
 Usage:
   python3 scripts/route.py "add avatar upload to the profile page"
@@ -279,7 +280,7 @@ def render_text(
         ]
         return "\n".join(lines)
     total = 0
-    lines.append("Read these, in order (paths are relative to the DevSkill root):")
+    lines.append("Read every one of these in full, in order (paths are relative to the DevSkill root):")
     for index, item in enumerate(selected, start=1):
         count = line_count(item.path)
         total += count or 0
@@ -289,16 +290,18 @@ def render_text(
             lines.append(f"       - {reason}")
         spans = [f"{s['start']}-{s['end']}" for s in key_sections(item.path)]
         if spans and (count or 0) > LONG_GUIDE_LINES:
-            lines.append(f"       start with lines {', '.join(spans)} (rules, decisions, pitfalls, checklist)")
+            lines.append(f"       re-check lines {', '.join(spans)} before done (rules, decisions, pitfalls, checklist)")
     lines += ["", f"Total: {total} lines across {len(selected)} guide(s)."]
     if overflow:
         names = ", ".join(item.path for item in overflow[:8])
-        lines.append(f"Also matched, cut by --max-guides: {names}")
+        lines.append(f"Also matched (also required reading): {names}")
     lines += [
         "",
-        f"Core rules live in {', '.join(baseline)}. For security-, data-, or money-sensitive work,",
-        "also read the relevant sections of RULES.md and security.md.",
-        "Matching is by keyword and manifest; skip a guide that is plainly irrelevant.",
+        "Before these, read the core tier in full (START_HERE.md lists it; core: "
+        + ", ".join(baseline) + ", AGENT_PROTOCOLS.md, MISTAKES.md, RULES.md, security.md, DEFINITION_OF_DONE.md).",
+        "Read each file to its devskill:eof marker and record READ <path> <code>.",
+        "Matching is by keyword and manifest: a plainly irrelevant guide may be skipped only with",
+        "a receipt line SKIPPED <path> <reason>. Full list: scripts/read-receipt.py manifest --tier task.",
     ]
     return "\n".join(lines)
 

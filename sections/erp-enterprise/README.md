@@ -33,3 +33,5 @@ Regardless of whether an organization deploys Odoo, ERPNext, or custom microserv
    Monetary calculations must use fixed-point arithmetic (`Decimal`) with explicit rounding modes (`ROUND_HALF_UP` or `ROUND_HALF_EVEN`). Roundoff pennies must be allocated to an explicit Roundoff Expense/Income account.
 4. **Non-Negative Perpetual Inventory**:
    Inventory quantities in physical warehouses cannot drop below zero in physical reality. Stock consumption transactions must acquire row-level locks (`SELECT FOR UPDATE`) on bin balances to prevent race conditions.
+
+<!-- devskill:eof path=sections/erp-enterprise/README.md read-check=9b65b1 -->

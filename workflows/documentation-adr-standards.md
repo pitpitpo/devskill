@@ -601,3 +601,5 @@ Constraints on agents:
 - [ ] Diagrams have text sources in the repository.
 - [ ] Every doc has an owner; a scheduled staleness audit runs and its findings are triaged.
 - [ ] Agent-produced PRs state what was verified and what was not, and add no unrequested documentation files.
+
+<!-- devskill:eof path=workflows/documentation-adr-standards.md read-check=f59f34 -->

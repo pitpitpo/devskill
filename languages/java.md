@@ -731,3 +731,5 @@ Before merging any Java PR, verify:
 ---
 
 *Cross-references: [`../RULES.md`](../RULES.md) (R-033 Strict Typing, R-039 Immutability, R-043 Nullability, R-047 Domain Exceptions), [`../security.md`](../security.md), [`../sections/testing-qa/test-pyramid.md`](../sections/testing-qa/test-pyramid.md), [`../sections/devops-infrastructure/docker-containers.md`](../sections/devops-infrastructure/docker-containers.md)*
+
+<!-- devskill:eof path=languages/java.md read-check=727c8c -->

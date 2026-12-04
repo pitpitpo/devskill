@@ -195,3 +195,5 @@ Before closing any defect triage task:
 - [ ] **Green Phase Proven**: Documented CLI execution showing reproduction test passes with exit code 0.
 - [ ] **Full Suite Regression Pass**: All existing unit, integration, and E2E tests pass cleanly.
 - [ ] **Permanence**: Reproduction test is checked into version control under appropriate test directory.
+
+<!-- devskill:eof path=agents/tdd-reproduction.md read-check=27a59e -->

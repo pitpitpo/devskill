@@ -479,3 +479,5 @@ Code-owner routing example (paths and team handles are illustrative and written 
 - [ ] Security prompts were applied to every touched area in Section 6; T3 changes include negative tests per trust boundary.
 - [ ] First review response arrived within the team's turnaround norm; stalled threads were moved to a synchronous discussion and the outcome recorded.
 - [ ] Recurring review comments from this PR were turned into a lint rule, template item, or check where possible.
+
+<!-- devskill:eof path=workflows/code-review-standards.md read-check=917e03 -->

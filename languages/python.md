@@ -830,3 +830,5 @@ Before shipping Python code to production, execute this automated verification s
 - [ ] **Constant-Time Crypto**: All token and secret verifications utilize `secrets.compare_digest()`.
 - [ ] **Subprocess Safety**: No `shell=True` invocations; arguments passed as structured sequence arrays.
 - [ ] **Hermetic Dependency Pinning**: `uv.lock` is up-to-date and checked into Git; no unpinned runtime dependencies.
+
+<!-- devskill:eof path=languages/python.md read-check=0f53fc -->

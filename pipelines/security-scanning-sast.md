@@ -546,3 +546,5 @@ Practices: scan the resolved dependency tree from lockfiles (a permissive direct
 - [ ] License policy is defined by the responsible function and enforced from lockfiles in CI.
 - [ ] Dependencies are kept up to date via automated Renovate or Dependabot PRs.
 - [ ] No scan step uses `continue-on-error` without a compensating blocking control.
+
+<!-- devskill:eof path=pipelines/security-scanning-sast.md read-check=aa8be0 -->

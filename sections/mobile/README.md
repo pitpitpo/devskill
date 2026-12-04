@@ -15,3 +15,5 @@ Framework guides: [React Native / Expo](../../frameworks/mobile/react-native-exp
 2. **The network is optional and the process can die at any moment.** Persist intent before acting on it.
 3. **The device belongs to the user.** Treat the binary and local storage as readable; enforce authorization on the server.
 4. **Background execution is a request, not a guarantee.**
+
+<!-- devskill:eof path=sections/mobile/README.md read-check=92bfd9 -->

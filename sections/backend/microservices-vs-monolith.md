@@ -713,3 +713,5 @@ Before committing to an architecture decision, verify:
 - Chris Richardson, *Microservices Patterns* (Manning, 2018)
 - Martin Fowler, "MonolithFirst" — https://martinfowler.com/bliki/MonolithFirst.html
 - Kamil Grzybek, "Modular Monolith with DDD" — https://github.com/kgrzybek/modular-monolith-with-ddd
+
+<!-- devskill:eof path=sections/backend/microservices-vs-monolith.md read-check=536487 -->

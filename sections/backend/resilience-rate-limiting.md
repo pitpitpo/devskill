@@ -891,3 +891,5 @@ Run experiments with a written hypothesis ("if the recommendations service adds 
 - [ ] `SIGTERM` triggers readiness failure, a propagation delay, bounded draining of in-flight requests and long-lived connections, pool closure, and exit `0`, all within the termination grace period; a rolling restart under load produces zero failed requests.
 - [ ] Fault-injection tests (latency, resets, blackholes, dependency outage) and an overload test run regularly, each with a stated hypothesis and recorded outcome.
 - [ ] Metrics and alerts exist for timeouts, retries, budget exhaustion, breaker state, shed requests, rate-limited requests, and fallbacks served, with bounded label cardinality.
+
+<!-- devskill:eof path=sections/backend/resilience-rate-limiting.md read-check=d389a8 -->

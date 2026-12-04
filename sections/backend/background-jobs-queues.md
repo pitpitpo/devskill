@@ -222,3 +222,5 @@ spec:
 - [ ] Queue depth, active processing latency, and failure rates are exposed via OpenTelemetry/Prometheus metrics.
 - [ ] Autoscaling (KEDA or HPA) is configured based on queue depth rather than raw CPU/memory.
 - [ ] Job payloads contain only scalar identifiers and lightweight primitives, never large binary blobs.
+
+<!-- devskill:eof path=sections/backend/background-jobs-queues.md read-check=1e9fde -->

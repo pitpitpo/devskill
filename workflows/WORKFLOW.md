@@ -255,3 +255,5 @@ When a bug, test failure, or unexpected behavior is detected, engineers and agen
 - If the bug represents a recurring failure pattern or AI agent blind spot:
   - Add an entry to [`MISTAKES.md`](../MISTAKES.md) detailing the pattern name, description, example, and automated guard.
   - If appropriate, add a static analysis rule (ESLint rule, Semgrep rule, or pre-commit regex) to prevent the pattern from ever returning.
+
+<!-- devskill:eof path=workflows/WORKFLOW.md read-check=d21720 -->

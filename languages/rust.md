@@ -1061,3 +1061,5 @@ pub struct User {
 - [Serde Documentation](https://serde.rs/)
 - [Clippy Lint List](https://rust-lang.github.io/rust-clippy/master/)
 - [Criterion.rs Benchmarking](https://bheisler.github.io/criterion.rs/book/)
+
+<!-- devskill:eof path=languages/rust.md read-check=baab8a -->

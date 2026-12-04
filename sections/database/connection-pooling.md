@@ -416,3 +416,5 @@ Raising pool sizes is the last step, not the first: it increases concurrent work
 - [ ] Unclosed connection leaks are caught via integration test assertions verifying pool cleanups, and leak detection is enabled where the pool supports it.
 - [ ] Pools are closed during graceful shutdown (`SIGTERM`) after in-flight requests drain.
 - [ ] Serverless workloads connect through a pooler or HTTP driver with platform concurrency capped.
+
+<!-- devskill:eof path=sections/database/connection-pooling.md read-check=1bf74f -->

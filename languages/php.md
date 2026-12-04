@@ -268,3 +268,5 @@ final readonly class WebhookVerifier
 - [ ] `composer audit` reports zero unpatched security advisories.
 - [ ] Zero occurrences of `unserialize(`, `eval(`, `extract(`, `md5(` (for passwords), or loose `==` comparisons in production code.
 - [ ] `composer.lock` is committed and production images build with `--no-dev --classmap-authoritative`.
+
+<!-- devskill:eof path=languages/php.md read-check=aca509 -->

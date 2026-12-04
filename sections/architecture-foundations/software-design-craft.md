@@ -550,3 +550,5 @@ Hyrum's Law in miniature: a function returns matches in insertion order by accid
 - [ ] Each transaction modifies one aggregate; cross-aggregate effects flow through events; writes are version-checked.
 - [ ] Tests verify observable public behavior rather than private implementation calls (`R-240`).
 - [ ] Existing guards/workarounds were audited via git archaeology before removal (`R-245`).
+
+<!-- devskill:eof path=sections/architecture-foundations/software-design-craft.md read-check=cfb5eb -->

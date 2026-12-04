@@ -473,3 +473,5 @@ spec:
 - [ ] OpenTelemetry traces propagate across service boundaries
 - [ ] Integration tests use Testcontainers (real PG + Redis)
 - [ ] Dockerfile uses multi-stage build with distroless base
+
+<!-- devskill:eof path=scaffolding/templates/api-microservice.md read-check=218544 -->

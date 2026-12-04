@@ -338,3 +338,5 @@ Over years of operations, having thousands of fragmented 1-unit layers degrades 
 ---
 
 *See also*: [`./core-accounting-ledger.md`](./core-accounting-ledger.md) for general ledger invariants, and [`../../frameworks/erp/erpnext.md`](../../frameworks/erp/erpnext.md) for Frappe Stock Ledger Entry details.
+
+<!-- devskill:eof path=sections/erp-enterprise/inventory-supply-chain.md read-check=45b681 -->

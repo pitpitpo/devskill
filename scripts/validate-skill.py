@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+import importlib.util
 import json
 import re
 import sys
@@ -692,6 +693,20 @@ def validate_routes(root: Path) -> list[str]:
     return errors
 
 
+def read_receipt_check(root: Path) -> list[str]:
+    """Check that every Markdown file ends with a current devskill:eof read-check marker."""
+    script = root / "scripts" / "read-receipt.py"
+    if not script.is_file():
+        return ["scripts/read-receipt.py is missing"]
+    spec = importlib.util.spec_from_file_location("devskill_read_receipt", script)
+    if spec is None or spec.loader is None:
+        return ["scripts/read-receipt.py cannot be loaded"]
+    module = importlib.util.module_from_spec(spec)
+    sys.modules["devskill_read_receipt"] = module
+    spec.loader.exec_module(module)
+    return module.check(root)
+
+
 def validate_repo(root: Path, write_index: bool = False) -> list[str]:
     """Run all repository integrity checks and optionally regenerate index.json."""
     errors: list[str] = []
@@ -703,6 +718,7 @@ def validate_repo(root: Path, write_index: bool = False) -> list[str]:
     errors.extend(validate_skill_frontmatter(root / "SKILL.md"))
     errors.extend(find_forbidden_paths(root, all_files))
     errors.extend(find_broken_links(root, md_files))
+    errors.extend(read_receipt_check(root))
 
     rules, rule_errors = parse_rules(root / "RULES.md")
     errors.extend(rule_errors)

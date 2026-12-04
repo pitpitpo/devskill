@@ -589,3 +589,5 @@ Synthetic-data hygiene is a correctness requirement: test tenants must be identi
 - [ ] E2E tests in Playwright are restricted to critical path smoke tests ($\le 20$ scenarios as a starting ceiling) on the merge path; the broader matrix runs on a schedule.
 - [ ] CI lanes have written time budgets and lane duration is tracked.
 - [ ] Each deploy runs post-deploy smoke checks; critical journeys have synthetic probes using flagged test tenants.
+
+<!-- devskill:eof path=sections/testing-qa/test-pyramid.md read-check=d08945 -->

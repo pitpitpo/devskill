@@ -191,3 +191,5 @@ For approved `N/A` criteria, let **A** be the sum of applicable points and **E**
 - Lowest Relative Category Score: [  ] / 10.0 (Required: >= 9.0)
 - **GATE VERDICT**: [APPROVED FOR SHIP / BLOCKED FOR REMEDIATION]
 ```
+
+<!-- devskill:eof path=DEFINITION_OF_DONE.md read-check=544a64 -->

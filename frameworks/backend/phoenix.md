@@ -342,3 +342,5 @@ In LiveView tests, call `render_click` with another tenant's ID as well as using
 - [ ] `check_origin`, CSRF and CSP are enabled.
 - [ ] Memory per LiveView and repo queue time were measured under load.
 - [ ] The release boots with only runtime configuration and shuts down by draining.
+
+<!-- devskill:eof path=frameworks/backend/phoenix.md read-check=e3de07 -->

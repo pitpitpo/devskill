@@ -790,3 +790,5 @@ Rules:
 - [ ] Missing translations fall back through the locale chain to the source language and are logged, never rendered as raw keys.
 - [ ] Each localized page emits a generated, reciprocal, self-referencing `hreflang` set with `x-default`, absolute URLs, and a same-language canonical; untranslated pages are excluded.
 - [ ] Translated strings are rendered as text (never as raw HTML); bidi control characters are handled for identity-bearing fields.
+
+<!-- devskill:eof path=sections/frontend/internationalization-localization.md read-check=100378 -->

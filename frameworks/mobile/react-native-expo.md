@@ -1012,3 +1012,5 @@ The device is not a trusted environment: all authorization decisions are made by
 - [ ] Offline-capable mutations carry idempotency keys and have `setMutationDefaults` registered at startup.
 - [ ] Push permission requested in context; tokens registered per launch and removed on sign-out.
 - [ ] Performance measured on a release build on a low-end device; reduced-motion setting respected.
+
+<!-- devskill:eof path=frameworks/mobile/react-native-expo.md read-check=6690c6 -->

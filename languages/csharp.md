@@ -305,3 +305,5 @@ public static partial class LedgerLog
 - [ ] `dotnet build --configuration Release` passes with 0 warnings and 0 errors.
 - [ ] `dotnet test --collect:"XPlat Code Coverage"` passes deterministically without wall-clock `Thread.Sleep` waits.
 - [ ] `dotnet list package --vulnerable --include-transitive` reports zero unpatched Critical/High CVEs.
+
+<!-- devskill:eof path=languages/csharp.md read-check=b2bb1c -->

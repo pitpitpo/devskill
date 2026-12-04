@@ -175,3 +175,5 @@ export default function TasksPage() {
 - [ ] Zero destructured component props; `splitProps`/`mergeProps` used everywhere defaults or rest attributes are needed.
 - [ ] Server-only database/secret code strictly isolated behind `"use server"` boundaries.
 - [ ] Tests via `@solidjs/testing-library` + Vitest and Playwright E2E pass with Exit Code `0`.
+
+<!-- devskill:eof path=frameworks/frontend/solidjs.md read-check=c881aa -->

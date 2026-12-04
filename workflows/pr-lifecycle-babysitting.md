@@ -285,3 +285,5 @@ git push --force-with-lease origin feat/my-branch
 ---
 
 *See also*: [`agents/full-send-delivery.md`](../agents/full-send-delivery.md) for full-send merge gate automation and [`agents/multi-model-council.md`](../agents/multi-model-council.md) for multi-model reviews.
+
+<!-- devskill:eof path=workflows/pr-lifecycle-babysitting.md read-check=669278 -->

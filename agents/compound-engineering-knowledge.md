@@ -191,3 +191,5 @@ The tool creates and checks the record; it cannot judge whether the root cause i
 - [ ] Minimal code/config diff provided showing the verified fix.
 - [ ] Automated regression test, linter rule, or CI gate check implemented to prevent recurrence.
 - [ ] Zero production secrets, private keys, or PII contained in the solution document.
+
+<!-- devskill:eof path=agents/compound-engineering-knowledge.md read-check=8ee86f -->

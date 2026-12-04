@@ -350,3 +350,5 @@ Prerendered pages cannot use form actions, and personalised content in a prerend
 - [ ] Private credentials imported exclusively via `$env/*/private`; zero SSR module-scoped user singletons.
 - [ ] Production adapter configured (`@sveltejs/adapter-node`, `adapter-cloudflare`, or `adapter-vercel`).
 - [ ] Vitest component tests (`@testing-library/svelte`) and Playwright E2E journeys pass with Exit Code `0`.
+
+<!-- devskill:eof path=frameworks/frontend/sveltekit.md read-check=2d6041 -->

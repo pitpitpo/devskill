@@ -307,3 +307,5 @@ This follows Anthropic's reference devcontainer:
 - [ ] `MEMORY.md`, `REVIEW-CHECKLIST.md` and `agent_docs/testing.md` exist.
 - [ ] Permissions are specific; personal settings are untracked; hooks are documented as a safety net.
 - [ ] Client support for `AGENTS.md` and imports was verified and recorded, with client and version.
+
+<!-- devskill:eof path=scaffolding/templates/agent-instructions-kit.md read-check=e9dac5 -->

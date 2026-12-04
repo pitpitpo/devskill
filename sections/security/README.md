@@ -33,3 +33,5 @@ sections/security/
 2. **Fail closed** (`R-232`): an unreachable KMS, policy engine, signature verifier, or consent store results in a rejected operation, never a permissive default.
 3. **No long-lived static credentials where an identity can be federated** (`R-064`, `R-067`): workloads prove who they are and receive short-lived, scoped credentials.
 4. **Data you do not hold cannot leak** (`R-077`): minimization and deletion are security controls, not only compliance tasks.
+
+<!-- devskill:eof path=sections/security/README.md read-check=dd8de4 -->

@@ -203,3 +203,5 @@ Recovery:      <commit/branch/backup to return to, or "none recorded">
 - [ ] Exact first action stated.
 - [ ] No secrets, transcripts or file bodies.
 - [ ] `MEMORY.md` updated by replacement; commit carries a `Context:` section if AI assets changed.
+
+<!-- devskill:eof path=workflows/session-handoff.md read-check=ebc06d -->

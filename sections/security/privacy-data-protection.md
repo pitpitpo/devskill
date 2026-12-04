@@ -586,3 +586,5 @@ Rules that matter more than the regexes:
 - [ ] Non-production environments contain only masked or synthetic data.
 - [ ] Reads of sensitive data by staff and all bulk exports produce audit events in an append-only store.
 - [ ] The region of each store and processor is recorded, and new vendors or regions go through privacy review.
+
+<!-- devskill:eof path=sections/security/privacy-data-protection.md read-check=ad18af -->

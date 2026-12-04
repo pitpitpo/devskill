@@ -706,3 +706,5 @@ ENTRYPOINT ["./DotnetService.Api"]
 - [ ] **RFC 9457 Global Exception Handler**: `IExceptionHandler` returns `application/problem+json` for all unhandled errors.
 - [ ] **Carter Minimal API Modularization**: Endpoints isolated into `ICarterModule` feature classes without controller bloat.
 - [ ] **Chiseled Distroless Container**: Final runtime image runs as non-root user (`$APP_UID`) on minimal OS dependencies.
+
+<!-- devskill:eof path=frameworks/backend/dotnet-aspnet.md read-check=35513a -->

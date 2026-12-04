@@ -817,3 +817,5 @@ Before merging E2E test changes, verify:
 - [Playwright Best Practices](https://playwright.dev/docs/best-practices)
 - [@axe-core/playwright](https://github.com/dequelabs/axe-core-npm/tree/develop/packages/playwright)
 - [Playwright Docker Images](https://playwright.dev/docs/docker)
+
+<!-- devskill:eof path=sections/testing-qa/e2e-playwright.md read-check=67d291 -->

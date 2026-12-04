@@ -66,8 +66,8 @@ DevSkill is documentation plus helper scripts, not a model, runtime policy engin
 ## ⚡ Quick Verification Commands
 
 ```bash
-# 0. Which guides does this task need?
-python3 scripts/route.py --project . "add rate limiting to the login endpoint"
+# 0. What must the agent read in full for this task? (core tier + routed guides)
+python3 scripts/read-receipt.py manifest --tier task --project . "add rate limiting to the login endpoint"
 
 # 1. Audit skill repository integrity (links, rules, frontmatter, configs, index.json)
 python3 scripts/validate-skill.py
@@ -83,8 +83,10 @@ python3 -m unittest discover -s scripts -p "test_*.py" -v
 
 ## 🛠️ Usage by AI Agents
 
-1. Use [`SKILL.md`](SKILL.md) as the standalone core, while respecting the target project's own instructions.
-2. Run `python3 scripts/route.py --project <target> "<task>"`; consult [`ROUTING.md`](ROUTING.md) for detailed reading lists. [`index.json`](index.json) is an optional lookup.
-3. Read only relevant sections of [`RULES.md`](RULES.md) (including version-verification guidance `R-281`/`R-282`) and [`security.md`](security.md).
-4. Load only the 3–5 prescribed domain guides for your archetype.
+1. **Start at [`START_HERE.md`](START_HERE.md).** Reading is mandatory and complete: the core tier ([`SKILL.md`](SKILL.md), [`AGENT_PROTOCOLS.md`](AGENT_PROTOCOLS.md), [`MISTAKES.md`](MISTAKES.md), [`RULES.md`](RULES.md), [`security.md`](security.md), [`DEFINITION_OF_DONE.md`](DEFINITION_OF_DONE.md)) in full, every file to its `devskill:eof` read-check marker. Respect the target project's own instructions.
+2. Run `python3 scripts/read-receipt.py manifest --tier task --project <target> "<task>"` and read every listed guide in full, plus the whole [`ROUTING.md`](ROUTING.md) reading list of your archetype.
+3. When asked to read all of DevSkill, or when changing DevSkill itself, read the whole library: `manifest --tier all` (batched; subagents allowed if each returns receipt lines).
+4. Record a receipt (`READ <path> <code>`), check it with `read-receipt.py verify`, and include it in your reports.
 5. Run relevant project checks and report observed results. If the target project uses [`DEFINITION_OF_DONE.md`](DEFINITION_OF_DONE.md), its score is a manual assessment, not automatically calculated or enforced by this repository.
+
+<!-- devskill:eof path=README.md read-check=030201 -->

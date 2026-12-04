@@ -683,3 +683,5 @@ Decisions encoded above:
 - [ ] An SBOM is generated and the image digest is signed; deploy-time verification pins the expected signer identity.
 - [ ] Multi-arch images list every intended platform in `docker buildx imagetools inspect`.
 - [ ] Container configuration has been checked against the CIS Docker Benchmark (for example with `docker-bench-security`) and deviations are recorded.
+
+<!-- devskill:eof path=sections/devops-infrastructure/docker-containers.md read-check=826648 -->

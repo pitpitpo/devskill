@@ -279,3 +279,5 @@ Lead Agent: "Declined finding F-04: The task scope is single-node SQLite persist
 ---
 
 *See also*: [`agents/arena-evaluator.md`](arena-evaluator.md) for architectural trade-off evaluations and [`workflows/pr-lifecycle-babysitting.md`](../workflows/pr-lifecycle-babysitting.md) for PR submission and bot monitoring.
+
+<!-- devskill:eof path=agents/multi-model-council.md read-check=762eb3 -->

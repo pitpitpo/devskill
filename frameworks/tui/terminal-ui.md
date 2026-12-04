@@ -317,3 +317,5 @@ pub fn restore_terminal(mut terminal: Terminal<CrosstermBackend<io::Stdout>>) ->
 - [ ] Rapid terminal resizing (`SIGWINCH`) tested without panics or layout clipping.
 - [ ] External input strings sanitized to prevent ANSI escape injection.
 - [ ] Plain text or non-interactive mode (`--plain`) available for accessibility and CI scripting.
+
+<!-- devskill:eof path=frameworks/tui/terminal-ui.md read-check=b12f3a -->

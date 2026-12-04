@@ -11,3 +11,5 @@ This directory provides evergreen, production-grade CI/CD pipeline specification
 - [`gitlab-ci.md`](gitlab-ci.md): Multi-stage GitLab CI YAML, artifacts, cache keys, and environment deployments.
 - [`security-scanning-sast.md`](security-scanning-sast.md): Integrating SAST/DAST/SCA, secret scanning, SBOMs, and artifact signing (Trivy, Gitleaks, Semgrep, Cosign, Syft).
 - [`deployment-strategies.md`](deployment-strategies.md): Blue/Green, Canary, Rolling updates, and declarative GitOps (ArgoCD / Flux).
+
+<!-- devskill:eof path=pipelines/README.md read-check=bf3b5c -->

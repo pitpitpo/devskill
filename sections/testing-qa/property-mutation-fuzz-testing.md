@@ -349,3 +349,5 @@ How to read a survivor:
 - [ ] PR runs are deterministic; exploratory runs are scheduled and record seeds.
 - [ ] Mutation survivors on changed critical code were reviewed, with reasons for ignores.
 - [ ] Fuzz jobs run sandboxed with limits; crashers are triaged as potential vulnerabilities.
+
+<!-- devskill:eof path=sections/testing-qa/property-mutation-fuzz-testing.md read-check=008287 -->

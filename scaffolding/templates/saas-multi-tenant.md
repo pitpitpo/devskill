@@ -493,3 +493,5 @@ saas-platform/
 - [ ] Audit log captures all security-relevant events
 - [ ] Data export (GDPR) endpoint functional
 - [ ] Tenant deletion cascades completely (DB, S3, Redis, queues)
+
+<!-- devskill:eof path=scaffolding/templates/saas-multi-tenant.md read-check=89b9bc -->

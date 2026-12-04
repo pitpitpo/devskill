@@ -152,3 +152,5 @@ export const server = {
 - [ ] Personalized fragments on static pages use `server:defer` Server Islands with layout-matched `slot="fallback"`.
 - [ ] Secrets are defined via `astro:env/server` and never leaked into browser bundles.
 - [ ] Lighthouse Performance ≥ 95 and initial page JS payload ≤ 30KB gzipped on content routes.
+
+<!-- devskill:eof path=frameworks/frontend/astro.md read-check=fa985e -->

@@ -718,3 +718,5 @@ Under heavy transactional concurrency:
 ---
 
 *See also*: [`./erpnext.md`](./erpnext.md) for Frappe/ERPNext comparison, and [`../../sections/erp-enterprise/core-accounting-ledger.md`](../../sections/erp-enterprise/core-accounting-ledger.md) for universal double-entry general ledger invariants.
+
+<!-- devskill:eof path=frameworks/erp/odoo.md read-check=340f89 -->

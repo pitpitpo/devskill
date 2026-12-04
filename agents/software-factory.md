@@ -241,3 +241,5 @@ Even in an L4/L5 Software Factory, certain **high-blast-radius domains** MUST en
 - [ ] **Supply Chain Integrity**: Pipeline emits CycloneDX/SPDX SBOM, SLSA provenance, Cosign signature, and passes OPA/Kyverno policy admission.
 - [ ] **Self-Healing Rollout**: GitOps controller deploys pinned digests via progressive Canary/Blue-Green with automated SLO-based rollback verified via drill.
 - [ ] **Compounding Loop**: Every escaped defect produces both a new regression/holdout scenario and an updated institutional knowledge doc.
+
+<!-- devskill:eof path=agents/software-factory.md read-check=3bd61b -->

@@ -183,3 +183,5 @@ volumes:
 - [ ] CORS is restricted to explicit frontend domains in production.
 - [ ] Frontend uses `openapi-fetch` for zero-overhead, strictly typed network requests.
 - [ ] Docker Compose environment boots reliably with healthy dependent services.
+
+<!-- devskill:eof path=scaffolding/templates/fullstack-nextjs-fastapi.md read-check=df0e77 -->

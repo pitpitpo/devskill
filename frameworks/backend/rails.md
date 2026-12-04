@@ -595,3 +595,5 @@ Container deployment: build with the Dockerfile Rails generates (multi-stage, no
 - [ ] Request specs cover the success path, validation failure, unauthorized access and cross-tenant access for each resource; system specs cover the critical journeys only.
 - [ ] Puma workers/threads, Active Record pool and total database connections are computed together and documented; web and job processes shut down gracefully on `SIGTERM`.
 - [ ] Logs are structured with `request_id`; errors are reported to a tracker; `/up` is wired to the platform health check.
+
+<!-- devskill:eof path=frameworks/backend/rails.md read-check=a89b78 -->

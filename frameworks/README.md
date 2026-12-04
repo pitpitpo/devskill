@@ -48,3 +48,5 @@ This directory contains curated framework reference guides across **Frontend (We
 ### Enterprise ERP (`frameworks/erp/`)
 - [`odoo.md`](erp/odoo.md): Modern Odoo Enterprise Modules, ORM & computed fields, OWL components, API key hygiene, and multi-company record rules.
 - [`erpnext.md`](erp/erpnext.md): Frappe Framework & ERPNext, DocType lifecycle, Query Builder (`frappe.qb`), submittable accounting invariants, and patch migrations.
+
+<!-- devskill:eof path=frameworks/README.md read-check=1c77f8 -->

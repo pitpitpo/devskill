@@ -216,3 +216,5 @@ spec:
 - [ ] Default-deny Kubernetes `NetworkPolicy` (or security group isolation) restricts both ingress and egress.
 - [ ] Edge rate limits, `client_max_body_size`, and proxy read/connect timeouts are explicitly configured and load-tested.
 - [ ] Outbound user-supplied URL fetches (webhooks/imports) pass through SSRF-hardened egress filtering.
+
+<!-- devskill:eof path=sections/devops-infrastructure/cloud-networking-edge.md read-check=b96f22 -->

@@ -50,3 +50,5 @@ After owner approval, a maintainer may publish the tag and create the hosted rel
 - [ ] `git tag -v v1.0.0` succeeds and reports the expected signer and source revision.
 - [ ] The maintainer reviewed the final tag and release notes before publication.
 - [ ] The hosted release is published only after explicit maintainer approval.
+
+<!-- devskill:eof path=RELEASING.md read-check=717197 -->

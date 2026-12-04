@@ -281,3 +281,5 @@ private actor InvocationCounter {
 - [ ] `swift test --sanitize=thread` passes with zero data races and zero flaky timing waits.
 - [ ] `SwiftLint` and `swift-format` pass in CI with strict rules enabled.
 - [ ] All secrets use Keychain / `CryptoKit` with zero plaintext credential persistence.
+
+<!-- devskill:eof path=languages/swift.md read-check=cc8aa7 -->

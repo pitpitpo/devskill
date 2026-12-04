@@ -200,3 +200,5 @@ CREATE POLICY tenant_isolation_invoices ON invoices
 - [ ] Passwords use Argon2id + NIST SP 800-63B-4 rules; Passkeys/WebAuthn supported for MFA/passwordless login.
 - [ ] Automated negative tests prove Tenant A receives `403`/`404` when requesting Tenant B's resource IDs (zero IDOR).
 - [ ] Multi-tenant PostgreSQL tables enforce `ENABLE ROW LEVEL SECURITY` with transaction-scoped `set_config(..., true)`.
+
+<!-- devskill:eof path=sections/backend/auth-identity-iam.md read-check=b3c1e2 -->

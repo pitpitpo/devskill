@@ -1182,3 +1182,5 @@ ENTRYPOINT ["gunicorn", "src.main:app", \
 - [ ] **Token Expiration & Revocation**: Short-lived access tokens (≤ 15 mins) coupled with refresh token rotation and Redis invalidation.
 - [ ] **Liveness & Readiness Probes**: Separate `/healthz` (shallow) and `/readyz` (deep database + cache probe) endpoints returning HTTP 503 on degradation.
 - [ ] **Non-Root Containerization**: Dockerfile executes as unprivileged `appuser` (UID 10000) with a multi-stage slim footprint.
+
+<!-- devskill:eof path=frameworks/backend/fastapi.md read-check=26d505 -->

@@ -192,3 +192,5 @@ export function Button({
 - [ ] Logical properties (`ps-*`, `ms-*`, `text-start`) used for RTL compatibility.
 - [ ] Dark mode and high-contrast focus rings (`focus-visible`) verified on all interactive elements.
 - [ ] Single minified production CSS bundle generated with zero unused utility bloat.
+
+<!-- devskill:eof path=frameworks/frontend/tailwindcss.md read-check=7aefc4 -->

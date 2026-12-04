@@ -15,3 +15,5 @@ This module distills empirically validated laws, architecture patterns, and anti
 - System Design Baseline: [`ARCHITECTURE.md`](../../ARCHITECTURE.md)
 - Pre-Code Forensics & Boundary Settling: [`agents/code-forensics-interrogation.md`](../../agents/code-forensics-interrogation.md)
 - Task Routing Guidance: [`ROUTING.md`](../../ROUTING.md)
+
+<!-- devskill:eof path=sections/architecture-foundations/README.md read-check=6d6214 -->

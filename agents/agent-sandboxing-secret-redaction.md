@@ -219,3 +219,5 @@ Prompt and completion bodies are **off by default**. When they are enabled, pass
 - [ ] Only the scoped model credential is inside the sandbox; the push token stays with the harness.
 - [ ] All LLM-generated strings reach processes as argv or stdin, never through a shell.
 - [ ] Redaction runs at write time on logs, traces and transcripts, with named patterns and fixture tests.
+
+<!-- devskill:eof path=agents/agent-sandboxing-secret-redaction.md read-check=e330e7 -->

@@ -1121,3 +1121,5 @@ mkdir -p "$TF_PLUGIN_CACHE_DIR"
 ## Cross-References
 
 - [Kubernetes & Cloud Infrastructure Guide](./kubernetes-cloud.md) — The workloads that run on the infrastructure provisioned by Terraform.
+
+<!-- devskill:eof path=sections/devops-infrastructure/terraform-iac.md read-check=b54d9f -->

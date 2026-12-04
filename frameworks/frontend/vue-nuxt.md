@@ -1443,3 +1443,5 @@ Before shipping to production, verify:
 - [ ] **Security headers** — CSP, X-Frame-Options, CORS configured via `nuxt-security`
 - [ ] **Image optimization** — all images use `<NuxtImg>` with `sizes` attribute
 - [ ] **Test coverage** — composables ≥ 90%, components ≥ 80%, API routes ≥ 85%
+
+<!-- devskill:eof path=frameworks/frontend/vue-nuxt.md read-check=d38eac -->

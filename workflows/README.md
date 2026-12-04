@@ -15,3 +15,5 @@ This directory establishes standards for team collaboration, code reviews, relea
 - [`tech-debt-refactoring.md`](tech-debt-refactoring.md): Debt register, safe refactoring, rewrite decisions.
 - [`pr-lifecycle-babysitting.md`](pr-lifecycle-babysitting.md), [`pr-modernize-takeover.md`](pr-modernize-takeover.md): Shepherding and taking over pull requests.
 - [`unslop-code-hygiene.md`](unslop-code-hygiene.md): Removing low-value generated code.
+
+<!-- devskill:eof path=workflows/README.md read-check=890f5a -->

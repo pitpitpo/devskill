@@ -34,6 +34,7 @@ def _load_module(module_name: str, file_path: Path) -> ModuleType:
 pr_wait = _load_module("pr_wait", REPO_ROOT / "scripts" / "pr-wait.py")
 validate_skill = _load_module("validate_skill", REPO_ROOT / "scripts" / "validate-skill.py")
 route = _load_module("route", REPO_ROOT / "scripts" / "route.py")
+read_receipt = _load_module("read_receipt", REPO_ROOT / "scripts" / "read-receipt.py")
 compound_solution = _load_module(
     "compound_solution", REPO_ROOT / "scripts" / "compound-solution.py"
 )
@@ -793,6 +794,66 @@ class TestCompoundSolutionScript(unittest.TestCase):
                 [f"{broken}: section '## 2. Root Cause' contains only a placeholder"],
             )
             self.assertEqual(compound_solution.main(["--dir", str(directory), "check"]), 1)
+
+
+class TestReadReceipt(unittest.TestCase):
+    def _library(self, root: Path) -> None:
+        for rel in read_receipt.CORE_FILES:
+            (root / rel).write_text(f"# {rel}\n\nbody of {rel}\n", encoding="utf-8")
+        (root / "guides").mkdir()
+        (root / "guides" / "extra.md").write_text("# Extra\n", encoding="utf-8")
+
+    def test_stamp_then_check_and_staleness(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._library(root)
+            self.assertEqual(len(read_receipt.check(root)), len(read_receipt.CORE_FILES) + 1)
+            self.assertEqual(len(read_receipt.stamp(root)), len(read_receipt.CORE_FILES) + 1)
+            self.assertEqual(read_receipt.check(root), [])
+            self.assertEqual(read_receipt.stamp(root), [], "stamping is idempotent")
+            last = (root / "RULES.md").read_text(encoding="utf-8").splitlines()[-1]
+            self.assertRegex(last, r"^<!-- devskill:eof path=RULES.md read-check=[0-9a-f]{6} -->$")
+            path = root / "guides" / "extra.md"
+            body, _ = read_receipt.split_marker(path.read_text(encoding="utf-8"))
+            path.write_text(body + "new rule\n" + path.read_text(encoding="utf-8").splitlines()[-1] + "\n", encoding="utf-8")
+            self.assertTrue(any("stale" in e for e in read_receipt.check(root)))
+
+    def test_verify_requires_every_file_with_correct_code(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._library(root)
+            read_receipt.stamp(root)
+            files = list(read_receipt.CORE_FILES) + ["guides/extra.md"]
+            good = "\n".join(f"READ {rel} {read_receipt.expected_code(rel, root)}" for rel in files)
+            self.assertEqual(read_receipt.verify(files, good, root), [])
+            missing = "\n".join(good.splitlines()[1:])
+            self.assertIn("START_HERE.md: NOT READ", read_receipt.verify(files, missing, root))
+            wrong = good.replace(read_receipt.expected_code("RULES.md", root), "000000")
+            self.assertTrue(any(e.startswith("RULES.md: read-check") for e in read_receipt.verify(files, wrong, root)))
+            skipped = good.replace(
+                f"READ guides/extra.md {read_receipt.expected_code('guides/extra.md', root)}",
+                "SKIPPED guides/extra.md not a web project",
+            )
+            self.assertEqual(read_receipt.verify(files, skipped, root), [])
+            core_skip = good.replace(
+                f"READ SKILL.md {read_receipt.expected_code('SKILL.md', root)}", "SKIPPED SKILL.md too long"
+            )
+            self.assertIn("SKILL.md: core files cannot be skipped", read_receipt.verify(files, core_skip, root))
+            self.assertTrue(read_receipt.verify(files, good + "\nnonsense line", root)[0].startswith("malformed"))
+
+    def test_manifests_put_core_first_and_cover_the_library(self) -> None:
+        self.assertEqual(read_receipt.manifest("core"), read_receipt.CORE_FILES)
+        task = read_receipt.manifest("task", "add avatar upload to the profile page", None)
+        self.assertEqual(task[: len(read_receipt.CORE_FILES)], read_receipt.CORE_FILES)
+        self.assertIn("sections/backend/file-storage-uploads.md", task)
+        self.assertEqual(len(task), len(set(task)))
+        everything = read_receipt.manifest("all")
+        self.assertEqual(sorted(everything), read_receipt.md_files())
+        batched = [rel for group in read_receipt.batches(everything) for rel in group]
+        self.assertEqual(batched, everything)
+
+    def test_repository_markers_are_current(self) -> None:
+        self.assertEqual(read_receipt.check(REPO_ROOT), [])
 
 
 class TestDevSkillRepositoryIntegrity(unittest.TestCase):

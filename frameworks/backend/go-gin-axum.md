@@ -792,3 +792,5 @@ ENTRYPOINT ["/rust-service"]
 - [ ] **Static/Distroless Binaries**: Final container images run unprivileged (`nonroot`) on minimal distroless base layers.
 - [ ] **Health Probes Operational**: Fast `/healthz` liveness and deep `/readyz` readiness endpoints return HTTP 200/503.
 - [ ] **Payload Limits Enforced**: Body sizes capped at 1MB to prevent memory exhaustion attacks.
+
+<!-- devskill:eof path=frameworks/backend/go-gin-axum.md read-check=7b1108 -->

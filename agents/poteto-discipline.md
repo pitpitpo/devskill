@@ -193,3 +193,5 @@ Before declaring completion of any task under Poteto Discipline:
 ---
 
 *See also*: [`agents/code-forensics-interrogation.md`](code-forensics-interrogation.md) for read-only `/how`, `/why`, `/interrogate`, `/architect`, and failed-theory cleanup (`pstack`), and [`agents/unified-agent-stacks.md`](unified-agent-stacks.md) for the complete cross-stack orchestration matrix.
+
+<!-- devskill:eof path=agents/poteto-discipline.md read-check=6e3911 -->

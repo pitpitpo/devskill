@@ -249,3 +249,5 @@ Future<(int balanceMinor, List<LedgerEntry> recent)> loadDashboardData(
 - [ ] Zero `dynamic` types leak past deserialization boundaries; all state machines use `sealed class` + exhaustive `switch`.
 - [ ] CPU-intensive work (> 4ms) executes inside `Isolate.run`.
 - [ ] `dart test --concurrency=4` passes with zero flaky wall-clock sleeps.
+
+<!-- devskill:eof path=languages/dart.md read-check=cce7fc -->

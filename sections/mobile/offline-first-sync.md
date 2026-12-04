@@ -276,3 +276,5 @@ Sync on foreground, on connectivity regained, and after each write. Treat backgr
 - [ ] A permanently rejected mutation is visible and does not block others.
 - [ ] Account switching shows no previous user's data.
 - [ ] Clock skew of days changes no result.
+
+<!-- devskill:eof path=sections/mobile/offline-first-sync.md read-check=a3a359 -->

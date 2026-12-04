@@ -853,3 +853,5 @@ Equivalents: `syrupy` (pytest), `insta` (Rust), golden files under `testdata/` w
 - [ ] Snapshots are small, inline where possible, free of volatile fields, and were updated one at a time after reading the diff.
 - [ ] Each new test was observed failing (before the fix, or by temporarily breaking the code).
 - [ ] The suite passes in random order and in parallel, inside the 60-second unit budget.
+
+<!-- devskill:eof path=sections/testing-qa/unit-testing-test-design.md read-check=21fa31 -->

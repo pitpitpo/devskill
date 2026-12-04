@@ -346,3 +346,5 @@ Before publishing services or alerting pipelines to production:
 - [ ] **Multi-Window Multi-Burn Alerts**: Alert rules implement Google SRE Chapter 5 multi-window burn rate formulas.
 - [ ] **PII Scrubbing Active**: Automated sanitizer verifies zero plaintext secrets, tokens, or emails in emitted logs.
 - [ ] **Probes Filtered**: `/healthz` and `/readyz` endpoints are excluded from distributed trace capture.
+
+<!-- devskill:eof path=sections/devops-infrastructure/observability-telemetry.md read-check=e90a60 -->

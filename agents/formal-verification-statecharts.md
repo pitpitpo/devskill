@@ -255,3 +255,5 @@ Before declaring formal verification complete:
 - [ ] **Replay Unit Test**: Counterexample trace was successfully converted into an executable unit test.
 - [ ] **Mermaid Statechart**: Clean, human-auditable state transition diagram generated.
 - [ ] **Sync Commit Pinned**: Target source commit SHA recorded in specification header.
+
+<!-- devskill:eof path=agents/formal-verification-statecharts.md read-check=730142 -->

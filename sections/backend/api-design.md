@@ -1273,3 +1273,5 @@ app.get('/v1/products/:id', async (req, res) => {
 | gRPC Best Practices | https://grpc.io/docs/guides/ |
 | GraphQL Best Practices | https://graphql.org/learn/best-practices/ |
 | OWASP API Security Top 10 | https://owasp.org/API-Security/ |
+
+<!-- devskill:eof path=sections/backend/api-design.md read-check=9c355d -->

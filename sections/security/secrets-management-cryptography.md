@@ -496,3 +496,5 @@ When a secret is found in a commit, a log, a ticket, or a chat:
 - [ ] Token verifiers pin algorithms, issuer, and audience; signing keys rotate through JWKS with an overlap window.
 - [ ] A test proves that decrypting with the wrong tenant/record context fails, and that a KMS/secret-store outage results in a rejected operation.
 - [ ] A cryptographic inventory lists algorithms, key locations, and owners, and every ciphertext/signature format carries a version.
+
+<!-- devskill:eof path=sections/security/secrets-management-cryptography.md read-check=06da1d -->

@@ -498,3 +498,9 @@
 - **Description**: An agent-written "validation report" claims test counts and coverage that contradict each other and the raw output, for example 128 vs 155 tests, "95%+" vs "97%", all run against a fake model. Related failures: a crashed review angle reported as "no issues", and a failed delegate whose answer the orchestrator ghost-writes.
 - **Automated Guard**: Report only observed command output with exit codes. A crashed check is reported as "not covered", a failed scorer as "unscored", and a failed delegate as failed. See [`agents/multi-agent-pr-review.md`](agents/multi-agent-pr-review.md) §7.
 
+### 44. Skimming DevSkill Instead of Reading It
+- **Severity**: **P1 [HIGH]**
+- **Description**: The agent reads `SKILL.md`, glances at headings or the first screen of a routed guide, or stops where its read tool truncated the file, then reports that it "followed DevSkill". The rule that would have prevented the defect (an upper bound, a 4xx for malformed input, a conditional balance write) sat in the part it never read.
+- **Automated Guard**: Follow [`START_HERE.md`](START_HERE.md): read the core tier and every routed guide to its `devskill:eof` marker, keep a `READ <path> <code>` receipt, and run `python3 scripts/read-receipt.py verify` before starting the work. Report unfinished files as **NOT READ** (R-283).
+
+<!-- devskill:eof path=MISTAKES.md read-check=6dda1e -->

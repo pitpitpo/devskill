@@ -925,3 +925,5 @@ Testing rules:
 - [ ] Exported components, `PendingIntent` flags, backup rules, and pin expiration/backup pins reviewed.
 - [ ] TalkBack pass completed on critical flows; layouts verified at maximum font scale and in RTL.
 - [ ] Startup measured with Macrobenchmark on a physical device, with and without the Baseline Profile.
+
+<!-- devskill:eof path=frameworks/mobile/android-kotlin-compose.md read-check=827712 -->

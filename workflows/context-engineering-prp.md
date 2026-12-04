@@ -404,3 +404,5 @@ Audit prompt: "Return blockers first, with file and evidence. Do not rewrite the
 - [ ] Execution ran on a clean tree, one task at a time, with typechecks along the way.
 - [ ] Every success criterion was ticked with observed evidence; deviations and unchecked items are reported.
 - [ ] Multi-session state lives in files (Handoff Context, `MEMORY.md`, `HANDOFF.md`), not in chat.
+
+<!-- devskill:eof path=workflows/context-engineering-prp.md read-check=f45269 -->

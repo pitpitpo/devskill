@@ -160,7 +160,7 @@ python3 scripts/req-ledger.py gate .devskill/requirements.json --require-frozen
 
 Loading large amounts of unrelated material can make task-relevant details harder to retrieve. These practices are intended to reduce context overhead; their effects vary across models and tasks:
 
-1. **Progressive Disclosure Budget (Max 3–5 Guides) & Retrieval-Based Spec Ingestion**: Consult [`ROUTING.md`](../ROUTING.md) and load ONLY the 3–5 files for your active archetype plus `.devskill/requirements.json`. For large specs, retrieve targeted sections on demand instead of monolithic prompt stuffing; avoid dense vector-store RAG over source code (Weller et al. sphere-packing recall limits)—prefer live `ripgrep`/AST/LSP queries.
+1. **Mandatory DevSkill Reading & Retrieval-Based Spec Ingestion**: Read the DevSkill core tier and every routed guide in full per [`START_HERE.md`](../START_HERE.md), keeping notes per file, plus `.devskill/requirements.json`. Unrelated DevSkill guides are not loaded unless the user asks for a whole-library read. For large target-project specs, retrieve targeted sections on demand instead of monolithic prompt stuffing; avoid dense vector-store RAG over source code (Weller et al. sphere-packing recall limits)—prefer live `ripgrep`/AST/LSP queries.
 2. **Stable Prefixes & Deferred Schemas**: Keep system prompts and tool definitions stable when practical; use deferred on-demand tool-schema loading where supported. Benefits depend on the model and harness.
 3. **Structural Compaction & Durable Notes**: Redirect verbose logs to temporary files and inspect targeted excerpts. Summarize the current goal, verified facts, open requirements, and next steps within the target model's context budget; avoid assuming a universal token threshold.
 4. **Subagent Isolation for Noisy Exploration**: Delegate broad codebase searches, log forensics, or interactive debugging (`Debug2Fix`) to read-only isolated subagents with fresh context windows that return compact structured digests (exact file paths, line numbers, verified facts).
@@ -177,7 +177,7 @@ Loading large amounts of unrelated material can make task-relevant details harde
 | **Editing requirement fields after freeze** | Untracked changes can obscure scope drift | The gate detects a digest mismatch unless the stored digest is also changed; use version control or protected signatures for stronger integrity |
 | **Dumping 2,000-line test logs into context** | Context rot buries negative constraints | Save raw log to file; inspect only failing lines + summary |
 | **Marking done after happy-path passes** | Premature completion / self-evaluation bias | Explicit `edge_case` + `negative` REQ entries + fresh-context read-only audit + `req-ledger.py gate` |
-| **Loading 20 DevSkill docs "just in case"** | Instruction overload / distractor interference | Strict `ROUTING.md` progressive disclosure (3–5 files max) |
+| **Skimming required DevSkill guides, or stopping at a tool's line limit** | The rule that prevents the defect sits in the unread part | Read every required file to its `devskill:eof` marker and verify the receipt ([`START_HERE.md`](../START_HERE.md)) |
 
 ---
 
@@ -194,3 +194,5 @@ Loading large amounts of unrelated material can make task-relevant details harde
 ---
 
 *See also*: [`agents/agentic-sdlc-harness-architecture.md`](agentic-sdlc-harness-architecture.md), [`agents/unified-agent-stacks.md`](unified-agent-stacks.md), [`agents/code-forensics-interrogation.md`](code-forensics-interrogation.md), [`scripts/req-ledger.py`](../scripts/req-ledger.py), and [`scaffolding/configs/.claude-settings.json`](../scaffolding/configs/.claude-settings.json) (`Stop` hook enforcement).
+
+<!-- devskill:eof path=agents/zero-missed-requirements.md read-check=2bd6fa -->

@@ -735,3 +735,5 @@ CREATE TABLE entitlements (
 - [ ] Entitlements are read locally, expire via `valid_until`, and a scheduled job repairs drift against the PSP.
 - [ ] Tax amounts and invoice party details are snapshotted at issue time; finalized invoices are immutable and corrected only by credit notes.
 - [ ] Test-mode and live-mode credentials are isolated per environment, and subscription lifecycle tests use simulated clocks.
+
+<!-- devskill:eof path=sections/backend/payments-billing.md read-check=99c9e1 -->

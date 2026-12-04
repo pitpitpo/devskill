@@ -578,3 +578,5 @@ groups:
 - [ ] Every accumulating resource (logs, outbox, sessions, dedup tables) has a retention mechanism.
 - [ ] Tier-1 services define measurable SLIs, SLOs, error budgets, and burn-rate alerting (`R-243`).
 - [ ] Durations and timeouts use monotonic clocks exclusively (never wall-clock subtraction).
+
+<!-- devskill:eof path=sections/architecture-foundations/distributed-systems-reliability.md read-check=42d33d -->

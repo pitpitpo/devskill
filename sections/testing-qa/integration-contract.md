@@ -835,3 +835,5 @@ Before merging integration or contract test changes, verify:
 - [Pact Documentation](https://docs.pact.io/)
 - [Pactflow Platform](https://pactflow.io/)
 - [Schemathesis for API Testing](https://schemathesis.readthedocs.io/)
+
+<!-- devskill:eof path=sections/testing-qa/integration-contract.md read-check=604838 -->

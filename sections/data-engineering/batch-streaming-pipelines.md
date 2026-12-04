@@ -680,3 +680,5 @@ def load_key() -> bytes:
 - [ ] Runs record code version, inputs and outputs; landed rows carry load metadata columns.
 - [ ] PII fields are classified in the contract and dropped or tokenized at the first hop; a deletion path exists for every store that holds personal data.
 - [ ] Consumer lag (as time), CDC slot lag and pipeline freshness are monitored with alerts routed to an owner.
+
+<!-- devskill:eof path=sections/data-engineering/batch-streaming-pipelines.md read-check=4acbae -->

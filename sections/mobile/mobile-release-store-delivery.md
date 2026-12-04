@@ -210,3 +210,5 @@ Ask in context, explain first, and keep the app usable after refusal. Inventory 
 - [ ] OTA bundles are signed, runtime-matched and roll back on failure.
 - [ ] Privacy declarations match the SDK inventory.
 - [ ] Links are verified and their parameters validated.
+
+<!-- devskill:eof path=sections/mobile/mobile-release-store-delivery.md read-check=12fad6 -->

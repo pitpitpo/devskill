@@ -354,3 +354,5 @@ Android's CTS test harness executes `treble_sepolicy_tests` asserting that vendo
 ---
 
 *See also*: [`../../sections/systems-kernel/linux-kernel-driver.md`](../../sections/systems-kernel/linux-kernel-driver.md) for low-level device driver integration.
+
+<!-- devskill:eof path=frameworks/mobile/android-aosp.md read-check=759127 -->

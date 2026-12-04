@@ -1119,3 +1119,5 @@ function ProjectListPage() {
 - [Vitest](https://vitest.dev)
 - [Web Content Accessibility Guidelines (WCAG) 2.1](https://www.w3.org/WAI/WCAG21/quickref/)
 - [TanStack Router](https://tanstack.com/router/latest)
+
+<!-- devskill:eof path=frameworks/frontend/react.md read-check=5512ec -->

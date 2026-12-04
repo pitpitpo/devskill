@@ -186,3 +186,5 @@ export class CircuitBreaker {
 - [ ] Status page integration is tested and operational.
 - [ ] Runbooks for common failure modes (database failover, deployment rollback) are documented and rehearsed.
 - [ ] Post-mortem action items are prioritized in sprint planning within 1 week of incident close.
+
+<!-- devskill:eof path=workflows/incident-response.md read-check=b1db7d -->

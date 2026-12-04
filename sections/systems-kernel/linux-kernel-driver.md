@@ -391,3 +391,5 @@ Directly dereferencing a user-space pointer in Ring 0 allows an unprivileged app
 ---
 
 *See also*: [`../../frameworks/mobile/android-aosp.md`](../../frameworks/mobile/android-aosp.md) for AOSP driver bindings, and [`../../languages/c-cpp.md`](../../languages/c-cpp.md) for modern C23 and C++23 standards.
+
+<!-- devskill:eof path=sections/systems-kernel/linux-kernel-driver.md read-check=c49875 -->

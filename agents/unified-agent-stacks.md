@@ -167,3 +167,5 @@ Conversational agent summaries frequently omit subtle changes or overstate verif
 - [ ] Two-Stage Review completed: Spec Compliance passed BEFORE Code Quality polish (`R-248`).
 - [ ] Failed exploratory theories reverted cleanly before final diff (`R-246`).
 - [ ] Non-obvious lessons compounded into `MISTAKES.md`, ADRs, or automated lint/CI checks (`R-250`).
+
+<!-- devskill:eof path=agents/unified-agent-stacks.md read-check=f2cb4e -->

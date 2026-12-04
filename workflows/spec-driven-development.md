@@ -280,3 +280,5 @@ A cohesion question worth adding at the end: "What are the 3–5 most critical c
 - [ ] Tasks are ordered, `[P]`-marked and requirement-linked, with no orphaned code.
 - [ ] Analyze shows no CRITICAL findings, and coverage is 100% or the gaps are deferred explicitly.
 - [ ] Implementation ran the tests, halted on deviations, and reported observed results.
+
+<!-- devskill:eof path=workflows/spec-driven-development.md read-check=1e3ea5 -->

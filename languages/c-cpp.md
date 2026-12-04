@@ -334,3 +334,5 @@ MyClass& operator=(MyClass other) noexcept {
 ---
 
 *See also*: [`sections/systems-kernel/linux-kernel-driver.md`](../sections/systems-kernel/linux-kernel-driver.md) for kernel-space C programming, and [`languages/rust.md`](rust.md) for memory-safe systems programming.
+
+<!-- devskill:eof path=languages/c-cpp.md read-check=486af2 -->

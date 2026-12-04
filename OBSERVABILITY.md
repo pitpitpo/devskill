@@ -380,3 +380,5 @@ flowchart LR
 - [ ] Dashboards have owners and are reviewed monthly
 - [ ] Log retention policy documented and enforced
 - [ ] On-call rotation documented with escalation paths
+
+<!-- devskill:eof path=OBSERVABILITY.md read-check=4d9c07 -->

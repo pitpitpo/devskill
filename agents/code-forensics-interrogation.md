@@ -144,3 +144,5 @@ When an agent posts comments on a PR (replying to reviewers or summarizing bot t
 - [ ] Settled types, boundaries, and deep module signatures before writing implementation bodies (`R-236`).
 - [ ] Stripped 100% of failed exploratory theories and temporary instrumentation before commit (`R-246`).
 - [ ] Authored PR description problem-first with concrete CLI verification proof.
+
+<!-- devskill:eof path=agents/code-forensics-interrogation.md read-check=743892 -->

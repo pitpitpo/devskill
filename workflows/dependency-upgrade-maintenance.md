@@ -516,3 +516,5 @@ Rules:
 - [ ] Deprecation warnings fail the test run unless allowlisted with a ticket.
 - [ ] A runtime/platform EOL inventory exists and is checked automatically; nothing in production is past EOL.
 - [ ] The previous deployable artifact is retained through the bake period of each upgrade.
+
+<!-- devskill:eof path=workflows/dependency-upgrade-maintenance.md read-check=e61683 -->

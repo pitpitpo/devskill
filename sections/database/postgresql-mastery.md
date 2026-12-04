@@ -661,3 +661,5 @@ Column names differ slightly across major versions (older servers expose `total_
 - [ ] Tenant-scoped tables have RLS enabled *and forced*, and the application connects as a non-owner role without `BYPASSRLS`.
 - [ ] `pg_stat_statements` is installed and the top statements by total time are reviewed on a schedule.
 - [ ] No inactive replication slots or stale prepared transactions are retaining WAL or pinning the vacuum horizon.
+
+<!-- devskill:eof path=sections/database/postgresql-mastery.md read-check=375a47 -->

@@ -258,3 +258,5 @@ Electron desktop applications must integrate with the host OS lifecycle cleanly:
 - [ ] `app.requestSingleInstanceLock()` prevents duplicate processes.
 - [ ] No synchronous IPC (`sendSync`) used anywhere in the codebase.
 - [ ] Packaging builds pass cleanly with `electron-builder` or `@electron-forge/cli`.
+
+<!-- devskill:eof path=frameworks/desktop/electron.md read-check=78d126 -->

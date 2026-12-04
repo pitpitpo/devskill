@@ -857,3 +857,5 @@ function OrderTable({ orders, status }: { orders: Order[]; status: string | null
 - [ ] Sign-out and tenant switch clear the query cache, reset stores, purge persisted caches, and notify other tabs.
 - [ ] No tokens, personal data, or authorization decisions live in web storage, the URL, or dehydrated HTML beyond what the user may see.
 - [ ] Server and first client render agree: no browser-only values (storage, time zone, media queries) read during the initial render.
+
+<!-- devskill:eof path=sections/frontend/state-management.md read-check=289b95 -->

@@ -940,3 +940,5 @@ Rules: an unknown code falls back to a generic message and is logged — it neve
 - [ ] Error messages come from a locale catalogue keyed by stable codes, with plural-safe formatting and a generic fallback.
 - [ ] Schemas bound string lengths and collection sizes; unknown keys are stripped or rejected; cookie-authenticated mutations have CSRF protection.
 - [ ] Tests cover: schema unit tests (valid, invalid, boundary), server handler rejecting a payload that bypasses the client, duplicate submission producing one effect, and an end-to-end error-path run.
+
+<!-- devskill:eof path=sections/frontend/forms-validation.md read-check=aa9f7d -->

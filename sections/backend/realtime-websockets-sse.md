@@ -188,3 +188,5 @@ export function computeReconnectDelayMs(
 - [ ] Server sends heartbeats (`<= 25s`), cleans up subscriptions on disconnect, and handles `SIGTERM` drain gracefully.
 - [ ] Client reconnection implements exponential backoff with full jitter and replays missed events via `Last-Event-ID` / sequence cursor.
 - [ ] Multi-replica fan-out verified across >= 2 gateway instances connected via Redis/Valkey or NATS.
+
+<!-- devskill:eof path=sections/backend/realtime-websockets-sse.md read-check=7e196d -->

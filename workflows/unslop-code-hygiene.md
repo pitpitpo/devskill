@@ -198,3 +198,5 @@ Line 45: Potential null dereference when `user.profile` is undefined. Add non-nu
 ---
 
 *See also*: [`agents/poteto-discipline.md`](../agents/poteto-discipline.md) for surgical diff standards and [`workflows/code-review-standards.md`](code-review-standards.md) for PR review checklists.
+
+<!-- devskill:eof path=workflows/unslop-code-hygiene.md read-check=718956 -->

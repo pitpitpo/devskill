@@ -28,3 +28,5 @@ sections/systems-kernel/
    Multi-core Symmetric Multiprocessing (SMP) and out-of-order execution necessitate explicit memory barriers (`smp_mb()`, `smp_rmb()`, `smp_wmb()`) or atomic primitives (`atomic_t`, RCU).
 4. **User-Kernel Boundary Isolation**:
    Kernel code MUST NEVER directly dereference a user-space pointer. Memory transfers must use `copy_to_user()` and `copy_from_user()` to validate page permissions and prevent privilege escalation (Spectre/Meltdown mitigation).
+
+<!-- devskill:eof path=sections/systems-kernel/README.md read-check=035475 -->

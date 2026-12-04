@@ -956,3 +956,5 @@ let package = Package(
 - [ ] Layouts verified at the largest accessibility text size; `performAccessibilityAudit()` runs in UI tests.
 - [ ] Release build profiled on a device with Instruments for launch, scrolling, and memory on the main flows.
 - [ ] Composition root is the only place constructing live dependencies; feature modules depend on protocols only.
+
+<!-- devskill:eof path=frameworks/mobile/ios-swiftui.md read-check=b744c2 -->

@@ -662,3 +662,5 @@ CMD ["node", "dist/server.js"]
 ---
 
 *See also*: [`../frontend/react.md`](../frontend/react.md) for full-stack patterns, [`../../sections/testing-qa/integration-contract.md`](../../sections/testing-qa/integration-contract.md) for E2E strategies.
+
+<!-- devskill:eof path=frameworks/backend/express.md read-check=7fdcbc -->

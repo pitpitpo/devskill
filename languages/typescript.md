@@ -668,3 +668,5 @@ Before deploying TypeScript code to production, ensure every gate in this checkl
 - [ ] **Functional Error Handling**: Critical domain workflows return `Result<T, E>` rather than throwing untyped runtime exceptions.
 - [ ] **Prototype Pollution Guard**: Dynamic object merges are validated against strict schemas or run on `Object.create(null)` maps.
 - [ ] **Build Time Verification**: `tsc --build` / `tsgo --build` completes within the established CI timeout without unbounded memory growth.
+
+<!-- devskill:eof path=languages/typescript.md read-check=ba6042 -->

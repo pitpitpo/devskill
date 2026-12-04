@@ -598,3 +598,5 @@ Red flags: a sequential scan on a large table for a selective predicate (**R-107
 - [ ] `pg_stat_statements` (or equivalent) rankings are compared between load-test runs; hot-path plans were reviewed on realistic data.
 - [ ] Budgets (query count, bundle size, load-test thresholds) run in CI on the lane appropriate to their stability, and run summaries are retained for trend review.
 - [ ] Soak runs evaluate memory, connection, descriptor and disk trends, not only request latency.
+
+<!-- devskill:eof path=sections/testing-qa/performance-load-testing.md read-check=16dc3f -->

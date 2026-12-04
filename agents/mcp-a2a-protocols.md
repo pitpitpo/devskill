@@ -236,3 +236,5 @@ export async function handleGetInvoiceTool(
 - [ ] **Least Agency**: Destructive tools separated from read-only tools and gated behind explicit confirmation/HITL policy.
 - [ ] **Observability**: Every MCP tool call and A2A task emits OpenTelemetry GenAI spans with `traceparent` propagation and scrubbed arguments.
 - [ ] **Supply Chain**: All third-party MCP servers and skills pinned by immutable version/digest and audited before deployment.
+
+<!-- devskill:eof path=agents/mcp-a2a-protocols.md read-check=cca6ca -->

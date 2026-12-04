@@ -29,3 +29,5 @@ sections/data-engineering/
 3. **At-least-once delivery plus idempotent sinks**: duplicates are expected and absorbed by keys, not prevented by hope.
 4. **Schemas are contracts**: changes are compatibility-checked before producers deploy.
 5. **PII is classified at ingestion**, not discovered in a dashboard.
+
+<!-- devskill:eof path=sections/data-engineering/README.md read-check=c01f42 -->

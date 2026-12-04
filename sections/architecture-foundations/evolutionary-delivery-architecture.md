@@ -500,3 +500,5 @@ Quick selection guide:
 - [ ] Branches are short-lived (about a day or two) and incomplete capabilities are hidden behind feature flags.
 - [ ] The four delivery metrics are computed from deploy and incident records with written definitions, and reviewed as trends.
 - [ ] Accidental complexity and redundant abstractions are pruned before merging (`R-182`, `R-236`).
+
+<!-- devskill:eof path=sections/architecture-foundations/evolutionary-delivery-architecture.md read-check=f63e12 -->

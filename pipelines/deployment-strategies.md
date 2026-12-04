@@ -601,3 +601,5 @@ A shipped binary cannot be rolled back; users update on their own schedule, and 
 - [ ] Rollback has been exercised recently in a non-production environment.
 - [ ] Release flags have owners and removal dates; kill switches are tested.
 - [ ] Production deploys use immutable digests and pass signature/provenance verification.
+
+<!-- devskill:eof path=pipelines/deployment-strategies.md read-check=0efdc2 -->

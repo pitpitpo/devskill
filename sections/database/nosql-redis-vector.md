@@ -609,3 +609,5 @@ Limits that shape the design (verify current values in the service documentation
 - [ ] Outbox pattern or Change Data Capture (Debezium) is employed when syncing data between relational and vector/search stores.
 - [ ] DynamoDB/NoSQL tables have explicitly defined partition keys avoiding hot partitions, and every request-path read is a `GetItem`/`Query`, not a `Scan`.
 - [ ] MongoDB collections that the application depends on have schema validation, `majority` write concern for durable data, and bounded arrays.
+
+<!-- devskill:eof path=sections/database/nosql-redis-vector.md read-check=b5be07 -->

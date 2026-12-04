@@ -981,3 +981,5 @@ Use this quantifiable verification rubric during schema migrations, pull request
 - [ ] **Query Timeouts**: `statement_timeout` is configured at the user or database level to kill runaway queries before database saturation.
 - [ ] **Connection Pooling**: Applications access the database through a dedicated connection pooler (e.g., PgBouncer) configured with transaction pooling.
 - [ ] **Autovacuum Health**: Tables with high write/update volume have tuned autovacuum thresholds (`autovacuum_vacuum_scale_factor = 0.05`) to prevent dead tuple bloat.
+
+<!-- devskill:eof path=languages/sql.md read-check=084c8d -->

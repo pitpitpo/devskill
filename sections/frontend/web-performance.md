@@ -777,3 +777,5 @@ Performance and security interact in both directions: a strict CSP and Subresour
 - [ ] If a service worker exists: strategies are chosen per resource class, old caches are purged on activate, `sw.js` is not long-cached, and a kill switch is tested.
 - [ ] Pages are back/forward-cache eligible (no `unload` handlers) where the content allows.
 - [ ] Long-lived views pass a repeat-navigation heap check; every listener, timer, observer, and subscription has a cleanup path.
+
+<!-- devskill:eof path=sections/frontend/web-performance.md read-check=f4d2af -->

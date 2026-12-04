@@ -265,3 +265,5 @@ Logical replication does not carry DDL or sequence values in many versions, and 
 - [ ] Slot retention, replica lag and archive failures page someone.
 - [ ] Each replica read path documents its staleness tolerance.
 - [ ] Deletions are reapplied after restore.
+
+<!-- devskill:eof path=sections/database/backup-recovery-replication.md read-check=1cbec8 -->

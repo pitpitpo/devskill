@@ -145,3 +145,5 @@ Before finalizing an architectural recommendation:
 - [ ] **Failure Modes Detailed**: Worst-case partition or crash behavior documented for both options.
 - [ ] **Veto Constraints Checked**: Zero unencrypted PII, zero ephemeral storage for financial transactions.
 - [ ] **Decision Recorded**: Winning candidate documented in `decisions.md` with explicit rationale.
+
+<!-- devskill:eof path=agents/arena-evaluator.md read-check=84bb89 -->

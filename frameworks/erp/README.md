@@ -43,3 +43,5 @@ frameworks/erp/
 For cross-cutting ERP invariants, consult the dedicated enterprise sections:
 - [`../../sections/erp-enterprise/core-accounting-ledger.md`](../../sections/erp-enterprise/core-accounting-ledger.md) — Double-entry immutability, foreign currency revaluation, fiscal year closing, and PEPPOL/tax compliance.
 - [`../../sections/erp-enterprise/inventory-supply-chain.md`](../../sections/erp-enterprise/inventory-supply-chain.md) — Perpetual vs periodic inventory, FIFO valuation queues, landed costs, and batch/serial tracking.
+
+<!-- devskill:eof path=frameworks/erp/README.md read-check=43f66c -->

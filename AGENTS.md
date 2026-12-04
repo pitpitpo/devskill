@@ -4,18 +4,21 @@
 > **Applies To**: Claude Code, OpenAI Codex, Cursor, GitHub Copilot, Gemini CLI, and all autonomous coding agents operating in this repository or consuming `devskill`.  
 > **Skill Entrypoint**: [SKILL.md](SKILL.md) | **URL-Only Bootstrap**: [BOOTSTRAP.md](BOOTSTRAP.md) | **Detailed Agent Protocols**: [AGENT_PROTOCOLS.md](AGENT_PROTOCOLS.md)
 
-> **⚡ Given Only a URL to This Skill?** Follow [BOOTSTRAP.md](BOOTSTRAP.md) first: use a unique temporary directory for a shallow clone (if shell/git is available) or resolve `<RAW_BASE>/` via HTTP, then follow the progressive-disclosure read order below (load only the guides relevant to the task; never commit DevSkill files into the user's project).
+> **🛑 Mandatory first read: [START_HERE.md](START_HERE.md).** Every agent reads the core tier and every routed guide in full, to each file's `devskill:eof` marker, and reports a reading receipt. Partial reads count as not read.
+
+> **⚡ Given Only a URL to This Skill?** Follow [BOOTSTRAP.md](BOOTSTRAP.md) first: use a unique temporary directory for a shallow clone (if shell/git is available) or resolve `<RAW_BASE>/` via HTTP, then follow the mandatory read order below (never commit DevSkill files into the user's project).
 
 ---
 
-## 1. Progressive Disclosure Read Order
+## 1. Mandatory Read Order
 
-Use [SKILL.md](SKILL.md) as the standalone core and load only task-relevant material:
+Reading is complete or it does not count. See [START_HERE.md](START_HERE.md) for the full protocol.
 
-1. **Classify the task** with the routing procedure in `SKILL.md`. Run `python3 scripts/route.py --project <target> "<task>"` for a short reading list. Consult [ROUTING.md](ROUTING.md) when its detailed task categories or reading lists help; classification remains a judgment call.
-2. **Read only relevant safeguards** from [RULES.md](RULES.md) and [security.md](security.md). The catalog covers more rules than the bundled CI scan checks.
-3. **Select domain guides** from the chosen reading list. [index.json](index.json) is an optional lookup, not a required step.
-4. **Use supporting protocols only when applicable**: [agents/zero-missed-requirements.md](agents/zero-missed-requirements.md) and `scripts/req-ledger.py` for complex tasks; [agents/software-factory.md](agents/software-factory.md) or [agents/agentic-sdlc-harness-architecture.md](agents/agentic-sdlc-harness-architecture.md) for factory/harness work; [agents/unified-agent-stacks.md](agents/unified-agent-stacks.md), [agents/code-forensics-interrogation.md](agents/code-forensics-interrogation.md), or [AGENT_PROTOCOLS.md](AGENT_PROTOCOLS.md) when their subjects apply. The ledger tracks identified requirements and attestations; it cannot guarantee completeness or independently verify evidence.
+1. **Read the core tier in full**: [START_HERE.md](START_HERE.md), [SKILL.md](SKILL.md), [AGENT_PROTOCOLS.md](AGENT_PROTOCOLS.md), [MISTAKES.md](MISTAKES.md), [RULES.md](RULES.md), [security.md](security.md), [DEFINITION_OF_DONE.md](DEFINITION_OF_DONE.md). `python3 scripts/read-receipt.py manifest --tier core` prints the list.
+2. **Classify the task** with the routing procedure in `SKILL.md`. Run `python3 scripts/read-receipt.py manifest --tier task --project <target> "<task>"`; read every listed guide and the whole [ROUTING.md](ROUTING.md) reading list of the archetype you pick, each in full.
+3. **Whole library on request**: when the user asks you to read all of DevSkill, or you are changing DevSkill itself, read every file (`manifest --tier all`, in batches; subagents allowed if each returns receipt lines).
+4. **Verify the receipt** with `python3 scripts/read-receipt.py verify ...` and include it in your reports.
+5. **Apply supporting protocols when their subjects apply** (and read them in full): [agents/zero-missed-requirements.md](agents/zero-missed-requirements.md) and `scripts/req-ledger.py` for complex tasks; [agents/software-factory.md](agents/software-factory.md) or [agents/agentic-sdlc-harness-architecture.md](agents/agentic-sdlc-harness-architecture.md) for factory/harness work; [agents/unified-agent-stacks.md](agents/unified-agent-stacks.md), [agents/code-forensics-interrogation.md](agents/code-forensics-interrogation.md), or [AGENT_PROTOCOLS.md](AGENT_PROTOCOLS.md) when their subjects apply. The ledger tracks identified requirements and attestations; it cannot guarantee completeness or independently verify evidence.
 
 ---
 
@@ -42,6 +45,9 @@ Use [SKILL.md](SKILL.md) as the standalone core and load only task-relevant mate
 | **Run CI Quality Gate Scan (Repo)** | `./scripts/ci-gate.sh` |
 | **Run CI Quality Gate Scan (Staged)** | `./scripts/ci-gate.sh --staged` |
 | **Select Guides for a Task** | `python3 scripts/route.py --project <target> "<task>"` |
+| **Print Mandatory Reading List** | `python3 scripts/read-receipt.py manifest --tier core\|task\|all [--project <target>] "<task>"` |
+| **Verify a Reading Receipt** | `python3 scripts/read-receipt.py verify --tier task --project <target> --task "<task>" receipt.txt` |
+| **Refresh / Check Read-Check Markers** | `python3 scripts/read-receipt.py stamp` / `python3 scripts/read-receipt.py check` |
 | **File / Search / Lint Solution Records** | `python3 scripts/compound-solution.py new\|search\|check` |
 | **Recite Open Requirements & Negative Rules** | `python3 scripts/req-ledger.py recite .devskill/requirements.json` |
 | **Emit SatisFix Deviation & Fresh Audit Prompt** | `python3 scripts/req-ledger.py audit-prompt .devskill/requirements.json` |
@@ -55,3 +61,5 @@ Use [SKILL.md](SKILL.md) as the standalone core and load only task-relevant mate
 Every completed task MUST satisfy the Dual-Threshold Ship Gate in [DEFINITION_OF_DONE.md](DEFINITION_OF_DONE.md):
 - **Total Score ≥ 95 / 100** AND **Every individual category ≥ 9.0 / 10 relative**.
 - All verification commands executed cleanly with **Exit Code 0**.
+
+<!-- devskill:eof path=AGENTS.md read-check=c7114b -->

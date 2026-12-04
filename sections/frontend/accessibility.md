@@ -950,3 +950,5 @@ function DropdownMenu({ trigger, items }: DropdownMenuProps) {
 | **Missing Form Input Labels** | Relying solely on `placeholder="..."` | Screen readers cannot announce field purpose when input contains text | Provide an explicit `<label htmlFor="id">` or `aria-label` |
 | **Outline None Without Custom Focus Ring** | `outline: none` in CSS | Keyboard users lose all visual focus indicator while tabbing | Use Tailwind `focus-visible:ring-2 focus-visible:ring-primary` |
 | **Color as Sole Information Channel** | Indicating error states only with red text | Inaccessible to colorblind users | Pair color with text labels, icons, and `aria-invalid="true"` |
+
+<!-- devskill:eof path=sections/frontend/accessibility.md read-check=adde10 -->

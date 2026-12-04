@@ -281,3 +281,5 @@ WHERE c.relkind IN ('r', 'p') AND NOT (c.relrowsecurity AND c.relforcerowsecurit
 - [ ] Money carries a currency; instants are `timestamptz`.
 - [ ] Soft-deleted and audit data have a purge schedule.
 - [ ] Cache keys, jobs, files and search include the tenant.
+
+<!-- devskill:eof path=sections/database/data-modeling-multitenancy.md read-check=194c2c -->

@@ -180,3 +180,5 @@ if __name__ == "__main__":
 - [ ] Deterministic verification commands and test scripts bundled in `scripts/`.
 - [ ] Invariant rules, prohibited actions, and golden rules explicitly stated.
 - [ ] Schema, links, and syntax pass `validate-skill.py` with 0 errors.
+
+<!-- devskill:eof path=agents/skill-creator-evaluator.md read-check=38feac -->

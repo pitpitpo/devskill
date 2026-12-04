@@ -291,3 +291,5 @@ global:auth:rate_limit:ip:192.168.1.1
 - [ ] Commands with $O(N)$ complexity (`KEYS`, `FLUSHALL`, `HGETALL` on unbounded sets) are forbidden and blocked via CI linting and Redis command renaming.
 - [ ] Cache client includes OpenTelemetry tracing spans recording `hit`, `miss`, and `recompute_duration`.
 - [ ] Serialization avoids massive JSON payloads; payload sizes are monitored and alert if $> 500	ext{ KB}$.
+
+<!-- devskill:eof path=sections/backend/caching-strategies.md read-check=fddc62 -->

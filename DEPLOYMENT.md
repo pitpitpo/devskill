@@ -369,3 +369,5 @@ kubectl rollout undo deployment/api-server --to-revision=3
 - [ ] Pod topology spread prevents single-zone failures
 - [ ] Monitoring alerts configured for deployment metrics
 - [ ] Deployment runbook documented and tested
+
+<!-- devskill:eof path=DEPLOYMENT.md read-check=b85a0f -->

@@ -527,3 +527,5 @@ Reachability tooling: language-aware scanners that analyse call graphs (for exam
 - [ ] Deployment (or admission control) verifies signature, signer identity, issuer, and provenance, and rejects on failure; break-glass is documented and logged.
 - [ ] Scanner findings are triaged by reachability and exposure; "not affected" decisions are VEX statements with justification and reviewer.
 - [ ] Stored SBOMs of deployed versions are re-scanned on a schedule, and response targets per class are written down.
+
+<!-- devskill:eof path=sections/security/supply-chain-security.md read-check=1ad749 -->

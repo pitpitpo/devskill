@@ -380,3 +380,5 @@ A screenshot alone does not prove an interactive flow works. When there is no br
 ## 6. Next Steps & Recommended Follow-ups
 - [Immediate follow-up actions or deployment considerations]
 ```
+
+<!-- devskill:eof path=AGENT_PROTOCOLS.md read-check=de0ad6 -->

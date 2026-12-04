@@ -295,3 +295,5 @@ Every project plugs into the exact same 5-stage factory pipeline by implementing
 - [ ] Production container images are rootless, pinned by `@sha256` digest, scanned (0 Critical/High), accompanied by an SBOM + SLSA provenance, and signed with Cosign.
 - [ ] Cluster admission enforces OPA/Kyverno policies and rejects unsigned or mutable-tag deployments.
 - [ ] Progressive delivery runs automated Prometheus/OTel Golden-Signal analysis and triggers automatic rollback on SLO breach.
+
+<!-- devskill:eof path=pipelines/software-factory-pipeline.md read-check=cb8211 -->

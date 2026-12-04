@@ -682,3 +682,5 @@ actionlint
 - [ ] Required PR checks complete within the team's stated time budget, and the budget is tracked.
 - [ ] Self-hosted runners, if any, are ephemeral, network-isolated, and not attached to public repositories.
 - [ ] `actionlint` (and a workflow security linter) run in CI on changes under `.github/`.
+
+<!-- devskill:eof path=pipelines/github-actions.md read-check=73e3fc -->

@@ -270,3 +270,5 @@ Before an agent operating under the Ralph Loop may declare completion:
 - [ ] **Full Regression Suite**: All test suites pass cleanly with exit code 0 (`npm test`, `pytest`, or `go test ./...`).
 - [ ] **Linter / Formatter**: Zero warnings or errors under repository linter.
 - [ ] **Sentinel Emitted**: Final output contains the explicit completion promise `<promise>COMPLETE</promise>`.
+
+<!-- devskill:eof path=agents/ralph-reconciler-loop.md read-check=580f55 -->

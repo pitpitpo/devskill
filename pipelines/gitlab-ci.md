@@ -916,3 +916,5 @@ Before merging any `.gitlab-ci.yml` change, verify:
 - [GitLab CI/CD YAML Reference](https://docs.gitlab.com/ee/ci/yaml/)
 - [GitLab CI/CD Best Practices](https://docs.gitlab.com/ee/ci/pipelines/pipeline_efficiency.html)
 - Cross-reference: `../workflows/feature-flags.md` for integrating feature flag evaluation into deployment gates
+
+<!-- devskill:eof path=pipelines/gitlab-ci.md read-check=b50d58 -->

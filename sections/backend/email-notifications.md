@@ -593,3 +593,5 @@ Other channels have the same loop: **push** — when APNs or FCM reports a token
 - [ ] Endpoints that trigger messages to arbitrary addresses or numbers are rate limited per sender, recipient, and IP, and do not reveal whether an account exists.
 - [ ] Non-production environments cannot deliver to real recipients; tests assert on captured messages and exercise the bounce/complaint path.
 - [ ] Dashboards and alerts cover queue age, send latency, bounce rate, complaint rate, and provider errors per stream.
+
+<!-- devskill:eof path=sections/backend/email-notifications.md read-check=c6cb97 -->

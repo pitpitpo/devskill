@@ -339,3 +339,5 @@ it('enforces idempotency and tenant scoping when creating an invoice', function 
 - [ ] `vendor/bin/phpstan analyse` (Larastan Level 8–9) passes with 0 errors.
 - [ ] `vendor/bin/pint --test` and `vendor/bin/pest --parallel` pass with exit code 0.
 - [ ] Production build caches config/routes/events/views and runs `composer audit` clean.
+
+<!-- devskill:eof path=frameworks/backend/laravel.md read-check=cc7e17 -->

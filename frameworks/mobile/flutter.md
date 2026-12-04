@@ -1312,3 +1312,5 @@ Before shipping a Flutter production app, verify:
 | Background Work | `workmanager` | `^0.7.0` |
 | Analytics & Crash | `firebase_analytics` + `sentry_flutter` | `^11.4.0` / `^8.14.0` |
 | Linting | `very_good_analysis` | `^7.0.0` |
+
+<!-- devskill:eof path=frameworks/mobile/flutter.md read-check=f0f97d -->

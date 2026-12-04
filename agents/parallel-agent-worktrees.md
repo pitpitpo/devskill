@@ -250,3 +250,5 @@ Run the same plan in N workspaces, each on a different agent or variant. Each wr
 - [ ] Merge refuses a moved base; rebase uses the fork point; conflict prompt sets `GIT_EDITOR=true`.
 - [ ] Every change reaches main through a reviewed PR; workspaces are archived after merge.
 - [ ] Agents run in a sandbox when permissions are skipped; the localhost server checks Host and Origin.
+
+<!-- devskill:eof path=agents/parallel-agent-worktrees.md read-check=76f6db -->

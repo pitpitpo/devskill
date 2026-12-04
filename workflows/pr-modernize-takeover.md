@@ -216,3 +216,5 @@ Before pushing a modernized or taken-over PR:
 - [ ] **Range-Diff Verified**: `git range-diff` confirms no missing or reintroduced behaviors.
 - [ ] **Clean Test Suite**: All unit, integration, and lint checks pass cleanly with exit code 0.
 - [ ] **Force-With-Lease**: Branch updated exclusively using `--force-with-lease`.
+
+<!-- devskill:eof path=workflows/pr-modernize-takeover.md read-check=392bbc -->

@@ -557,3 +557,5 @@ Escalate from per-PR to a full session when the change introduces a new element 
 - [ ] Cross-tenant negative tests cover read, write, list/export, and cache paths, and return responses indistinguishable from "not found".
 - [ ] The pull request template contains the security-impact block, and PRs touching the triggers in §1 fill it in.
 - [ ] The register's `reviewed` date is within the agreed interval, and the diagram matches what is deployed.
+
+<!-- devskill:eof path=sections/security/threat-modeling.md read-check=28762f -->

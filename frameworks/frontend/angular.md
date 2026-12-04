@@ -362,3 +362,5 @@ For components, set inputs with `fixture.componentRef.setInput(...)` and `await 
 - [ ] Zero raw `.subscribe()` leaks (all subscriptions use `toSignal()` or `takeUntilDestroyed()`).
 - [ ] Heavy below-the-fold widgets wrapped in `@defer (on viewport)` with incremental hydration.
 - [ ] Unit/component tests (`ng test` / Vitest + `@testing-library/angular`) and Playwright E2E pass with Exit Code `0`.
+
+<!-- devskill:eof path=frameworks/frontend/angular.md read-check=21b157 -->

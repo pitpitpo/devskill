@@ -707,3 +707,5 @@ Before publishing Go microservices and libraries to production, verify every req
 - [ ] **Server Timeouts**: All `http.Server` instances configure explicit `ReadHeaderTimeout`, `ReadTimeout`, `WriteTimeout`, and `IdleTimeout`.
 - [ ] **Graceful Termination**: OS signals (`SIGINT`, `SIGTERM`) trigger coordinated server and worker drainage without dropped requests.
 - [ ] **Memory Limits**: Containerized environments specify `GOMEMLIMIT` at 80%–85% of cgroup RAM limits.
+
+<!-- devskill:eof path=languages/golang.md read-check=47db5b -->

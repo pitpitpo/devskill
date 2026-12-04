@@ -155,3 +155,5 @@ When a module experiences radically different scaling requirements or requires a
 - [ ] Cross-domain writes utilize asynchronous domain events rather than direct mutation calls.
 - [ ] Circular dependencies between modules are strictly zero.
 - [ ] Public API contracts (`index.ts`) expose only scalar DTOs and interface abstractions.
+
+<!-- devskill:eof path=scaffolding/templates/enterprise-modular-monolith.md read-check=35432e -->

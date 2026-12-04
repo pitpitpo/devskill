@@ -21,3 +21,5 @@ This directory provides evergreen, idiomatic conventions, strict type standards,
 - [`c-cpp.md`](c-cpp.md): Modern ISO C & C++, RAII lifetimes, `std::span`/`std::expected`, lock-free/atomic concurrency, AddressSanitizer/UBSan, and systems memory safety.
 - [`sql.md`](sql.md): ANSI SQL, CTEs, Window functions, index-friendly SARGable predicates, keyset pagination, and ACID transaction isolation & locking.
 - [`shell-bash.md`](shell-bash.md): Strict Bash (`set -Eeuo pipefail`) & portable POSIX `sh`, safe quoting & array expansion, `mktemp` + `trap` cleanup, atomic writes, command injection defense, `shellcheck`, `shfmt`, and `bats-core`.
+
+<!-- devskill:eof path=languages/README.md read-check=9dcab4 -->

@@ -27,3 +27,5 @@ The MIT License: permission is hereby granted, free of charge, to any person obt
 Apache License 2.0: see <https://www.apache.org/licenses/LICENSE-2.0>. Under section 4(b), we state that the material adapted from the Apache-2.0 projects above was modified: it was paraphrased, restructured and corrected.
 
 CC0 1.0 Universal: see <https://creativecommons.org/publicdomain/zero/1.0/>.
+
+<!-- devskill:eof path=THIRD_PARTY_NOTICES.md read-check=8ad987 -->

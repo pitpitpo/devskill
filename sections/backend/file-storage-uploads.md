@@ -537,3 +537,5 @@ Delivery rules:
 - [ ] Lifecycle rules abort incomplete multipart uploads, expire quarantine leftovers, and manage non-current versions; retention and erasure windows are documented.
 - [ ] Per-tenant quotas are reserved atomically, reconciled against storage inventory, and ticket issuance is rate limited.
 - [ ] Orphan detection (objects without rows, rows without objects) runs on a schedule and is monitored.
+
+<!-- devskill:eof path=sections/backend/file-storage-uploads.md read-check=666667 -->

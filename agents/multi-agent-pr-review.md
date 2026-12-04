@@ -292,3 +292,5 @@ Don't pin model names in skill bodies; guidance goes stale faster than defaults 
 - [ ] Untrusted-content block present in every agent prompt; tampering attempts reported.
 - [ ] Posting or approval only on the user's request, with the LGTM scope stated.
 - [ ] Delegate failures reported honestly; nothing ghost-written.
+
+<!-- devskill:eof path=agents/multi-agent-pr-review.md read-check=763a46 -->

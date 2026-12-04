@@ -493,3 +493,5 @@ Before shipping a Next.js 15/16 application to production:
 - [ ] **Granular Invalidation**: Data updates use `'use cache'` + `updateTag()` / `revalidateTag()` targeting specific entities, not global `revalidatePath('/')`.
 - [ ] **Streaming Fallbacks**: Dynamic routes wrap slow data components in `<Suspense fallback={<Skeleton />}>`.
 - [ ] **Clean Build**: `npm run build` succeeds with zero TypeScript type errors and zero hydration mismatch warnings.
+
+<!-- devskill:eof path=frameworks/frontend/nextjs.md read-check=db58d1 -->

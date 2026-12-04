@@ -624,3 +624,5 @@ Use during code review of any change touching a request path, a data store, or a
 | Classification, minimization, retention, export/erasure, pseudonymization, field encryption, log redaction | [`sections/security/privacy-data-protection.md`](sections/security/privacy-data-protection.md) |
 | OAuth/OIDC, passkeys, sessions, JWT verification, RBAC/ABAC/ReBAC, PostgreSQL RLS | [`sections/backend/auth-identity-iam.md`](sections/backend/auth-identity-iam.md) |
 | MCP / A2A protocol security | [`agents/mcp-a2a-protocols.md`](agents/mcp-a2a-protocols.md) |
+
+<!-- devskill:eof path=security.md read-check=7334c0 -->

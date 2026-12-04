@@ -253,3 +253,5 @@ What other options were evaluated and why were they rejected?
 - [ ] ADRs recorded for significant decisions
 - [ ] Cache strategy documented with invalidation plan
 - [ ] Multi-tenant isolation tested with negative tests
+
+<!-- devskill:eof path=ARCHITECTURE.md read-check=c39337 -->

@@ -587,3 +587,5 @@ end
 - [ ] Public functions and behaviours have `@spec`/`@callback`; structs with required fields use `@enforce_keys`.
 - [ ] Tests are `async: true` unless a documented shared resource prevents it; external boundaries are mocked through behaviours with `verify_on_exit!`; no `Process.sleep` in tests.
 - [ ] Runtime configuration is read in `config/runtime.exs`; no secrets are compiled into the release.
+
+<!-- devskill:eof path=languages/elixir.md read-check=936f33 -->

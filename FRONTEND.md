@@ -331,3 +331,5 @@ Every frontend client release—whether deployed as a web bundle, mobile app bin
 - [ ] **Client Security Boundary**: Session tokens stored securely (`HttpOnly` cookies on web, Keychain/Keystore on mobile, capability-isolated IPC on desktop); zero unescaped ANSI injection on TUI; client form validation mirrored authoritatively on backend.
 - [ ] **Internationalization & RTL**: Zero hardcoded strings; dates/numbers formatted via native locale engines; layouts mirror seamlessly in RTL languages without horizontal clipping.
 - [ ] **Automated Test Gate**: Static typecheck, linter, unit/component tests, and E2E integration test journeys pass with Exit Code `0`.
+
+<!-- devskill:eof path=FRONTEND.md read-check=c470dc -->

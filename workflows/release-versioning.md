@@ -162,3 +162,5 @@ jobs:
 - [ ] CHANGELOG.md is generated deterministically from commit metadata.
 - [ ] Container images and binary artifacts are tagged with both SemVer (`v1.2.1`) and git commit SHA.
 - [ ] Release pipelines publish provenance attestations and SBOMs (Software Bill of Materials).
+
+<!-- devskill:eof path=workflows/release-versioning.md read-check=cf127f -->

@@ -235,3 +235,5 @@ Before declaring a Sol Loop complete and ready to ship:
 - [ ] **Zero Diff Bloat**: `git diff --shortstat` confirms the diff remained surgical and minimal.
 - [ ] **Full Test Suite Clean**: Full regression tests pass cleanly with exit code 0.
 - [ ] **PR Trailer Attached**: PR description contains `Reviewed with sol-loop: <N> rounds with <model>. Sol verdict: approved`.
+
+<!-- devskill:eof path=agents/sol-loop.md read-check=07507b -->

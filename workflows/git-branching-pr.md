@@ -164,3 +164,5 @@ Use tools like `gh-stack` or Graphite to manage git branch rebasing automaticall
 - [ ] Commit titles conform strictly to Conventional Commits format (`type(scope): description`).
 - [ ] All PRs pass automated CI lint, typecheck, and unit test gates before review.
 - [ ] Merge queue is enabled on the primary repository trunk branch.
+
+<!-- devskill:eof path=workflows/git-branching-pr.md read-check=ffd76c -->

@@ -262,3 +262,5 @@ Billing data lags by hours, so alerts do not stop runaway spend. Quotas, concurr
 - [ ] LLM features have per-tenant budgets reserved before calls.
 - [ ] Infrastructure PRs show a cost delta with stated assumptions.
 - [ ] Each saving was checked against reliability and quality.
+
+<!-- devskill:eof path=sections/devops-infrastructure/finops-cost-engineering.md read-check=8151b6 -->

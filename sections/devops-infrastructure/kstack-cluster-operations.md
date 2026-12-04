@@ -161,3 +161,5 @@ kubectl delete all -A -l app.kubernetes.io/managed-by=devskill-debug
 - [ ] Verified default-deny `NetworkPolicy` coverage and zero blackholed `EndpointSlice` targets.
 - [ ] Checked missing resource requests/limits and deprecated Kubernetes APIs prior to upgrades.
 - [ ] Confirmed zero leftover `managed-by=devskill-debug` pods, jobs, or local diagnostic dumps.
+
+<!-- devskill:eof path=sections/devops-infrastructure/kstack-cluster-operations.md read-check=d1a42a -->

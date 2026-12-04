@@ -161,3 +161,5 @@ Controlled RCT evidence (Shen & Tamkin) documents a **17 percentage-point compre
 ---
 
 *See also*: [`agents/zero-missed-requirements.md`](zero-missed-requirements.md), [`agents/mcp-a2a-protocols.md`](mcp-a2a-protocols.md), [`agents/unified-agent-stacks.md`](unified-agent-stacks.md), [`security.md`](../security.md), and [`scripts/req-ledger.py`](../scripts/req-ledger.py).
+
+<!-- devskill:eof path=agents/agentic-sdlc-harness-architecture.md read-check=ee1ff3 -->

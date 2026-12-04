@@ -533,3 +533,5 @@ A game-day plan states: hypothesis ("failing over checkout takes under 30 minute
 - [ ] A failover game day for Tier 1 services has been executed within the agreed cadence, and achieved RTO/RPO are recorded.
 - [ ] Post-drill actions are tracked to completion and the drill is repeated after significant fixes.
 - [ ] Third-party integrations accept traffic from the recovery site, and a degraded mode exists for each critical vendor outage.
+
+<!-- devskill:eof path=sections/devops-infrastructure/disaster-recovery-business-continuity.md read-check=eb4989 -->

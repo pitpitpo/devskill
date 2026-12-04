@@ -193,3 +193,5 @@ Reject and refactor any UI exhibiting these common failure modes:
 - [ ] Responsive behavior tested at `320px`, `768px`, `1280px`, and `1920px` with zero horizontal overflow (`scrollWidth <= clientWidth`).
 - [ ] Dark mode and `prefers-reduced-motion: reduce` verified visually and in automated Playwright/axe checks.
 - [ ] Visual regression snapshots (Playwright `toHaveScreenshot()` or Chromatic) protect core design system primitives in CI.
+
+<!-- devskill:eof path=sections/frontend/design-systems-ui-craft.md read-check=626013 -->

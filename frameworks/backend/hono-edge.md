@@ -284,3 +284,5 @@ describe('POST /api/v1/invoices', () => {
 - [ ] Routes are chained and `export type AppType` compiles cleanly with `hc<AppType>` consumers.
 - [ ] Post-response tasks use `c.executionCtx.waitUntil(...)` and SSE streams handle `stream.onAbort(...)`.
 - [ ] `tsc --noEmit` and `vitest run` pass with 0 errors using `app.request()` / Workers pool tests.
+
+<!-- devskill:eof path=frameworks/backend/hono-edge.md read-check=86dd6c -->

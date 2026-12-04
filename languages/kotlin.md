@@ -265,3 +265,5 @@ class BillingControllerTest {
 - [ ] `detekt` and `ktlintCheck` pass with 0 violations.
 - [ ] Flow state transitions are verified using Turbine (`app.cash.turbine`) without real wall-clock sleeps.
 - [ ] Dependency vulnerability audit (`dependencyCheckAnalyze` or OWASP/Trivy scan) passes cleanly.
+
+<!-- devskill:eof path=languages/kotlin.md read-check=f9fa16 -->

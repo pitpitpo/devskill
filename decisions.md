@@ -786,3 +786,5 @@ Starter layouts: [`fullstack-nextjs-fastapi.md`](scaffolding/templates/fullstack
 - [ ] The choice sits behind an interface or standard that keeps the exit affordable.
 - [ ] A fitness function or test guards the decision where one is possible (`R-244`).
 - [ ] No version number was assumed from memory; current stable/LTS was verified (`R-281`, `R-282`).
+
+<!-- devskill:eof path=decisions.md read-check=dde912 -->

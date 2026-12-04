@@ -221,3 +221,5 @@ exec "$@"
 - [ ] Every temporary file/directory is created via `mktemp` and cleaned up in a `trap ... EXIT` handler.
 - [ ] Zero `eval` invocations on external data, zero unquoted variable expansions, and `--` guards before dynamic operands.
 - [ ] Critical scripts have automated `bats-core` unit tests covering both success and error exit codes.
+
+<!-- devskill:eof path=languages/shell-bash.md read-check=9122c8 -->

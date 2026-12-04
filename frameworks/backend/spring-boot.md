@@ -680,3 +680,5 @@ ENTRYPOINT ["java", \
 ---
 
 *See also*: [`./express.md`](./express.md) for Node.js comparison, [`../../sections/database/postgresql-mastery.md`](../../sections/database/postgresql-mastery.md) for advanced PostgreSQL patterns.
+
+<!-- devskill:eof path=frameworks/backend/spring-boot.md read-check=b08802 -->

@@ -261,3 +261,5 @@ git commit -m "perf: add redis cache, rewrite query in raw SQL, use uvloop, and 
 ---
 
 *See also*: [`sections/frontend/web-performance.md`](../sections/frontend/web-performance.md) for Core Web Vitals and [`agents/blast-radius-verification.md`](blast-radius-verification.md) for verifying change safety.
+
+<!-- devskill:eof path=agents/hillclimbing-optimization.md read-check=c48fb0 -->

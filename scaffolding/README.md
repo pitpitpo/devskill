@@ -16,3 +16,5 @@ This directory provides plug-and-play production configurations and architectura
   - [`enterprise-modular-monolith.md`](templates/enterprise-modular-monolith.md): Enterprise Modular Monolith pattern.
   - [`fullstack-nextjs-fastapi.md`](templates/fullstack-nextjs-fastapi.md): Fullstack Next.js + FastAPI blueprint.
   - [`saas-multi-tenant.md`](templates/saas-multi-tenant.md): Multi-tenant SaaS architecture blueprint with RLS isolation.
+
+<!-- devskill:eof path=scaffolding/README.md read-check=cf861f -->

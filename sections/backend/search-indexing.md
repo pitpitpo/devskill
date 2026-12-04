@@ -563,3 +563,5 @@ Hybrid rules: apply the **same tenant and permission filters to both retrievers*
 - [ ] A judged query set with offline metrics gates changes to analyzers, mappings, and query construction; online metrics (CTR, zero-result rate, reformulations) are tracked.
 - [ ] Indexing lag and search latency are monitored with alerts; search failures degrade gracefully with an explicit message.
 - [ ] The search cluster is private, authenticated, TLS-protected, uses separate read/write credentials, and stores no fields the product does not need.
+
+<!-- devskill:eof path=sections/backend/search-indexing.md read-check=3499c5 -->

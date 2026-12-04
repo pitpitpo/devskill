@@ -4,7 +4,7 @@
 > **Applicability**: All Autonomous AI Agents, Coding Assistants, and Software Engineers across all repositories, programming languages, and runtime environments.  
 > **Enforcement**: Automated CI/CD pipelines, Pre-commit hooks, Static Analysis (AST), Runtime assertions, and Mandatory Code Review gates.  
 > **Specification Standard**: RFC 2119 Key Words (`MUST`, `MUST NOT`, `REQUIRED`, `SHALL`, `SHALL NOT`, `SHOULD`, `SHOULD NOT`, `RECOMMENDED`, `MAY`).  
-> **Version Policy**: Evergreen Standard (Rules R-001 through R-282 Active — Verify runtime/framework versions dynamically per R-281 & R-282)
+> **Version Policy**: Evergreen Standard (Rules R-001 through R-283 Active — Verify runtime/framework versions dynamically per R-281 & R-282)
 
 ---
 
@@ -34,7 +34,7 @@
 23. [Desktop & Terminal Frontend Engineering Invariants (R-273 to R-274)](#23-desktop--terminal-frontend-engineering-invariants)
 24. [Autonomous Dogfooding, Skill Engineering & Knowledge Compounding (R-275 to R-277)](#24-autonomous-dogfooding-skill-engineering--knowledge-compounding)
 25. [Autonomous Software Factory & Automated Production Assembly Line (R-278 to R-280)](#25-autonomous-software-factory--automated-production-assembly-line)
-26. [Evergreen Knowledge & Dynamic Version Verification (R-281 to R-282)](#26-evergreen-knowledge--dynamic-version-verification)
+26. [Evergreen Knowledge & Dynamic Version Verification (R-281 to R-283)](#26-evergreen-knowledge--dynamic-version-verification)
 27. [Automated CI Gate Scan Patterns](#27-automated-ci-gate-scan-patterns)
 
 ---
@@ -403,7 +403,7 @@
 
 - **R-261 [Frozen Atomic JSON Requirement Ledger]**: Any engineering task containing ≥ 4 distinct requirements, spanning multiple subsystems, or carrying strict negative constraints ("MUST NOT do X", "preserve Y") MUST extract every explicit, implicit, edge-case, and negative requirement into a machine-readable JSON ledger (`passes: false` by default) and seal its canonical SHA-256 `spec_hash` via [`scripts/req-ledger.py`](scripts/req-ledger.py) (`init` → `add` → `freeze`) BEFORE writing code. Editing or deleting frozen criteria without an explicit, human-authorized `--amend --reason` audit entry is strictly forbidden (see [`agents/zero-missed-requirements.md`](agents/zero-missed-requirements.md)).
 - **R-262 [Single-Slice Incremental Execution]**: Complex multi-requirement tasks MUST be implemented incrementally—one cohesive requirement slice at a time with targeted verification and atomic commits—rather than attempting monolithic single-pass generation that drops secondary details and edge cases.
-- **R-263 [Attention Recitation & Context Rot Hygiene]**: Across multi-turn sessions, agents MUST run `req-ledger.py recite` at milestone boundaries (every 5–8 tool calls) to pull open `negative` constraints and the next `REQ-*` into the recency window, restrict DevSkill reads to the 3–5 files prescribed by [`ROUTING.md`](ROUTING.md), offload verbose logs (> 150 lines) to disk, and isolate noisy exploration in fresh-context subagents.
+- **R-263 [Attention Recitation & Context Rot Hygiene]**: Across multi-turn sessions, agents MUST run `req-ledger.py recite` at milestone boundaries (every 5–8 tool calls) to pull open `negative` constraints and the next `REQ-*` into the recency window, read the DevSkill files required by [`START_HERE.md`](START_HERE.md) completely (R-283) and keep per-file notes instead of re-loading them, offload verbose logs (> 150 lines) to disk, and isolate noisy exploration in fresh-context subagents.
 - **R-264 [Proof-Bound Default-FAIL Completion Gate]**: Requirements remain `passes: false` until verified via `req-ledger.py verify` with concrete touched files, exact executed command, `exit_code == 0`, and non-empty observed output. When an active requirement ledger exists, the agent MUST NOT declare completion until `python3 scripts/req-ledger.py gate <ledger.json> --require-frozen` exits with code `0`.
 - **R-265 [Fresh-Context Read-Only Evaluator Audit]**: Before completing a complex multi-requirement task, an independent read-only review pass (fresh context window, zero write tools) MUST verify every frozen `REQ-001..REQ-NNN`—especially `negative` and `edge_case` items—directly against `git diff` and real execution logs (Spec Compliance before Code Quality, complementing **R-248**).
 - **R-266 [Objective-Aligned Deviation Elicitation Against Specification Satisficing]**: Before declaring any multi-requirement task complete, the verification pass MUST run non-judgmental objective-aligned elicitation (`python3 scripts/req-ledger.py audit-prompt <ledger.json>`) enumerating every place the implementation diverged from, simplified, or approximated any frozen requirement—catching rationalized shortcuts (`SatisFix`) invisible to generic self-review.
@@ -448,6 +448,7 @@
 
 - **R-281 [Evergreen Guidance & Zero Hardcoded Version Assumptions]**: DevSkill principles, architectures, and idioms are evergreen and version-agnostic; any software version numbers or API milestones cited in guides serve purely as historical capability references—NEVER as authoritative defaults. Agents MUST NOT assume a version mentioned in documentation is the latest or appropriate release for a target project.
 - **R-282 [Manifest-First & Live Stable/LTS Version Resolution]**: Before scaffolding, upgrading, or pinning any language, runtime, framework, container base image, CI action, or dependency, agents MUST inspect the target repository's existing manifests/lockfiles first, and for greenfield or upgrade decisions MUST dynamically verify the current official stable or LTS release from live registries/documentation (pinning exact lockfiles and SHA-256 digests at build time rather than relying on stale training-cutoff or skill-embedded version numbers).
+- **R-283 [Mandatory Complete Reading of DevSkill Guidance]**: Before acting on DevSkill, agents MUST read the core tier (`START_HERE.md`, `SKILL.md`, `AGENT_PROTOCOLS.md`, `MISTAKES.md`, `RULES.md`, `security.md`, `DEFINITION_OF_DONE.md`) and every guide routed for the task, each from its first line to its `devskill:eof` marker, and the whole library when the user asks for it or when changing DevSkill itself. Skimming, heading-only passes, reading only "relevant sections" and stopping at a tool's line limit count as not read. Agents MUST keep a reading receipt (`READ <path> <read-check>`), verify it with `scripts/read-receipt.py verify` when a shell is available, include it in progress and final reports, and list any unfinished file as **NOT READ**. When the reading does not fit one context, split it (sequential reads with notes, or batched fresh subagents that return receipt lines); never drop a required file. See [`START_HERE.md`](START_HERE.md).
 
 ---
 
@@ -529,3 +530,5 @@ fi
 echo "🎉 All DevSkill CI Gate checks passed successfully!"
 exit 0
 ```
+
+<!-- devskill:eof path=RULES.md read-check=5714e3 -->

@@ -242,3 +242,5 @@ pub fn setup_tray(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Error>
 - [ ] No synchronous blocking operations run on the main UI/Tokio event threads.
 - [ ] System tray, window close, and window minimize behaviors handle backgrounding gracefully.
 - [ ] Release binaries compile cleanly with `cargo clippy --all-targets -- -D warnings` and `npm run tauri build`.
+
+<!-- devskill:eof path=frameworks/desktop/tauri.md read-check=35106b -->

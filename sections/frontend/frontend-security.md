@@ -298,3 +298,5 @@ Build CI with canary values in server-only variables, then search for them. Uplo
 - [ ] Message handlers check origin, source and schema.
 - [ ] Redirect targets are parsed and same-origin.
 - [ ] The bundle secret scan runs in CI; authenticated HTML is not publicly cached.
+
+<!-- devskill:eof path=sections/frontend/frontend-security.md read-check=8c9044 -->

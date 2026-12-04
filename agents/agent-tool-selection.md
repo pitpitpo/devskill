@@ -499,3 +499,5 @@ Prompt templates / guides:
 - Docs: MCP spec, https://modelcontextprotocol.io; Anthropic Engineering blog, https://www.anthropic.com/engineering; Claude Code repo
 - Communities: r/vibecoding, r/ChatGPTCoding, r/ClaudeAI, Hacker News, GitHub topic ai-agents, Vibe Coding Forem (https://vibe.forem.com), Vibe-Coding-Community GitHub org, Vibehackers (gallery + jobs), Latent Space (newsletter/podcast), CodingButVibes.
 - Critical/risk news [F "News"]: "Vibe-Coding Triggered Major Outages at Amazon" (belitsoft, 2026-10); Hackaday "How Vibe Coding Is Killing Open Source" (2026-02); Red Hat "The uncomfortable truth about vibe coding" (2026-02); New Stack "catastrophic explosions in 2026"; The Conversation explainer on risks; Ars Technica "gnarly or reckless"; Keywords Studios "State of Vibe Coding 2026"; Fireship "mind virus" video; NYT personal account; LinkedIn "State of Vibe Coding Tools (May 2025)".
+
+<!-- devskill:eof path=agents/agent-tool-selection.md read-check=8ace98 -->

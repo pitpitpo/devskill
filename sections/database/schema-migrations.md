@@ -683,3 +683,5 @@ Before merging any migration PR, verify:
 - [NoSQL, Redis & Vector Databases](./nosql-redis-vector.md) — Schema-less migration considerations
 - [Deployment Strategies](../../pipelines/deployment-strategies.md) — Coordinating migrations with blue/green deploys
 - [RULES.md](../../RULES.md) — R-108 (Expand/Contract), R-109 (Non-Blocking DDL), R-115 (Batched Backfills)
+
+<!-- devskill:eof path=sections/database/schema-migrations.md read-check=f22fb5 -->

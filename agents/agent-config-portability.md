@@ -258,3 +258,5 @@ Warn at 70% context and treat 90% as critical. Hand off before you reach the lim
 - [ ] One mode per turn, with conflicts with the host's mode announced.
 - [ ] Gateway authenticated and bound to localhost; model names verified via `/v1/models`.
 - [ ] Permission tiers are deny/ask/allow, backed by a hook and a sandbox; no wildcard web fetch; no default bypass mode.
+
+<!-- devskill:eof path=agents/agent-config-portability.md read-check=07ca7e -->

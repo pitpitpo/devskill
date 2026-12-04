@@ -265,3 +265,5 @@ Before and during multi-model task orchestration:
 - [ ] **Reasoning Level Tuned**: Set appropriate thinking/effort level based on task complexity.
 - [ ] **Git Attribution Formatted**: Commits include human authors and accurate model co-authorship trailers.
 - [ ] **Verified Exit Codes**: All subagent deliverables verified with real command execution proof (Exit Code 0).
+
+<!-- devskill:eof path=agents/model-capability-orchestration.md read-check=75f794 -->

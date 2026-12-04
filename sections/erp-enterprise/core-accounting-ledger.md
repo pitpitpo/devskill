@@ -330,3 +330,5 @@ When an invoice is issued at exchange rate $R_1$ and settled later at rate $R_2$
 ---
 
 *See also*: [`./inventory-supply-chain.md`](./inventory-supply-chain.md) for perpetual inventory valuation, and [`../../frameworks/erp/odoo.md`](../../frameworks/erp/odoo.md) for Odoo account.move implementation.
+
+<!-- devskill:eof path=sections/erp-enterprise/core-accounting-ledger.md read-check=a5df28 -->

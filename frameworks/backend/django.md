@@ -843,3 +843,5 @@ CMD ["gunicorn", "config.wsgi:application", \
 - [ ] **RFC 9457 Format**: Custom exception handler maps API errors into `application/problem+json`.
 - [ ] **Non-Root Execution**: Docker container runs as unprivileged `djangouser` (UID 10000).
 - [ ] **Health Probe Endpoint**: Shallow `/api/healthz` endpoint responds with HTTP 200 for Kubernetes orchestrators.
+
+<!-- devskill:eof path=frameworks/backend/django.md read-check=060cc6 -->
