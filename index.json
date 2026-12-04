@@ -5,8 +5,8 @@
   "spec_standard": "agentskills.io + AAIF AGENTS.md",
   "description": "Curated software engineering references, software factory blueprints, security guidance, task-routing matrices, MCP/A2A references, language/framework guides, and focused helper scripts.",
   "stats": {
-    "total_documents": 182,
-    "total_lines": 79770,
+    "total_documents": 183,
+    "total_lines": 80552,
     "total_rules": 283,
     "rule_range": "R-001..R-283",
     "total_archetypes": 34,
@@ -94,6 +94,19 @@
         "tags": [
           "deployment",
           "infrastructure"
+        ]
+      },
+      {
+        "path": "FIELD_MANUAL.md",
+        "title": "Field Manual: Working Skills for Coding Agents (`FIELD_MANUAL.md`)",
+        "lines": 611,
+        "tags": [
+          "field",
+          "manual",
+          "working",
+          "skills",
+          "coding",
+          "agents"
         ]
       },
       {
@@ -197,14 +210,14 @@
       },
       {
         "path": "START_HERE.md",
-        "title": "START HERE: Mandatory Reading Protocol (`START_HERE.md`)",
-        "lines": 114,
+        "title": "START HERE: The DevSkill Operating Manual (`START_HERE.md`)",
+        "lines": 285,
         "tags": [
           "start",
           "here",
-          "mandatory",
-          "reading",
-          "protocol"
+          "devskill",
+          "operating",
+          "manual"
         ]
       },
       {
@@ -3134,7 +3147,7 @@
     },
     {
       "path": "scripts/read-receipt.py",
-      "lines": 303
+      "lines": 304
     },
     {
       "path": "scripts/req-ledger.py",

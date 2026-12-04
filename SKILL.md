@@ -21,7 +21,7 @@ metadata:
 
 # DevSkill: Engineering Guidance for Coding Agents
 
-> **STOP. Read [`START_HERE.md`](START_HERE.md) in full before anything else.**
+> **STOP. Read [`START_HERE.md`](START_HERE.md) (operating code: reading protocol, 56 rules, task loop, final self-check) and [`FIELD_MANUAL.md`](FIELD_MANUAL.md) (20 working skills) in full before anything else.**
 > Reading is mandatory and complete: every core file and every routed guide, each to its
 > last line (the `devskill:eof` marker carries a read-check code). Keep a receipt
 > (`READ <path> <code>`) and report it. This file alone is not enough to start work.
@@ -61,7 +61,7 @@ In a trial of this skill, these were the failures that survived the models' own 
 
 ## Access and reading order
 
-Reading is mandatory, not optional. Before any task, read the core tier in full: [`START_HERE.md`](START_HERE.md), this file, [`AGENT_PROTOCOLS.md`](AGENT_PROTOCOLS.md), [`MISTAKES.md`](MISTAKES.md), [`RULES.md`](RULES.md), [`security.md`](security.md) and [`DEFINITION_OF_DONE.md`](DEFINITION_OF_DONE.md). Then read every guide routed for the task in full. If the user asks you to read all of DevSkill, or you are changing DevSkill itself, read the whole library (Tier 3). Each file ends with a `devskill:eof` marker; record its read-check code in your receipt.
+Reading is mandatory, not optional. Before any task, read the core tier in full: [`START_HERE.md`](START_HERE.md), [`FIELD_MANUAL.md`](FIELD_MANUAL.md), this file, [`AGENT_PROTOCOLS.md`](AGENT_PROTOCOLS.md), [`MISTAKES.md`](MISTAKES.md), [`RULES.md`](RULES.md), [`security.md`](security.md) and [`DEFINITION_OF_DONE.md`](DEFINITION_OF_DONE.md). Then read every guide routed for the task in full. If the user asks you to read all of DevSkill, or you are changing DevSkill itself, read the whole library (Tier 3). Each file ends with a `devskill:eof` marker; record its read-check code in your receipt.
 
 ### Shell / Git available
 
@@ -108,4 +108,4 @@ If the target project uses [`DEFINITION_OF_DONE.md`](DEFINITION_OF_DONE.md), fol
 - [`AGENTS.md`](AGENTS.md), [`AGENT_PROTOCOLS.md`](AGENT_PROTOCOLS.md), and [`CLAUDE.md`](CLAUDE.md): repository or client integration details, as applicable.
 - [`DEFINITION_OF_DONE.md`](DEFINITION_OF_DONE.md): expanded manual evidence register and scorecard.
 
-<!-- devskill:eof path=SKILL.md read-check=e7e72f -->
+<!-- devskill:eof path=SKILL.md read-check=736e39 -->

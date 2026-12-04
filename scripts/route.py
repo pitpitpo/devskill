@@ -297,7 +297,7 @@ def render_text(
         lines.append(f"Also matched (also required reading): {names}")
     lines += [
         "",
-        "Before these, read the core tier in full (START_HERE.md lists it; core: "
+        "Before these, read the core tier in full (START_HERE.md lists it; core: FIELD_MANUAL.md, "
         + ", ".join(baseline) + ", AGENT_PROTOCOLS.md, MISTAKES.md, RULES.md, security.md, DEFINITION_OF_DONE.md).",
         "Read each file to its devskill:eof marker and record READ <path> <code>.",
         "Matching is by keyword and manifest: a plainly irrelevant guide may be skipped only with",

@@ -14,7 +14,7 @@
 
 Reading is complete or it does not count. See [START_HERE.md](START_HERE.md) for the full protocol.
 
-1. **Read the core tier in full**: [START_HERE.md](START_HERE.md), [SKILL.md](SKILL.md), [AGENT_PROTOCOLS.md](AGENT_PROTOCOLS.md), [MISTAKES.md](MISTAKES.md), [RULES.md](RULES.md), [security.md](security.md), [DEFINITION_OF_DONE.md](DEFINITION_OF_DONE.md). `python3 scripts/read-receipt.py manifest --tier core` prints the list.
+1. **Read the core tier in full**: [START_HERE.md](START_HERE.md), [FIELD_MANUAL.md](FIELD_MANUAL.md), [SKILL.md](SKILL.md), [AGENT_PROTOCOLS.md](AGENT_PROTOCOLS.md), [MISTAKES.md](MISTAKES.md), [RULES.md](RULES.md), [security.md](security.md), [DEFINITION_OF_DONE.md](DEFINITION_OF_DONE.md). `python3 scripts/read-receipt.py manifest --tier core` prints the list.
 2. **Classify the task** with the routing procedure in `SKILL.md`. Run `python3 scripts/read-receipt.py manifest --tier task --project <target> "<task>"`; read every listed guide and the whole [ROUTING.md](ROUTING.md) reading list of the archetype you pick, each in full.
 3. **Whole library on request**: when the user asks you to read all of DevSkill, or you are changing DevSkill itself, read every file (`manifest --tier all`, in batches; subagents allowed if each returns receipt lines).
 4. **Verify the receipt** with `python3 scripts/read-receipt.py verify ...` and include it in your reports.
@@ -62,4 +62,4 @@ Every completed task MUST satisfy the Dual-Threshold Ship Gate in [DEFINITION_OF
 - **Total Score ≥ 95 / 100** AND **Every individual category ≥ 9.0 / 10 relative**.
 - All verification commands executed cleanly with **Exit Code 0**.
 
-<!-- devskill:eof path=AGENTS.md read-check=c7114b -->
+<!-- devskill:eof path=AGENTS.md read-check=ab380f -->

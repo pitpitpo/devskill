@@ -48,6 +48,7 @@ SKIP_DIRS = {".git", "node_modules", "__pycache__", ".devskill", ".venv", "venv"
 # Tier 1: read in full before any task, every time, in this order.
 CORE_FILES = [
     "START_HERE.md",
+    "FIELD_MANUAL.md",
     "SKILL.md",
     "AGENT_PROTOCOLS.md",
     "MISTAKES.md",
